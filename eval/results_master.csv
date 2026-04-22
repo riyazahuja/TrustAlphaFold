@@ -1,0 +1,781 @@
+target_id,casp_target_id,casp_category,benchmark_group,pdb_id,chain_id,target_length,domain_segments,domain_length,target_sequence_path,reference_pdb_path,sequence_fasta_path,notes,prediction_file,scores_json,status,mean_plddt,median_plddt,mean_pae,median_pae,max_pae,tm_score_refnorm,aligned_len,rmsd,usalign_raw
+T1024-D1,T1024,TBM-easy,core,6t1z,A,408,2-194,193,data/target_sequences/T1024.fasta,data/reference_pdbs/processed/T1024-D1_ref.pdb,data/fasta/T1024-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/04_T1024-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu0/04_T1024-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,93.76601036269429,95.12,3.751259094203872,2.76,27.6875,0.9457,193,1.32,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/04_T1024-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1024-D1_ref.pdb:A
+Length of Structure_1: 193 residues
+Length of Structure_2: 193 residues
+
+Aligned length= 193, RMSD=   1.32, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.94570 (normalized by length of Structure_1: L=193, d0=5.18)
+TM-score= 0.94570 (normalized by length of Structure_2: L=193, d0=5.18)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+KEFWNLDKNLQLRLGIVFLGAFSYGTVFSSMTIYYNQYLGSAITGILLALSAVATFVAGILAGFFADRNGRKPVMVFGTIIQLLGAALAIASNLPGHVNPWSTFIAFLLISFGYNFVITAGNAMIIDASNAENRKVVFMLDYWAQNLSVILGAALGAWLFRPAFEALLVILLLTVLVSFFLTTFVMTETFKPT
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+KEFWNLDKNLQLRLGIVFLGAFSYGTVFSSMTIYYNQYLGSAITGILLALSAVATFVAGILAGFFADRNGRKPVMVFGTIIQLLGAALAIASNLPGHVNPWSTFIAFLLISFGYNFVITAGNAMIIDASNAENRKVVFMLDYWAQNLSVILGAALGAWLFRPAFEALLVILLLTVLVSFFLTTFVMTETFKPT
+
+#Total CPU time is  0.03 seconds
+"
+T1024-D2,T1024,TBM-easy,core,6t1z,A,408,203-406,204,data/target_sequences/T1024.fasta,data/reference_pdbs/processed/T1024-D2_ref.pdb,data/fasta/T1024-D2.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/04_T1024-D2_unrelaxed_rank_001_alphafold2_ptm_model_1_seed_000.pdb,runs/outputs/gpu1/04_T1024-D2_scores_rank_001_alphafold2_ptm_model_1_seed_000.json,ok,89.16666666666667,91.72,5.089990562187531,3.62,28.5,0.96192,198,1.18,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/04_T1024-D2_unrelaxed_rank_001_alphafold2_ptm_model_1_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1024-D2_ref.pdb:A
+Length of Structure_1: 198 residues
+Length of Structure_2: 198 residues
+
+Aligned length= 198, RMSD=   1.18, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.96192 (normalized by length of Structure_1: L=198, d0=5.24)
+TM-score= 0.96192 (normalized by length of Structure_2: L=198, d0=5.24)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+NIFQAYKTVLQDKTYMIFMGANIATTFIIMQFDNFLPVHLSNSFKTITYGQRMLTIYLILACVLVVLLMTTLNRLTKDWSHQKGFIWGSLFMAIGMIFSFLTTTFTPIFIAGIVYTLGEIVYTPSVQTLGADLMNPEKIGSYNGVAAIKMPIASILAGLLVSISPMIKAIGVSLVLALTEVLAIILVLVAVNRHQKTK
+::::::::::::::::::::::::::::::::::::::::::::::..::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+NIFQAYKTVLQDKTYMIFMGANIATTFIIMQFDNFLPVHLSNSFKTITYGQRMLTIYLILACVLVVLLMTTLNRLTKDWSHQKGFIWGSLFMAIGMIFSFLTTTFTPIFIAGIVYTLGEIVYTPSVQTLGADLMNPEKIGSYNGVAAIKMPIASILAGLLVSISPMIKAIGVSLVLALTEVLAIILVLVAVNRHQKTK
+
+#Total CPU time is  0.04 seconds
+"
+T1025-D1,T1025,TBM-easy,core,6uv6,A,268,12-268,257,data/target_sequences/T1025.fasta,data/reference_pdbs/processed/T1025-D1_ref.pdb,data/fasta/T1025-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/03_T1025-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu1/03_T1025-D1_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,95.12630350194553,97.38,3.312300716134991,2.61,26.265625,0.98906,257,0.7,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/03_T1025-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1025-D1_ref.pdb:A
+Length of Structure_1: 257 residues
+Length of Structure_2: 257 residues
+
+Aligned length= 257, RMSD=   0.70, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.98906 (normalized by length of Structure_1: L=257, d0=5.93)
+TM-score= 0.98906 (normalized by length of Structure_2: L=257, d0=5.93)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+SDPFAGLGAGNIHLGYFDGPDDAATLAEAADRLTDQLIARLPVVRDHRVLDVGCGVGKPALRLAGDLGVRVVGVSISEAQIGIANEAARAAGLADRVSFRYADAMRLPFPDASFDGVWAMESLHHMPDRLQALREIARVLRHGGVLSIADFVQLGPVREQDEEALRAFRSGGGVHTLTGIAEYEAEIADAGLTLTSSSDISANVRPSMVRTAEAIRGAADAFLPLMGEEGLRRLIDNFERAATVPQIGYALFAARRS
+.::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+SDPFAGLGAGNIHLGYFDGPDDAATLAEAADRLTDQLIARLPVVRDHRVLDVGCGVGKPALRLAGDLGVRVVGVSISEAQIGIANEAARAAGLADRVSFRYADAMRLPFPDASFDGVWAMESLHHMPDRLQALREIARVLRHGGVLSIADFVQLGPVREQDEEALRAFRSGGGVHTLTGIAEYEAEIADAGLTLTSSSDISANVRPSMVRTAEAIRGAADAFLPLMGEEGLRRLIDNFERAATVPQIGYALFAARRS
+
+#Total CPU time is  0.06 seconds
+"
+T1026-D1,T1026,TBM-hard,core,6s44,A,172,27-172,146,data/target_sequences/T1026.fasta,data/reference_pdbs/processed/T1026-D1_ref.pdb,data/fasta/T1026-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/08_T1026-D1_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb,runs/outputs/gpu0/08_T1026-D1_scores_rank_001_alphafold2_ptm_model_5_seed_000.json,ok,83.15006849315068,86.0,6.270101332332521,4.94,28.203125,0.89818,145,1.55,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/08_T1026-D1_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1026-D1_ref.pdb:A
+Length of Structure_1: 146 residues
+Length of Structure_2: 146 residues
+
+Aligned length= 145, RMSD=   1.55, Seq_ID=n_identical/n_aligned= 0.966
+TM-score= 0.89818 (normalized by length of Structure_1: L=146, d0=4.50)
+TM-score= 0.89818 (normalized by length of Structure_2: L=146, d0=4.50)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+-AVPTTRVVVHQSAVLKKDDVSGSEIKPEGDVARYKIRKVMLSCTLRMRPGELVNYLIVKCSSPIVNWSAAFTAPALMVKESCQDMITIIGKGKVESNGVAGSDCTKSFNKFIRLGAGISQTQHLYVVMYTSEAVKTVLEHRVYIEV
+ ::::::: ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+AVPTTRVV-VHQSAVLKKDDVSGSEIKPEGDVARYKIRKVMLSCTLRMRPGELVNYLIVKCSSPIVNWSAAFTAPALMVKESCQDMITIIGKGKVESNGVAGSDCTKSFNKFIRLGAGISQTQHLYVVMYTSEAVKTVLEHRVYIEV
+
+#Total CPU time is  0.03 seconds
+"
+T1029-D1,T1029,FM,core,6uf2,A,125,1-125,125,data/target_sequences/T1029.fasta,data/reference_pdbs/processed/T1029-D1_ref.pdb,data/fasta/T1029-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/11_T1029-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu1/11_T1029-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,94.95223999999999,96.31,3.26533184,2.33,27.3125,0.52943,105,4.16,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/11_T1029-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1029-D1_ref.pdb:A
+Length of Structure_1: 125 residues
+Length of Structure_2: 125 residues
+
+Aligned length= 105, RMSD=   4.16, Seq_ID=n_identical/n_aligned= 0.638
+TM-score= 0.52943 (normalized by length of Structure_1: L=125, d0=4.14)
+TM-score= 0.52943 (normalized by length of Structure_2: L=125, d0=4.14)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+MRIDELVPADPRAV---------S-LYTPYYSQANRRRYLPYALSLY--QGSSIEGSRAVEGGAPISFVATWTVTPLPA--DMTRCHLQFNNDAELTYEILLPNHEFLEYLIDMLMGYQ--RMQ-KT-DF-PG-AFYRRLLGYDS
+          :::.         . .:.::::::..:::::::::..  ::::::::::    :::::::::::::...  :::::::::::::::::::::::::::::: :....    ..  .  .  .. ...:::::..:
+----------MRIDELVPADPRAVSLYTPYYSQANRRRYLPYALSLYQGSSIEGSRAVE----GGAPISFVATWTVTPLPADMTRCHLQFNNDAELTYEILLPNHEFLEYL-IDMLM--GYQR-MQ-KT-DFPGAFYRRLLGYDS
+
+#Total CPU time is  0.03 seconds
+"
+T1030-D1,T1030,TBM-hard,core,6poo,A,273,1-154,154,data/target_sequences/T1030.fasta,data/reference_pdbs/processed/T1030-D1_ref.pdb,data/fasta/T1030-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/07_T1030-D1_unrelaxed_rank_001_alphafold2_ptm_model_2_seed_000.pdb,runs/outputs/gpu0/07_T1030-D1_scores_rank_001_alphafold2_ptm_model_2_seed_000.json,ok,93.58796052631578,94.94,5.077410405124654,3.8049999999999997,28.4375,0.65342,146,3.94,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/07_T1030-D1_unrelaxed_rank_001_alphafold2_ptm_model_2_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1030-D1_ref.pdb:A
+Length of Structure_1: 152 residues
+Length of Structure_2: 152 residues
+
+Aligned length= 146, RMSD=   3.94, Seq_ID=n_identical/n_aligned= 0.842
+TM-score= 0.65342 (normalized by length of Structure_1: L=152, d0=4.59)
+TM-score= 0.65342 (normalized by length of Structure_2: L=152, d0=4.59)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+DQELGKQSRRSQDIIKSLGFLSSDQKDILVKSISSSKDS-QLILKFVTQATQLNNAESTKAKQAQNDVAL----IKNISPEVLEEYKEKIQRASTKSQVDEFVAEAKKVVNSNKETLVNQANGKKQEIAKLE-NLSNDELRYNTAIDNVVKQYNEGKL
+.......::::::::::::::::::::::::::: ::.: ..:::::::::::::::::..........     .:.:.. .:. .:...: :::::::::::::::::::::::::::::::::::::::: :::::: ::::::::::::::::::
+DQELGKQSRRSQDIIKSLGFLSSDQKDILVKSIS-SSKDSQLILKFVTQATQLNNAESTKAKQAQNDVA-LIKNISPEVL-EEY-KEKIQR-ASTKSQVDEFVAEAKKVVNSNKETLVNQANGKKQEIAKLENLSNDEL-RYNTAIDNVVKQYNEGKL
+
+#Total CPU time is  0.03 seconds
+"
+T1030-D2,T1030,TBM-hard,core,6poo,A,273,155-273,119,data/target_sequences/T1030.fasta,data/reference_pdbs/processed/T1030-D2_ref.pdb,data/fasta/T1030-D2.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/10_T1030-D2_unrelaxed_rank_001_alphafold2_ptm_model_2_seed_000.pdb,runs/outputs/gpu0/10_T1030-D2_scores_rank_001_alphafold2_ptm_model_2_seed_000.json,ok,75.31068376068376,78.0,10.362970998612024,8.44,30.15625,0.80537,110,1.98,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/10_T1030-D2_unrelaxed_rank_001_alphafold2_ptm_model_2_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1030-D2_ref.pdb:A
+Length of Structure_1: 117 residues
+Length of Structure_2: 117 residues
+
+Aligned length= 110, RMSD=   1.98, Seq_ID=n_identical/n_aligned= 0.973
+TM-score= 0.80537 (normalized by length of Structure_1: L=117, d0=3.99)
+TM-score= 0.80537 (normalized by length of Structure_2: L=117, d0=3.99)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+N-ITAANALNSIKQAAQEVAQKNLQKQYAKKIERISSKGLALSKKAKEIYEKHKSILPTPGYYADSVGTYLNRFRDKQTFGNR------SVWTGQSGLDEAKKLDEVKKLLKELQDLTRGTKED
+. .::: ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::            .:::::::::::::::::::::::::::::::::.
+NITAAN-ALNSIKQAAQEVAQKNLQKQYAKKIERISSKGLALSKKAKEIYEKHKSILPTPGYYADSVGTYLNRFRDK------QTFGNRSVWTGQSGLDEAKKLDEVKKLLKELQDLTRGTKED
+
+#Total CPU time is  0.02 seconds
+"
+T1031-D1,T1031,FM,core,6vr4,A,95,1-95,95,data/target_sequences/T1031.fasta,data/reference_pdbs/processed/T1031-D1_ref.pdb,data/fasta/T1031-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/14_T1031-D1_unrelaxed_rank_001_alphafold2_ptm_model_1_seed_000.pdb,runs/outputs/gpu1/14_T1031-D1_scores_rank_001_alphafold2_ptm_model_1_seed_000.json,ok,86.6442105263158,89.69,5.086325761772853,3.88,26.9375,0.91412,95,1.49,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/14_T1031-D1_unrelaxed_rank_001_alphafold2_ptm_model_1_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1031-D1_ref.pdb:A
+Length of Structure_1: 95 residues
+Length of Structure_2: 95 residues
+
+Aligned length= 95, RMSD=   1.49, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.91412 (normalized by length of Structure_1: L=95, d0=3.54)
+TM-score= 0.91412 (normalized by length of Structure_2: L=95, d0=3.54)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+ACKIENIKYKGKEVESKLGSQLIDIFNDLDRAKEEYDKLSSPEFIAKFGDWINDEVERNVNEDGEPLLIQDVRQDSSKHYFFILKNGERFDLLTR
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::..
+ACKIENIKYKGKEVESKLGSQLIDIFNDLDRAKEEYDKLSSPEFIAKFGDWINDEVERNVNEDGEPLLIQDVRQDSSKHYFFILKNGERFDLLTR
+
+#Total CPU time is  0.01 seconds
+"
+T1032-D1,T1032,TBM-hard,core,6n64,C,284,100-269,170,data/target_sequences/T1032.fasta,data/reference_pdbs/processed/T1032-D1_ref.pdb,data/fasta/T1032-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/06_T1032-D1_unrelaxed_rank_001_alphafold2_ptm_model_2_seed_000.pdb,runs/outputs/gpu0/06_T1032-D1_scores_rank_001_alphafold2_ptm_model_2_seed_000.json,ok,88.54012048192772,91.315,5.411024096385542,4.25,30.71875,0.71672,151,2.84,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/06_T1032-D1_unrelaxed_rank_001_alphafold2_ptm_model_2_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1032-D1_ref.pdb:C
+Length of Structure_1: 166 residues
+Length of Structure_2: 166 residues
+
+Aligned length= 151, RMSD=   2.84, Seq_ID=n_identical/n_aligned= 0.795
+TM-score= 0.71672 (normalized by length of Structure_1: L=166, d0=4.80)
+TM-score= 0.71672 (normalized by length of Structure_2: L=166, d0=4.80)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+NYTKRSGDILG--KIAHL--AQI---E-DD-RAAVISWHLASDDCVVTLTTDAARAIYDETQGRQQVLPLDSIYRKTLPD-WK-RPLPHFRNGKLHFKPFGNPVFARDLLTF---P-DNIEHCETVFGLLGDTIILDNLDAANHYRKEVVKITHCPTLLTRDGDRIRSNGKFGGLQNKAPP
+        :..  :..::  :::   : :: :: :::::::::::::::::::::.::....::::::::: :.: .:.: :: ::::::::::::::::::::::::::::   : ::::::: :::   ::::::::::::::::::::::::::::::::::::::::::::::::::
+--------NYTKRSGDILGKIAHLAQIEDDRAA-VISWHLASDDCVVTLTTDAARAIYDETQGRQQVLPLD-SIY-RKTLPDWKRPLPHFRNGKLHFKPFGNPVFARDLLTFPDNIEHCETVFG-LLG---DTIILDNLDAANHYRKEVVKITHCPTLLTRDGDRIRSNGKFGGLQNKAPP
+
+#Total CPU time is  0.03 seconds
+"
+T1033-D1,T1033,FM,core,6vr4,A,100,1-100,100,data/target_sequences/T1033.fasta,data/reference_pdbs/processed/T1033-D1_ref.pdb,data/fasta/T1033-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/13_T1033-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu1/13_T1033-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,78.2906,86.155,8.938908999999999,6.17,29.109375,0.82422,98,2.47,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/13_T1033-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1033-D1_ref.pdb:A
+Length of Structure_1: 100 residues
+Length of Structure_2: 100 residues
+
+Aligned length= 98, RMSD=   2.47, Seq_ID=n_identical/n_aligned= 0.969
+TM-score= 0.82422 (normalized by length of Structure_1: L=100, d0=3.65)
+TM-score= 0.82422 (normalized by length of Structure_2: L=100, d0=3.65)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+E-FDSFTSPDLTNEIKEITDQLSYYIYNKHFSSDFE-QVEGAKLNIQNEISQFVKEGKAPVQAAYNKLQDPDIKDLLDYYDNIEKHSDEFESEIVKFFSEKK
+  .:.....::::::::::::::::::::::: ::. ::...::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+-EFDSFTSPDLTNEIKEITDQLSYYIYNKHFS-SDFEQVEGAKLNIQNEISQFVKEGKAPVQAAYNKLQDPDIKDLLDYYDNIEKHSDEFESEIVKFFSEKK
+
+#Total CPU time is  0.01 seconds
+"
+T1035-D1,T1035,FM/TBM,core,6vr4,A,102,1-102,102,data/target_sequences/T1035.fasta,data/reference_pdbs/processed/T1035-D1_ref.pdb,data/fasta/T1035-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/12_T1035-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu1/12_T1035-D1_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,72.46090000000002,76.125,9.134554,7.715,29.15625,0.77084,94,2.41,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/12_T1035-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1035-D1_ref.pdb:A
+Length of Structure_1: 100 residues
+Length of Structure_2: 100 residues
+
+Aligned length= 94, RMSD=   2.41, Seq_ID=n_identical/n_aligned= 0.840
+TM-score= 0.77084 (normalized by length of Structure_1: L=100, d0=3.65)
+TM-score= 0.77084 (normalized by length of Structure_2: L=100, d0=3.65)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+-ANVKLLSFLPKIDNLTGEPALGDYLNKPVFRSFDSIHSELLEVLSDITTLHVQG-----EVLDVFSSYNKIKELADFKKSFKPLLEILDTIDEQKKTEFVQAFYL
+ :::: ::::::::::::::::::::::::::::::::::::::::  : .:..      ...:::: :::::::::::::::::::::::::::::::::::::.
+ANVKL-LSFLPKIDNLTGEPALGDYLNKPVFRSFDSIHSELLEVLS--D-ITTL-HVQGEVLDVFSS-YNKIKELADFKKSFKPLLEILDTIDEQKKTEFVQAFYL
+
+#Total CPU time is  0.01 seconds
+"
+T1038-D1,T1038,FM,core,6ya2,A,199,9-122,114,data/target_sequences/T1038.fasta,data/reference_pdbs/processed/T1038-D1_ref.pdb,data/fasta/T1038-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/11_T1038-D1_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb,runs/outputs/gpu0/11_T1038-D1_scores_rank_001_alphafold2_ptm_model_5_seed_000.json,ok,88.15053571428572,91.375,5.31559869260204,3.67,29.609375,0.92494,112,1.48,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/11_T1038-D1_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1038-D1_ref.pdb:A
+Length of Structure_1: 112 residues
+Length of Structure_2: 112 residues
+
+Aligned length= 112, RMSD=   1.48, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.92494 (normalized by length of Structure_1: L=112, d0=3.90)
+TM-score= 0.92494 (normalized by length of Structure_2: L=112, d0=3.90)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+DLPNNCLNASSLKCEIKGISTYNVYYQVENNGVIYSCVSDSAEGLEKCDNSLNLPKRFSKVPVIPITKLDNKRHFSVGTKFFISESLTQDNYPITYNSYPTNGTVCLQTVKL
+.:.:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::..::::::::::::::::::::::::
+DLPNNCLNASSLKCEIKGISTYNVYYQVENNGVIYSCVSDSAEGLEKCDNSLNLPKRFSKVPVIPITKLDNKRHFSVGTKFFISESLTQDNYPITYNSYPTNGTVCLQTVKL
+
+#Total CPU time is  0.01 seconds
+"
+T1038-D2,T1038,FM/TBM,core,6ya2,A,199,123-198,76,data/target_sequences/T1038.fasta,data/reference_pdbs/processed/T1038-D2_ref.pdb,data/fasta/T1038-D2.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/15_T1038-D2_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu1/15_T1038-D2_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,89.46197368421053,92.28,4.275844875346261,2.88,26.609375,0.85008,75,1.91,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/15_T1038-D2_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1038-D2_ref.pdb:A
+Length of Structure_1: 76 residues
+Length of Structure_2: 76 residues
+
+Aligned length= 75, RMSD=   1.91, Seq_ID=n_identical/n_aligned= 0.960
+TM-score= 0.85008 (normalized by length of Structure_1: L=76, d0=3.08)
+TM-score= 0.85008 (normalized by length of Structure_2: L=76, d0=3.08)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+SGDCKITKSNFANPYTVSITSPEKIMGYLIKKPGENVEH-KVISFSGSASITFTEEMLDGEHNLLCGDKSAKIPKTN
+.::::::::...::::::::::::::::::::::: ::: :::::::::::::::::::::::::::::::::::::
+SGDCKITKSNFANPYTVSITSPEKIMGYLIKKPGE-NVEHKVISFSGSASITFTEEMLDGEHNLLCGDKSAKIPKTN
+
+#Total CPU time is  0.01 seconds
+"
+T1039-D1,T1039,FM,core,6vr4,A,161,1-161,161,data/target_sequences/T1039.fasta,data/reference_pdbs/processed/T1039-D1_ref.pdb,data/fasta/T1039-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/07_T1039-D1_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb,runs/outputs/gpu1/07_T1039-D1_scores_rank_001_alphafold2_ptm_model_5_seed_000.json,ok,57.75582278481013,55.265,12.667791219355871,12.38,28.953125,0.82517,150,2.24,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/07_T1039-D1_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1039-D1_ref.pdb:A
+Length of Structure_1: 158 residues
+Length of Structure_2: 158 residues
+
+Aligned length= 150, RMSD=   2.24, Seq_ID=n_identical/n_aligned= 0.907
+TM-score= 0.82517 (normalized by length of Structure_1: L=158, d0=4.68)
+TM-score= 0.82517 (normalized by length of Structure_2: L=158, d0=4.68)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+NNPISSKLTEYYTNFKYKILPGGKLNKGKLKDLQSTVTSLLEKTRKENNPKYKSDSDFYEVFEEGVVELQVFEDLGVDSITFEADIFLKQ-F--RFD-LPENNAYKIYQQYQGKLTNLNNLLKDIQSNKINPYKINPFKNYSNLIFNSLAEAENYFIENNNE----
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::  :: ::.. :  .:: :::::::: ::::::::::::::::::::::::::::::::::::::::::::::.::..        
+NNPISSKLTEYYTNFKYKILPGGKLNKGKLKDLQSTVTSLLEKTRKENNPKYKSDSDFYEVFEEGVVELQVFEDLGVDSIT--FE-ADIFLKQFRFDLPENNAYKI-YQQYQGKLTNLNNLLKDIQSNKINPYKINPFKNYSNLIFNSLAEAENYFIE----NNNE
+
+#Total CPU time is  0.02 seconds
+"
+T1040-D1,T1040,FM,core,6vr4,A,130,1-130,130,data/target_sequences/T1040.fasta,data/reference_pdbs/processed/T1040-D1_ref.pdb,data/fasta/T1040-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/10_T1040-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu1/10_T1040-D1_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,67.04279069767442,66.81,13.580947659395468,13.88,29.828125,0.60333,102,3.2,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/10_T1040-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1040-D1_ref.pdb:A
+Length of Structure_1: 129 residues
+Length of Structure_2: 129 residues
+
+Aligned length= 102, RMSD=   3.20, Seq_ID=n_identical/n_aligned= 0.804
+TM-score= 0.60333 (normalized by length of Structure_1: L=129, d0=4.21)
+TM-score= 0.60333 (normalized by length of Structure_2: L=129, d0=4.21)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+PNFKVEHTKKSFKLAKDYIAQNEITVEEYDELEDHGFN-IDDIANGE-E-VTESAITEAFIKNHILNSNSELEYHNDFVKQHNIDAVNKIDFLGYSEELHK-NKSEQLQNRLFDLYWAVLTNEKTYGDLITPI-----------------------
+..:::::::::::::::::::::::::::: :.  ::: .::.:::: : :::::::::::::::::::::::::::::::::::.::::::.::::: :. ..  ::....                                            
+PNFKVEHTKKSFKLAKDYIAQNEITVEEYD-EL--EDHGFNIDDIANGEEVTESAITEAFIKNHILNSNSELEYHNDFVKQHNIDAVNKIDFLGYSEE-LHKNK--SEQLQN---------------------RLFDLYWAVLTNEKTYGDLITPI
+
+#Total CPU time is  0.03 seconds
+"
+T1041-D1,T1041,FM,core,6vr4,A,242,1-242,242,data/target_sequences/T1041.fasta,data/reference_pdbs/processed/T1041-D1_ref.pdb,data/fasta/T1041-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/03_T1041-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu0/03_T1041-D1_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,78.54380753138076,81.88,8.44669701160694,6.5,29.671875,0.88471,236,2.41,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/03_T1041-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1041-D1_ref.pdb:A
+Length of Structure_1: 239 residues
+Length of Structure_2: 239 residues
+
+Aligned length= 236, RMSD=   2.41, Seq_ID=n_identical/n_aligned= 0.979
+TM-score= 0.88471 (normalized by length of Structure_1: L=239, d0=5.73)
+TM-score= 0.88471 (normalized by length of Structure_2: L=239, d0=5.73)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+DFPHVKDEIKRVFGDNSKQTG---ENLKFHDPLYQLKLKFTYAGGKSGVGITANLVDHNRSKGIDQFNQYNLGVGHTQNGNTVFDKEYSEELNGTRFKIKDTISAFLNAFVDNAKDPYINDGNFNTYTSSVAFLIRAGVHPDWIISFIGQPVLRELADFTQRYESKIIPKEDVGKSSFDIIVEKYETINQESYKDAESRAFSLDTLQESIEVGVHGIDLDVLKTFKGFQEQAKRLNESVQLS
+:::::::::::::::::::..   .:::  : ::::::::::::::::::::::::::..:...:..:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::...:::::::::::::::::::::::::::::::::::::::::::..
+DFPHVKDEIKRVFGDNSKQTGENLKFHD--P-LYQLKLKFTYAGGKSGVGITANLVDHNRSKGIDQFNQYNLGVGHTQNGNTVFDKEYSEELNGTRFKIKDTISAFLNAFVDNAKDPYINDGNFNTYTSSVAFLIRAGVHPDWIISFIGQPVLRELADFTQRYESKIIPKEDVGKSSFDIIVEKYETINQESYKDAESRAFSLDTLQESIEVGVHGIDLDVLKTFKGFQEQAKRLNESVQLS
+
+#Total CPU time is  0.05 seconds
+"
+T1043-D1,T1043,FM,core,6vr4,A,148,1-148,148,data/target_sequences/T1043.fasta,data/reference_pdbs/processed/T1043-D1_ref.pdb,data/fasta/T1043-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/08_T1043-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu1/08_T1043-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,37.91925675675675,34.39,19.906177867056247,22.36,30.078125,0.31255,82,5.05,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/08_T1043-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1043-D1_ref.pdb:A
+Length of Structure_1: 148 residues
+Length of Structure_2: 148 residues
+
+Aligned length= 82, RMSD=   5.05, Seq_ID=n_identical/n_aligned= 0.268
+TM-score= 0.31255 (normalized by length of Structure_1: L=148, d0=4.53)
+TM-score= 0.31255 (normalized by length of Structure_2: L=148, d0=4.53)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+SFEEQFIKNNSDSNILAPKVSQSVIKSIKGIKSKHVFELPINDKTKRY-------------I-------LGATET---KEEVLPNYVKVGSDLYRLKAYREKSGVY-----VRTNKLGF--------------------ED-------PK-SFLSI-KE--YK-FGTRTGGN--FT-GELTKQELVYTNQWVNENITLANGYISADSRTVD---
+   .::....      ...::  ::: :  .    ...  .   ::..             :       .:::::   .:::::::::::::::::::.            ..:::::.                    :.       .. ::::: ::  :: ::..      .  ::.                                  
+---SFEEQFI------KNNSD--SNI-L--A----PKV--S---QSVIKSIKGIKSKHVFELPINDKTKRYILGATETKEEVLPNYVKVGSDLYRLKAY-------REKSGVYVRTNKLGFEDPKSFLSIKEYKFGTRTGGNFTGELTKQELVYTNQWVNENITLANG----YIS-ADSR-------------------------------TVD
+
+#Total CPU time is  0.04 seconds
+"
+T1046s1-D1,T1046s1,FM/TBM,core,6px4,R,74,1-72,72,data/target_sequences/T1046s1.fasta,data/reference_pdbs/processed/T1046s1-D1_ref.pdb,data/fasta/T1046s1-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/15_T1046s1-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu0/15_T1046s1-D1_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,93.80166666666666,96.465,3.1353626543209874,1.86,28.9375,0.93297,71,0.93,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/15_T1046s1-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1046s1-D1_ref.pdb:R
+Length of Structure_1: 72 residues
+Length of Structure_2: 72 residues
+
+Aligned length= 71, RMSD=   0.93, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.93297 (normalized by length of Structure_1: L=72, d0=2.97)
+TM-score= 0.93297 (normalized by length of Structure_2: L=72, d0=2.97)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+M-NVDPHFDKFMESGIRHVYMLFENKSVESSEQFYSFMRTTYKNDPCSSDFECIERGAEMAQSYARIMNIKLE
+  .::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+-MNVDPHFDKFMESGIRHVYMLFENKSVESSEQFYSFMRTTYKNDPCSSDFECIERGAEMAQSYARIMNIKLE
+
+#Total CPU time is  0.00 seconds
+"
+T1046s2-D1,T1046s2,TBM-hard,core,6px4,T,142,2-142,141,data/target_sequences/T1046s2.fasta,data/reference_pdbs/processed/T1046s2-D1_ref.pdb,data/fasta/T1046s2-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/09_T1046s2-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu1/09_T1046s2-D1_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,92.44723404255319,94.88,3.5456159146924198,2.76,20.484375,0.966,141,0.88,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/09_T1046s2-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1046s2-D1_ref.pdb:T
+Length of Structure_1: 141 residues
+Length of Structure_2: 141 residues
+
+Aligned length= 141, RMSD=   0.88, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.96600 (normalized by length of Structure_1: L=141, d0=4.42)
+TM-score= 0.96600 (normalized by length of Structure_2: L=141, d0=4.42)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+FESVALEQLQIVHISSEADFSAVYSFRPKNLNYFVDIIAYEGKLPSTISEKSLGGYPVDKTMDEYTVHLNGRHYYSNSKFAFLPTKKPTPEINYMYSCPYFNLDNIYAGTITMYWYRNDHISNDRLESICAQAARILGRAK
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+FESVALEQLQIVHISSEADFSAVYSFRPKNLNYFVDIIAYEGKLPSTISEKSLGGYPVDKTMDEYTVHLNGRHYYSNSKFAFLPTKKPTPEINYMYSCPYFNLDNIYAGTITMYWYRNDHISNDRLESICAQAARILGRAK
+
+#Total CPU time is  0.02 seconds
+"
+T1049-D1,T1049,FM,core,6y4f,A,141,1-134,134,data/target_sequences/T1049.fasta,data/reference_pdbs/processed/T1049-D1_ref.pdb,data/fasta/T1049-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/09_T1049-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu0/09_T1049-D1_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,93.36283582089551,95.78,3.3602895967921587,2.55,20.828125,0.93401,130,1.19,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/09_T1049-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1049-D1_ref.pdb:A
+Length of Structure_1: 134 residues
+Length of Structure_2: 134 residues
+
+Aligned length= 130, RMSD=   1.19, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.93401 (normalized by length of Structure_1: L=134, d0=4.30)
+TM-score= 0.93401 (normalized by length of Structure_2: L=134, d0=4.30)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+SIFSYITESTGTPSNATYTYVIERWDPETSGILNPCYGWPVCYVTVNHKHTVNGTGGNPAFQIARIEKLRTLAEVRDVVLKNRSFPIEGQTTHRGPSLNSNQECVGLFYQPNSSGISPRGKLLPGSLCGIAPPP----
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.:::::::::::::::::::::::::::::.        
+SIFSYITESTGTPSNATYTYVIERWDPETSGILNPCYGWPVCYVTVNHKHTVNGTGGNPAFQIARIEKLRTLAEVRDVVLKNRSFPIEGQTTHRGPSLNSNQECVGLFYQPNSSGISPRGKLLPGSLCGI----APPP
+
+#Total CPU time is  0.02 seconds
+"
+T1056-D1,T1056,TBM-hard,core,6yj1,A,186,13-181,169,data/target_sequences/T1056.fasta,data/reference_pdbs/processed/T1056-D1_ref.pdb,data/fasta/T1056-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/06_T1056-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu1/06_T1056-D1_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,95.3691124260355,97.06,2.948069045201498,2.37,23.34375,0.97414,169,0.88,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/06_T1056-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1056-D1_ref.pdb:A
+Length of Structure_1: 169 residues
+Length of Structure_2: 169 residues
+
+Aligned length= 169, RMSD=   0.88, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.97414 (normalized by length of Structure_1: L=169, d0=4.85)
+TM-score= 0.97414 (normalized by length of Structure_2: L=169, d0=4.85)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+MLTAIDYLTKKGWKISSDPRTYDGYPKNYGYRNYHENGINYDEFCGGYHRAFDVYSNETNDVPAVTSGTVIEANDYGNFGGTFVIRDANDNDWIYGHLQRGSMRFVVGDKVNQGDIIGLQGNSNYYDNPMSVHLHLQLRPKDAKKDEKSQVCSGLAMEKYDITNLNAKQ
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+MLTAIDYLTKKGWKISSDPRTYDGYPKNYGYRNYHENGINYDEFCGGYHRAFDVYSNETNDVPAVTSGTVIEANDYGNFGGTFVIRDANDNDWIYGHLQRGSMRFVVGDKVNQGDIIGLQGNSNYYDNPMSVHLHLQLRPKDAKKDEKSQVCSGLAMEKYDITNLNAKQ
+
+#Total CPU time is  0.02 seconds
+"
+T1064-D1,T1064,FM,core,7jtl,A,106,3-47;60-106,92,data/target_sequences/T1064.fasta,data/reference_pdbs/processed/T1064-D1_ref.pdb,data/fasta/T1064-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/13_T1064-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu0/13_T1064-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,79.50434782608696,84.91,7.161980151228733,5.545,27.375,0.87278,89,1.89,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/13_T1064-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1064-D1_ref.pdb:A
+Length of Structure_1: 92 residues
+Length of Structure_2: 92 residues
+
+Aligned length= 89, RMSD=   1.89, Seq_ID=n_identical/n_aligned= 0.966
+TM-score= 0.87278 (normalized by length of Structure_1: L=92, d0=3.48)
+TM-score= 0.87278 (normalized by length of Structure_2: L=92, d0=3.48)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+QECSLQSCTQHQPYVVDDPCPIHFYSKWYIRVGARKSAPLIELCVDIG--N-YTVSCLPFTINCQEPKLGSLVVRCSFYEDFLEYHDVRVVLDFI
+.:::::::::::::::::::::::::::::::::::::::::::: .   . .. .:::::::::::::::::::::::::::::::::::::::
+QECSLQSCTQHQPYVVDDPCPIHFYSKWYIRVGARKSAPLIELCV-D-IGNYTV-SCLPFTINCQEPKLGSLVVRCSFYEDFLEYHDVRVVLDFI
+
+#Total CPU time is  0.01 seconds
+"
+T1082-D1,T1082,FM/TBM,core,6x6o,A,97,23-97,75,data/target_sequences/T1082.fasta,data/reference_pdbs/processed/T1082-D1_ref.pdb,data/fasta/T1082-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/14_T1082-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu0/14_T1082-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,93.95027397260274,95.31,2.708189153687371,2.16,22.359375,0.973,73,0.53,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/14_T1082-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1082-D1_ref.pdb:A
+Length of Structure_1: 73 residues
+Length of Structure_2: 73 residues
+
+Aligned length= 73, RMSD=   0.53, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.97300 (normalized by length of Structure_1: L=73, d0=3.00)
+TM-score= 0.97300 (normalized by length of Structure_2: L=73, d0=3.00)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+GYDKDLCEWSMTADQTEVETQIEADIMNIVKRDRPEMKAEVQKQLKSGGVMQYNYVLYCDKNFNNKNIIAEVV
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+GYDKDLCEWSMTADQTEVETQIEADIMNIVKRDRPEMKAEVQKQLKSGGVMQYNYVLYCDKNFNNKNIIAEVV
+
+#Total CPU time is  0.00 seconds
+"
+T1099-D1,T1099,TBM-hard,core,6ygh,A,262,11-188,178,data/target_sequences/T1099.fasta,data/reference_pdbs/processed/T1099-D1_ref.pdb,data/fasta/T1099-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/05_T1099-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu0/05_T1099-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,94.31522471910112,95.19,4.507751546521904,3.68,28.59375,0.86945,178,2.18,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/05_T1099-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1099-D1_ref.pdb:A
+Length of Structure_1: 178 residues
+Length of Structure_2: 178 residues
+
+Aligned length= 178, RMSD=   2.18, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.86945 (normalized by length of Structure_1: L=178, d0=4.97)
+TM-score= 0.86945 (normalized by length of Structure_2: L=178, d0=4.97)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+NVYDLPDDFFPKIDDLVRDAKDALEPYWKSDSIKKHVLIATHFVDLIEDFWQTTQGMHEIAESLRAVIPPTTTPVPPGYLIQHEEAEEIPLGDLFKHQEERIVSFQPDYPITARIHAHLKAYAKINEESLDRARRLLWWHYNCLLWGEAQVTNYISRLRTWLSTPEKYRGRDAPTIEA
+:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::..::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.
+NVYDLPDDFFPKIDDLVRDAKDALEPYWKSDSIKKHVLIATHFVDLIEDFWQTTQGMHEIAESLRAVIPPTTTPVPPGYLIQHEEAEEIPLGDLFKHQEERIVSFQPDYPITARIHAHLKAYAKINEESLDRARRLLWWHYNCLLWGEAQVTNYISRLRTWLSTPEKYRGRDAPTIEA
+
+#Total CPU time is  0.04 seconds
+"
+T1027-D1,T1027,FM,extended,7d2o,A,168,8-18;34-81;95-134,99,data/target_sequences/T1027.fasta,data/reference_pdbs/processed/T1027-D1_ref.pdb,data/fasta/T1027-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/12_T1027-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu0/12_T1027-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,84.32080808080808,89.94,6.598563411896746,4.52,28.171875,0.65611,89,2.55,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/12_T1027-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1027-D1_ref.pdb:A
+Length of Structure_1: 99 residues
+Length of Structure_2: 99 residues
+
+Aligned length= 89, RMSD=   2.55, Seq_ID=n_identical/n_aligned= 0.966
+TM-score= 0.65611 (normalized by length of Structure_1: L=99, d0=3.63)
+TM-score= 0.65611 (normalized by length of Structure_2: L=99, d0=3.63)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+DFNIVAVASNF--------KLPLEVLKEMEANARKAGCTRGCLICLSHIKCTPKMKKFIPGRCHTYE--IVDIPAIPRFKDLEPMEQFIAQVDLCVDCTTGCLKGLANV
+     :::           .::::::::::::::::::::::::::::::::::::::::::::.    ::::::::::::::::::::::::::::::::::::::::
+-----DFN---IVAVASNFKLPLEVLKEMEANARKAGCTRGCLICLSHIKCTPKMKKFIPGRCHT--YEIVDIPAIPRFKDLEPMEQFIAQVDLCVDCTTGCLKGLANV
+
+#Total CPU time is  0.01 seconds
+"
+T1036s1-D1,T1036s1,TBM-easy,extended,6vn1,A,622,1-621,621,data/target_sequences/T1036s1.fasta,data/reference_pdbs/processed/T1036s1-D1_ref.pdb,data/fasta/T1036s1-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/01_T1036s1-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu0/01_T1036s1-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,83.01656946826758,89.12,17.161025658376705,18.17,31.375,0.7178,529,5.18,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/01_T1036s1-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1036s1-D1_ref.pdb:A
+Length of Structure_1: 583 residues
+Length of Structure_2: 583 residues
+
+Aligned length= 529, RMSD=   5.18, Seq_ID=n_identical/n_aligned= 0.750
+TM-score= 0.71780 (normalized by length of Structure_1: L=583, d0=8.47)
+TM-score= 0.71780 (normalized by length of Structure_2: L=583, d0=8.47)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+TKPTFYVCPPPTG-STIVRLEPPRTCPDYHLGKNFTEGIAVVYKENIAAYKFKATVYYKDVIVSTAWAGSSYTQITNRYADRVPIPVSEITDTIDKFGKCSSKATYVRNNHKVEAFNEDKNPQDMPLIASKYNSVGSKAWHTTNDTYMVAGTPGTYRTGTSVNCIIEEVEARSIFPYDSFGLSTGDIIYMSPFFGLRDGAYREHSNYAMDRFHQFEGYRQRDLDTRALLEPAARNFLVTPHLTVGWNWKPKRTEVCSLVKWREVEDVVRDEYAHNFRFTMKTLSTTFISETNEFNLNQIHLSQCVKEEARAIINRIYTTRYNSSHVRTGDIQTYLARGGFVVVFQPLLSNSNRTITTTSSVEFAML-----------QFTYDHIQEHVNEMLARISSSWCQLQNRERALWSG-LFPIN---PSALASTILDQRVKARI-L-GDVISVSNCPELGSD-TRIILQNSMRVS-GSTTRCYSRPLISIVSL-NG-S--GTVEGQLGTDNELIMS--RDLLEPCVANHKRYFLFGHHYVYYEDYR-YVRE-I-AVHDVGMISTYVDLNLTLLKDREFMPLRVYT--RDE--LRDTGLL-DYSEIQRR--NQMHSLRFYDIDKVV------------------
+ ............ ..................:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.::::::::::::::::::::::::::::                          ...::......................:..::..: :..::   ......... ..::.:. . .............   ............ :.:...:  .:.....  .  .  .....:.:   :::::  ............................ .... . ..... ..... ................     .    ..      ......    .                                
+-TKPTFYVCPPPTGSTIVRLEPPRTCPDYHLGKNFTEGIAVVYKENIAAYKFKATVYYKDVIVSTAWAGSSYTQITNRYADRVPIPVSEITDTIDKFGKCSSKATYVRNNHKVEAFNEDKNPQDMPLIASKYNSVGSKAWHTTNDTYMVAGTPGTYRTGTSVNCIIEEVEARSIFPYDSFGLSTGDIIYMSPFFGLRDGAYREHSNYAMDRFHQFEGYRQRDLDTRALLEPAARNFLVTPHLTVGWNWKPKRTEVCSLVKWREVEDVVRDEYAHNFRFTMKTLSTTFISETNEFNLNQIHLSQCVKEEARAIINRIYTTRYNSSHVRTGDIQTYLARGGFVVVFQPLLSNS---------------NRTITTTSSVEFAMLQFTYDHIQEHVNEMLARISSSWCQLQNRERALWSGLFPINPSALASTIL-DQRVKARILGDVISVSNCPELGS--DTRIILQNSMRVSGSTTRCYS--RPLISIV-SL-NGSGTVEGQLGT---DNELIMSRDLLEPCVANHKRYFLFGHHYVYYEDYRYVREIAVHDVGMI-STYVD-LNLTLLKDREFMPLRV---YTR--DELR-----DTGLLDY--SEI--------------QRRNQMHSLRFYDIDKVV
+
+#Total CPU time is  1.20 seconds
+"
+T1037-D1,T1037,FM,extended,6vr4,A,404,1-404,404,data/target_sequences/T1037.fasta,data/reference_pdbs/processed/T1037-D1_ref.pdb,data/fasta/T1037-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/01_T1037-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu1/01_T1037-D1_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,77.73831658291456,83.72,11.843405785207443,8.09,31.4375,0.85441,377,3.01,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/01_T1037-D1_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1037-D1_ref.pdb:A
+Length of Structure_1: 398 residues
+Length of Structure_2: 398 residues
+
+Aligned length= 377, RMSD=   3.01, Seq_ID=n_identical/n_aligned= 0.958
+TM-score= 0.85441 (normalized by length of Structure_1: L=398, d0=7.21)
+TM-score= 0.85441 (normalized by length of Structure_2: L=398, d0=7.21)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+I--NP---YKI-------NP---FKNY---SNL--IFNSLAEAENYFIENNNE-STIFSNGKTYWNFARPSYISNRINTFKNNPGVLRQLLNTSYGQSSLWAKHLLGEEKNVTGDFVLAGNARESASENRLKSLELSIFNSLQEKDKGAEGNDNGSISIVDQLADKLNKVLRGGTKNGTSIYSTVTPGDKSTLHEIKIDHFIPETISSFSNGTIFNDKIVNAFTDHFVSEVNRKEAYQELETLPESKRVVHYHTDARGNVKDGKLAGNAFKSGHILSELSFDQITQDDNELKLYNEDGSPINPKGAVSNEQKILIKQTINKVLNQRIKENIRYFKDQGLVIDTVNKDGNKGFHFHGLDKSISEYTDDIQLTEFDISHVVSDFTLNSILASIEYTKLFTGDPANYKNVDFFKRVPATYTN
+   .    ...       .    .      .    ... .. ..          ....  ..:::.:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.......:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::..:.:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::...::::::::::::::::::::::::::::::::::::::::::::::::::::
+-INP-YKINPFKNYSNLIF-NSLA---EAEN--YFIEN-NN-ES---------TIFSN--GKTYWNFARPSYISNRINTFKNNPGVLRQLLNTSYGQSSLWAKHLLGEEKNVTGDFVLAGNARESASENRLKSLELSIFNSLQEKDKGAEGNDNGSISIVDQLADKLNKVLRGGTKNGTSIYSTVTPGDKSTLHEIKIDHFIPETISSFSNGTIFNDKIVNAFTDHFVSEVNRKEAYQELETLPESKRVVHYHTDARGNVKDGKLAGNAFKSGHILSELSFDQITQDDNELKLYNEDGSPINPKGAVSNEQKILIKQTINKVLNQRIKENIRYFKDQGLVIDTVNKDGNKGFHFHGLDKSISEYTDDIQLTEFDISHVVSDFTLNSILASIEYTKLFTGDPANYKNVDFFKRVPATYTN
+
+#Total CPU time is  0.18 seconds
+"
+T1042-D1,T1042,FM,extended,6vr4,A,289,1-276,276,data/target_sequences/T1042.fasta,data/reference_pdbs/processed/T1042-D1_ref.pdb,data/fasta/T1042-D1.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu0/02_T1042-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb,runs/outputs/gpu0/02_T1042-D1_scores_rank_001_alphafold2_ptm_model_3_seed_000.json,ok,70.22670411985018,72.88,12.627711007308278,11.85,31.0,0.64863,240,4.56,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu0/02_T1042-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1042-D1_ref.pdb:A
+Length of Structure_1: 267 residues
+Length of Structure_2: 267 residues
+
+Aligned length= 240, RMSD=   4.56, Seq_ID=n_identical/n_aligned= 0.629
+TM-score= 0.64863 (normalized by length of Structure_1: L=267, d0=6.03)
+TM-score= 0.64863 (normalized by length of Structure_2: L=267, d0=6.03)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+---RFDTNGSGKNILDLIILKNKIKNLYVSEQTQQ-KGSNHFKKYHNNGKITSLGTQVKNTLLFTDDILNNNPSLFLLGSKPIQDLVNSISNNLVDS-RGGSRGLLTNEDVGKLFYKEVYKYIADFAPFKV--G-DP-AYI-KDT-IF--DL----VNYKTEDKQYDSSNFFIENTVYEN---SFGITNKNKSVDFQDRLYRSAYDLENPELA--N--KFISSFLNGFENKLID-IKEYIPYQWFLEN-DIRSFIESKN-TGLKDSSESLRSFEEQFIKNNSDSNILAPKVSQS
+   ::..   .:::::::::::::::::::::::. ..:: :::::::::::::::::::::::::::::::::::::::::::::::::::::::. .:.: ::::::::::::::::::::::::....  . :: ::. .:. ..  .     .::.        .   ..  .:::   ::..:.  .   .  .:..::..::..::.  .  :..:..::.::.:::. ...........:. :::::::::: :..::.: ::::::::::::::::::::::::::
+RFDTNGS---GKNILDLIILKNKIKNLYVSEQTQQKGSNH-FKKYHNNGKITSLGTQVKNTLLFTDDILNNNPSLFLLGSKPIQDLVNSISNNLVDSRGGSR-GLLTNEDVGKLFYKEVYKYIADFAPFKVGDPAYIKDTIFDLVNYKTED-KQYDSSNF--------F---IE--NTVYENSFGITNK--N---K--SVDFQDRLYRSAYDLENPELANKFISSFLNGFENKLIDIKEYIPYQWFLENDIRSFIESKNTGLKDSSE-SLRSFEEQFIKNNSDSNILAPKVSQS
+
+#Total CPU time is  0.16 seconds
+"
+T1030-D0,T1030,MultiDom,extended,6poo,A,273,1-273,273,data/target_sequences/T1030.fasta,data/reference_pdbs/processed/T1030-D0_ref.pdb,data/fasta/T1030-D0.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/02_T1030-D0_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb,runs/outputs/gpu1/02_T1030-D0_scores_rank_001_alphafold2_ptm_model_4_seed_000.json,ok,85.17182156133829,87.25,11.532156963004933,10.24,31.140625,0.6924,241,3.99,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/02_T1030-D0_unrelaxed_rank_001_alphafold2_ptm_model_4_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1030-D0_ref.pdb:A
+Length of Structure_1: 269 residues
+Length of Structure_2: 269 residues
+
+Aligned length= 241, RMSD=   3.99, Seq_ID=n_identical/n_aligned= 0.913
+TM-score= 0.69240 (normalized by length of Structure_1: L=269, d0=6.05)
+TM-score= 0.69240 (normalized by length of Structure_2: L=269, d0=6.05)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+DQELGKQS-------RRS--QDI-IKS-LGFLSSDQKDILVKSISSSKDSQLILK---------FVT-QATQLNNAESTKAKQAQNDVAL---IK-NISPEVLEEYKEKIQRASTKSQVDEFVAEAKKVVNSNKETLVNQANGKKQEIAKLENLSNDELRYNTAIDNVVKQYNEGKLNITAANALNSIKQAAQEVAQKNLQKQYAKKIERISSKGLALSKKAKEIYEKHKSILPTPGYYADSVGTYLNRFRDKQTF--GNRSVWTGQSGLDEAKKLDEVKKLLKELQDLTRGTKED-
+               .    ..  ... ..:::::::::.......                  ..  ........:::::::::..:..   :: ::..:.:::::::  :::.  .:..:::::::::::::::::::::::::::::::::::..:::::::::::::::::::::::.:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::.    ..::::::::::::::::::::::::::::::::::.  
+--------DQELGKQS--RRSQ-DIIKSLGFLSSDQKDILVKSISS---------SKDSQLILKFV-TQATQLNNAESTKAKQAQNDVALIKNISPEVLEEYKEKIQRA--STKS--QVDEFVAEAKKVVNSNKETLVNQANGKKQEIAKLENLSNDELRYNTAIDNVVKQYNEGKLNITAANALNSIKQAAQEVAQKNLQKQYAKKIERISSKGLALSKKAKEIYEKHKSILPTPGYYADSVGTYLNRFRDKQ--TFGNRSVWTGQSGLDEAKKLDEVKKLLKELQDLTRGTKE-D
+
+#Total CPU time is  0.08 seconds
+"
+T1038-D0,T1038,MultiDom,extended,6ya2,A,199,9-198,190,data/target_sequences/T1038.fasta,data/reference_pdbs/processed/T1038-D0_ref.pdb,data/fasta/T1038-D0.fasta,Segments are CASP14 target residue coordinates.,runs/outputs/gpu1/05_T1038-D0_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb,runs/outputs/gpu1/05_T1038-D0_scores_rank_001_alphafold2_ptm_model_5_seed_000.json,ok,89.38648936170215,92.41,5.795732231779085,4.27,30.296875,0.93499,188,1.7,"
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/05_T1038-D0_unrelaxed_rank_001_alphafold2_ptm_model_5_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1038-D0_ref.pdb:A
+Length of Structure_1: 188 residues
+Length of Structure_2: 188 residues
+
+Aligned length= 188, RMSD=   1.70, Seq_ID=n_identical/n_aligned= 1.000
+TM-score= 0.93499 (normalized by length of Structure_1: L=188, d0=5.11)
+TM-score= 0.93499 (normalized by length of Structure_2: L=188, d0=5.11)
+(You should use TM-score normalized by length of the reference structure)
+
+("":"" denotes residue pairs of d < 5.0 Angstrom, ""."" denotes other aligned residues)
+DLPNNCLNASSLKCEIKGISTYNVYYQVENNGVIYSCVSDSAEGLEKCDNSLNLPKRFSKVPVIPITKLDNKRHFSVGTKFFISESLTQDNYPITYNSYPTNGTVCLQTVKLSGDCKITKSNFANPYTVSITSPEKIMGYLIKKPGENVEHKVISFSGSASITFTEEMLDGEHNLLCGDKSAKIPKTN
+.:.:::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::..::::::::::::::::::::::::::::::::::..::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+DLPNNCLNASSLKCEIKGISTYNVYYQVENNGVIYSCVSDSAEGLEKCDNSLNLPKRFSKVPVIPITKLDNKRHFSVGTKFFISESLTQDNYPITYNSYPTNGTVCLQTVKLSGDCKITKSNFANPYTVSITSPEKIMGYLIKKPGENVEHKVISFSGSASITFTEEMLDGEHNLLCGDKSAKIPKTN
+
+#Total CPU time is  0.03 seconds
+"

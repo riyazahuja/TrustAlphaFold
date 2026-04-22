@@ -1,0 +1,25 @@
+
+ ********************************************************************
+ * US-align (Version 20241108)                                      *
+ * Universal Structure Alignment of Proteins and Nucleic Acids      *
+ * Reference: C Zhang, M Shine, AM Pyle, Y Zhang. (2022) Nat Methods*
+ *            C Zhang, AM Pyle (2022) iScience.                     *
+ * Please email comments and suggestions to zhang@zhanggroup.org    *
+ ********************************************************************
+
+Name of Structure_1: runs/outputs/gpu1/08_T1043-D1_unrelaxed_rank_001_alphafold2_ptm_model_3_seed_000.pdb:A (to be superimposed onto Structure_2)
+Name of Structure_2: data/reference_pdbs/processed/T1043-D1_ref.pdb:A
+Length of Structure_1: 148 residues
+Length of Structure_2: 148 residues
+
+Aligned length= 82, RMSD=   5.05, Seq_ID=n_identical/n_aligned= 0.268
+TM-score= 0.31255 (normalized by length of Structure_1: L=148, d0=4.53)
+TM-score= 0.31255 (normalized by length of Structure_2: L=148, d0=4.53)
+(You should use TM-score normalized by length of the reference structure)
+
+(":" denotes residue pairs of d < 5.0 Angstrom, "." denotes other aligned residues)
+SFEEQFIKNNSDSNILAPKVSQSVIKSIKGIKSKHVFELPINDKTKRY-------------I-------LGATET---KEEVLPNYVKVGSDLYRLKAYREKSGVY-----VRTNKLGF--------------------ED-------PK-SFLSI-KE--YK-FGTRTGGN--FT-GELTKQELVYTNQWVNENITLANGYISADSRTVD---
+   .::....      ...::  ::: :  .    ...  .   ::..             :       .:::::   .:::::::::::::::::::.            ..:::::.                    :.       .. ::::: ::  :: ::..      .  ::.                                  
+---SFEEQFI------KNNSD--SNI-L--A----PKV--S---QSVIKSIKGIKSKHVFELPINDKTKRYILGATETKEEVLPNYVKVGSDLYRLKAY-------REKSGVYVRTNKLGFEDPKSFLSIKEYKFGTRTGGNFTGELTKQELVYTNQWVNENITLANG----YIS-ADSR-------------------------------TVD
+
+#Total CPU time is  0.04 seconds

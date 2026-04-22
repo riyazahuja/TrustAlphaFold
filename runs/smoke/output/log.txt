@@ -1,0 +1,13 @@
+2026-04-22 00:08:26,187 Running colabfold 1.6.1
+2026-04-22 00:09:16,276 Failed to extract font properties from /usr/share/fonts/cantarell/Cantarell-VF.otf: Can not load face (SFNT font table missing; error code 0x8e)
+2026-04-22 00:09:16,331 generated new fontManager
+2026-04-22 00:09:16,975 Running on GPU
+2026-04-22 00:09:17,321 Found 5 citations for tools or databases
+2026-04-22 00:09:17,321 Query 1/1: T1046s1-D1 (length 72)
+2026-04-22 00:09:18,985 Setting max_seq=100, max_extra_seq=1
+2026-04-22 00:10:05,698 alphafold2_ptm_model_1_seed_000 recycle=0 pLDDT=80.2 pTM=0.661
+2026-04-22 00:10:25,958 alphafold2_ptm_model_1_seed_000 recycle=1 pLDDT=88.7 pTM=0.738 tol=0.57
+2026-04-22 00:10:25,959 alphafold2_ptm_model_1_seed_000 took 61.0s (1 recycles)
+2026-04-22 00:10:25,963 reranking models by 'plddt' metric
+2026-04-22 00:10:25,963 rank_001_alphafold2_ptm_model_1_seed_000 pLDDT=88.7 pTM=0.738
+2026-04-22 00:10:26,166 Done
