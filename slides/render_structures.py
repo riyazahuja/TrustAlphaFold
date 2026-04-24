@@ -16,6 +16,7 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 CASES = [
     ("eval/case_studies/high_accuracy_T1025-D1_all.pml", "struct_high.png"),
     ("eval/case_studies/low_accuracy_T1043-D1_all.pml",  "struct_low.png"),
+    ("eval/case_studies/misleading_confidence_T1029-D1_all.pml", "struct_misleading.png"),
 ]
 
 
