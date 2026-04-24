@@ -1,0 +1,4 @@
+target_id,rank1_model_id,rank1_tm_score,rank1_mean_plddt,best_model_id,best_rank,best_tm_score,rank1_tm_gap,ranking_failed,casp_category,benchmark_group
+T1025-D1,1,0.98781,95.16014105058366,1,1,0.98781,0.0,False,TBM-easy,core
+T1029-D1,1,0.53154,94.031,1,1,0.53154,0.0,False,FM,core
+T1043-D1,1,0.29064,44.15287162162162,1,1,0.29064,0.0,False,FM,core

@@ -1,0 +1,4 @@
+target_id,model_id,low_tm_score,low_plddt,high_pae,rank1_not_best,recycling_worsened_tm,confidence_increased_without_accuracy_gain,tm_score,mean_plddt,mean_pae,casp_category
+T1025-D1,1,False,False,False,False,False,False,0.98781,95.16014105058366,3.301397037054166,TBM-easy
+T1043-D1,1,True,True,True,False,False,False,0.29064,44.15287162162162,16.913327759769906,FM
+T1029-D1,1,False,False,False,False,True,True,0.53154,94.031,3.386439171875,FM

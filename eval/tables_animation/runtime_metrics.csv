@@ -1,0 +1,4 @@
+target_id,query_label,gpu_id,sequence_length,domain_length,num_msa_sequences,num_recycles,model_count,model_runtime_sum_seconds,wall_runtime_seconds,peak_memory_mb,start_time,end_time,output_dir
+T1025-D1,01_T1025-D1,0,257,257,13053,12,1,177.2,187.971,,2026-04-24 03:37:07.806,2026-04-24 03:40:15.777,/data/user_data/riyaza/bio_proj/runs/trajectory_outputs_animation/gpu0
+T1029-D1,02_T1029-D1,1,125,125,575,12,1,163.3,170.363,,2026-04-24 03:37:07.805,2026-04-24 03:39:58.168,/data/user_data/riyaza/bio_proj/runs/trajectory_outputs_animation/gpu1
+T1043-D1,01_T1043-D1,1,148,148,6,12,1,106.1,107.579,,2026-04-24 03:39:58.168,2026-04-24 03:41:45.747,/data/user_data/riyaza/bio_proj/runs/trajectory_outputs_animation/gpu1
