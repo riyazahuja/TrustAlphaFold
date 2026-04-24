@@ -2,6 +2,7 @@
 
 % ── Metropolis theme ───────────────────────────────────────────────────────────
 \usetheme[progressbar=frametitle, block=fill]{metropolis}
+
 % ── Packages ───────────────────────────────────────────────────────────────────
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -10,7 +11,8 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, backgrounds}
+\usepackage{array}
 
 % ── Colors ─────────────────────────────────────────────────────────────────────
 \definecolor{mDarkTeal}{HTML}{23373b}
@@ -20,9 +22,10 @@
 \setbeamercolor{alerted text}{fg=mLightBrown}
 
 % ── Title information ──────────────────────────────────────────────────────────
-\title{Replicating AlphaFold2 on a CASP14 Benchmark}
-\subtitle{Great Ideas in Computational Biology II}
+\title{Beyond Final Accuracy}
+\subtitle{A Trajectory-Aware Evaluation of ColabFold on CASP14 Targets}
 \author{Riyaz Ahuja}
+\institute{Great Ideas in Computational Biology II}
 \date{April 2026}
 
 % ─────────────────────────────────────────────────────────────────────────────
@@ -31,411 +34,685 @@
 \maketitle
 
 % ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 2: The Protein Folding Problem
+% SLIDE 2 — Motivation
 % ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{The Protein Folding Problem}
+\begin{frame}{The problem: sequence is easy to read, structure is hard to know}
   \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
+    \begin{column}{0.54\textwidth}
+      \vspace{0.4em}
       \begin{itemize}
-        \setlength\itemsep{0.55em}
-        \item Every protein is a chain of \textbf{amino acids} — sequence encoded in DNA
-        \item Chain folds spontaneously into a precise \textbf{3D structure}\\
-              (Anfinsen's dogma, 1972 Nobel Prize)
-        \item \textbf{Structure determines function}: catalysis, binding, signaling
-        \item Drug discovery and disease biology depend on knowing structure
+        \setlength\itemsep{0.6em}
+        \item Protein \textbf{function} depends on precise \textbf{3D structure} —
+              catalysis, binding, signaling, disease
+        \item Experimental structures (X-ray, cryo-EM) are powerful but
+              expensive, slow, and incomplete
+        \item \textbf{AlphaFold2} (Jumper et al., \textit{Nature} 2021) changed the
+              field: near-experimental accuracy from sequence alone
+        \item \textbf{CASP14} (2020): blind structure-prediction competition where
+              AlphaFold2 leapt far past all prior methods
       \end{itemize}
-      \vspace{0.5em}
     \end{column}
-    \begin{column}{0.40\textwidth}
-      \centering
-      \vspace{0.5em}
-      \large
-      \texttt{M\,A\,E\,G\,E\,I\,T\,T\,F\,T\,\ldots}\\[0.4em]
-      \large{Amino acid sequence}\\[0.6em]
-      $\Downarrow$\\[0.6em]
-      \large{3D folded structure}\\[0.6em]
-      $\Downarrow$\\[0.6em]
-      \large{Biological function}
-    \end{column}
-  \end{columns}
-  \begin{block}{Central challenge}
-        Given only the amino acid sequence, can we predict the 3D structure?
-        \textit{Unsolved for \alert{50\,+\,years}.}
-      \end{block}
-\end{frame}
-
-% ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 3: AlphaFold2
-% ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{AlphaFold2: A Revolution in Structure Prediction}
-  \begin{columns}[T]
-    \begin{column}{0.56\textwidth}
-      \textbf{Key ideas} (Jumper et al., \textit{Nature} 2021):
-      \begin{itemize}
-        \setlength\itemsep{0.45em}
-        \item \textbf{MSA co-evolution}: correlated mutations across related species
-              reveal which residues are in spatial contact
-        \item \textbf{Evoformer}: transformer that jointly updates\\
-              sequence and pairwise distance representations
-        \item \textbf{Structure module}: end-to-end frame-based\\
-              coordinate generation with recycling
-      \end{itemize}
-      \vspace{0.5em}
-      \textbf{ColabFold} (Mirdita et al., 2022): open-source\\
-      GPU-accessible implementation — \alert{ColabFold 1.6.1}
-    \end{column}
-    \begin{column}{0.40\textwidth}
-      \begin{alertblock}{CASP14 (2020) breakthrough}
-        Median GDT$_\mathrm{TS}$\,\alert{$\approx 92$}\\[0.3em]
-        Previous SOTA: $\approx 40$\\[0.5em]
-        For many targets, accuracy equivalent to
-        experimental X-ray crystallography
+    \begin{column}{0.42\textwidth}
+      \centering\vspace{0.8em}
+      \large\texttt{M\,A\,E\,G\,E\,I\,T\,T\,\ldots}\\[0.5em]
+      {\normalsize Amino acid sequence}\\[0.6em]
+      $\Big\downarrow$\\[0.5em]
+      {\normalsize 3D folded structure}\\[0.6em]
+      $\Big\downarrow$\\[0.5em]
+      {\normalsize Biological function}\\[0.9em]
+      \begin{alertblock}{}
+        \centering\small
+        \textbf{50\,+\,year} unsolved problem —\\
+        cracked by deep learning in 2020
       \end{alertblock}
-      \vspace{0.5em}
-      \begin{block}{}
-        \centering \small
-        $>$\,40{,}000 citations
-      \end{block}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 4: What is CASP?
+% SLIDE 3 — Project question
 % ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{What is CASP?}
-  \textbf{Critical Assessment of Protein Structure Prediction} — biennial blind competition since 1994
-
+\begin{frame}{Project question: not just ``is it accurate?'' but ``when should we trust it?''}
+  \begin{center}
+    \large
+    We replicate AlphaFold2-style prediction on a CASP14 benchmark —\\[0.3em]
+    then go \alert{beyond the final structure} to evaluate trustworthiness.
+  \end{center}
   \vspace{0.5em}
   \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \textbf{How it works:}
-      \begin{enumerate}
-        \setlength\itemsep{0.4em}
-        \item Experimentalists solve structures, keep them secret
-        \item Protein sequences released to prediction groups
-        \item Structures predicted and submitted blind
-        \item Experimental structures revealed, predictions scored
-      \end{enumerate}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \textbf{Difficulty categories:}
-      \begin{itemize}
-        \setlength\itemsep{0.35em}
-        \item \textbf{TBM-easy/hard}: Template-Based Modeling — similar structures known; use homology
-        \item \textbf{FM}: Free Modeling — \textit{novel fold}, no similar structure known; very hard
-        \item \textbf{FM/TBM}: ambiguous boundary
-        \item \textbf{MultiDom}: multi-domain proteins
-      \end{itemize}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 5: Our Goal
-% ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{Our Goal}
-  \begin{center}
-    \Large
-    Replicate AlphaFold2's CASP14 performance\\[0.4em]
-    on a curated local benchmark
-  \end{center}
-  \vspace{0.8em}
-  \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Benchmark}
-        30 CASP14 target domains\\
-        All difficulty levels represented\\
-        Domain lengths: 72\,--\,621 residues
+    \begin{column}{0.24\textwidth}
+      \begin{block}{\centering Final accuracy}
+        \centering\small Does ColabFold recover the correct fold?
       \end{block}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Setup}
-        ColabFold 1.6.1\,/\,AlphaFold2 PTM\\
-        2$\times$ RTX\,6000 Ada GPUs (local)\\
-        5 models, 3 recycles per target\\
-        MSA: ColabFold MMseqs2 server
+    \begin{column}{0.24\textwidth}
+      \begin{block}{\centering Recycle trajectory}
+        \centering\small Does accuracy improve during recycling?
+      \end{block}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \begin{block}{\centering Confidence calibration}
+        \centering\small Does pLDDT reliably identify local error?
+      \end{block}
+    \end{column}
+    \begin{column}{0.24\textwidth}
+      \begin{block}{\centering Ranking reliability}
+        \centering\small Is rank\_001 always the best model?
       \end{block}
     \end{column}
   \end{columns}
-  % \vspace{0.8em}
-  % \begin{center}
-  %   \small Replicating: \textit{Jumper et al.\ (2021)}\\
-  %   ``Highly accurate protein structure prediction with AlphaFold''\\
-  %   \textit{Nature}, $>$\,30{,}000 citations
-  % \end{center}
-\end{frame}
-
-% ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 6: Benchmark Design
-% ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{Benchmark Design}
-  \begin{center}
-    \includegraphics[width=0.91\linewidth]{../eval/figures/fig1_benchmark_composition.png}
-  \end{center}
-  \vspace{-0.3em}
+  \vspace{0.65em}
   \begin{center}
     \small
-    24 core targets (all standard difficulty levels) + 6 extended targets (longer domains, multi-domain)
+    I evaluated \alert{750 structural snapshots} across 30 targets — not just the final ranked structure.\\
+    \textit{The whole pipeline is scripted end-to-end: MSA generation, ColabFold inference,
+      US-align evaluation, trajectory extraction, and plotting.}
   \end{center}
 \end{frame}
 
 % ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 7: Methods Pipeline
+% SLIDE 4 — How AlphaFold2 works
 % ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{Methods: Prediction and Evaluation Pipeline}
+\begin{frame}{How AlphaFold2 turns a sequence into a structure}
+  \vspace{-0.2em}
   \begin{center}
   \begin{tikzpicture}[
     >=Stealth,
-    node distance=0.28cm and 0.50cm,
+    box/.style={
+      draw=mDarkTeal, fill=mDarkTeal!8, rounded corners=4pt,
+      minimum height=1.05cm, minimum width=2.65cm,
+      align=center, font=\small
+    },
+    arr/.style={->, thick, color=mDarkTeal},
+    lbl/.style={font=\scriptsize\color{mDarkTeal!70}\itshape}
+  ]
+    % Row 1 — left to right
+    \node[box] (seq) at (0,0)    {\textbf{Sequence}\\ residues};
+    \node[box] (msa) at (3.4,0)  {\textbf{MSA}\\ co-evolution};
+    \node[box] (evo) at (6.8,0)  {\textbf{Evoformer}\\ residue + pair repr.};
+
+    % Row 2 — right to left (below)
+    \node[box] (str) at (6.8,-2.0) {\textbf{Structure module}\\ 3D coordinates};
+    \node[box] (rec) at (3.4,-2.0) {\textbf{Recycling}\\ refine \& repeat};
+    \node[box] (out) at (0,-2.0)   {\textbf{Outputs}\\ PDB + pLDDT + PAE};
+
+    % Row 1 arrows
+    \draw[arr] (seq) -- (msa) node[midway,above,lbl]{homologs};
+    \draw[arr] (msa) -- (evo) node[midway,above,lbl]{alignments};
+    % Down from Evoformer
+    \draw[arr] (evo) -- (str) node[midway,right,lbl]{representations};
+    % Row 2 arrows
+    \draw[arr] (str) -- (rec) node[midway,above,lbl]{structure};
+    \draw[arr] (rec) -- (out) node[midway,above,lbl]{converged};
+    % Recycling back-loop
+    \draw[arr, dashed, color=mLightBrown]
+      (rec.north) to[bend left=38]
+      node[above,font=\scriptsize\color{mLightBrown}\itshape]{feed back}
+      (evo.south);
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.15em}
+  \small
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{MSA}: correlated mutations across homologs reveal spatial contacts\\[0.25em]
+      \textbf{Evoformer}: transformer jointly updating residue + pair representations
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Recycling}: predicted structure fed back for refinement —
+        \alert{we save every recycle snapshot}\\[0.25em]
+      \textbf{pLDDT / PAE}: per-residue confidence; relative placement uncertainty
+    \end{column}
+  \end{columns}
+  \vspace{0.25em}
+  \centering\scriptsize
+  \textit{MSA depth motivates homology analysis. Recycling motivates trajectory evaluation. pLDDT/PAE motivate confidence calibration.}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────────────────────
+% SLIDE 5 — Benchmark
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{frame}{Benchmark: 30 curated CASP14-derived targets}
+  \begin{columns}[T]
+    \begin{column}{0.38\textwidth}
+      \vspace{0.3em}
+      \small
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Category & $n$ & Length range \\
+        \midrule
+        TBM-easy  & 4  & 193--621 aa \\
+        TBM-hard  & 7  & 119--178 aa \\
+        FM/TBM    & 4  &  72--102 aa \\
+        FM        & 13 &  92--404 aa \\
+        MultiDom  & 2  & 190--273 aa \\
+        \midrule
+        \textbf{Total} & \textbf{30} & 72--621 aa \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.6em}
+      \begin{itemize}
+        \setlength\itemsep{0.35em}
+        \item Reference structures from RCSB/PDB (mmCIF); trimmed to resolved residues only
+        \item Full difficulty spectrum: easy template-based to novel-fold FM
+        \item Includes long and multi-domain stress cases
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.59\textwidth}
+      \includegraphics[width=\linewidth]{../eval/figures/fig1_benchmark_composition.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────────────────────
+% SLIDE 6 — Pipeline
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{frame}{Pipeline: sequence $\to$ ColabFold $\to$ US-align evaluation}
+  \begin{center}
+  \begin{tikzpicture}[
+    >=Stealth,
+    node distance=0.30cm and 0.45cm,
     box/.style={
       draw=mDarkTeal, fill=mDarkTeal!8, rounded corners=3pt,
-      minimum height=0.95cm, minimum width=2.5cm,
+      minimum height=0.88cm, minimum width=2.4cm,
       align=center, font=\small
     },
     arr/.style={->, thick, color=mDarkTeal}
   ]
-    \node[box] (seq)  {CASP14\\sequences};
-    \node[box, right=of seq]  (msa)  {MSA\\(MMseqs2)};
-    \node[box, right=of msa]  (cf)   {ColabFold\\AlphaFold2 PTM};
-    \node[box, right=of cf]   (pred) {Predicted\\structure};
-    \node[box, right=of pred] (eval) {US-align\\evaluation};
+    \node[box] (meta) {CASP14\\metadata};
+    \node[box, right=of meta] (ref)  {Reference\\preprocessing};
+    \node[box, right=of ref]  (msa)  {MSA\\(MMseqs2)};
+    \node[box, right=of msa]  (cf)   {ColabFold 1.6.1\\5 models $\times$ 3 recycles};
+    \node[box, right=of cf]   (us)   {US-align\\evaluation};
 
-    \draw[arr] (seq)  -- (msa);
+    \draw[arr] (meta) -- (ref);
+    \draw[arr] (ref)  -- (msa);
     \draw[arr] (msa)  -- (cf);
-    \draw[arr] (cf)   -- (pred);
-    \draw[arr] (pred) -- (eval);
+    \draw[arr] (cf)   -- (us);
 
-    \node[box, above=of eval] (ref) {PDB reference\\structures};
-    \draw[arr] (ref) -- (eval);
+    \node[box, above=0.45cm of us,
+          fill=mLightBrown!12, draw=mLightBrown] (pdb)
+        {PDB reference\\structures};
+    \draw[arr, color=mLightBrown] (pdb) -- (us);
 
+    \node[box, below=0.45cm of cf,
+          fill=predBlue!10, draw=predBlue] (traj)
+        {Recycle snapshots\\(trajectory)};
+    \draw[arr, color=predBlue] (cf) -- (traj);
   \end{tikzpicture}
   \end{center}
-  \vspace{0.3em}
+  \vspace{0.4em}
   \begin{columns}[T]
-    \begin{column}{0.48\textwidth}
-      \small \textbf{Inference}: 5 models $\times$ 3 recycles; best model
-      ranked by mean pLDDT; no templates (reduces leakage)
+    \begin{column}{0.32\textwidth}
+      \small \textbf{Ref.\ prep}: mmCIF $\to$ align chain $\to$ trim domain $\to$
+      remove unresolved residues
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \small \textbf{Evaluation}: US-align against preprocessed reference PDBs;
-      outputs TM-score, RMSD, pLDDT
+    \begin{column}{0.32\textwidth}
+      \small \textbf{Inference}: no templates (reduces leakage);
+      no Amber relaxation; model selected by pLDDT
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \small \textbf{Metric}: \alert{reference-normalized TM-score} from US-align;
+      also RMSD, aligned length, pLDDT, PAE
     \end{column}
   \end{columns}
 \end{frame}
 
 % ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 8: Evaluation Metrics
+% SLIDE 7 — Trajectory instrumentation
 % ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{Evaluation Metrics}
+\begin{frame}{Trajectory instrumentation: saving the model's refinement path}
+  \begin{center}
+    \large
+    \alert{30} targets $\;\times\;$ \alert{5} models $\;\times\;$ \alert{4} recycle snapshots
+    $\;=\;$ \alert{600} recycle structures
+  \end{center}
+  \vspace{0.4em}
   \begin{columns}[T]
-    \begin{column}{0.32\textwidth}
-      \begin{block}{TM-score}
-        \textbf{Fold topology similarity}\\[0.3em]
-        Range: 0\,--\,1\\[0.2em]
-        \alert{$\geq 0.5$}: same fold\\[0.2em]
-        $\approx 1.0$: near-identical\\[0.4em]
-        \small Normalized by reference length — not sensitive to local errors
-      \end{block}
+    \begin{column}{0.52\textwidth}
+      \small
+      \renewcommand{\arraystretch}{1.35}
+      \begin{tabular}{@{}lrl@{}}
+        \toprule
+        Output & Count & What it enables \\
+        \midrule
+        Recycle PDBs      & 600       & TM / RMSD over recycling \\
+        Final PDBs        & 150       & rank-1 vs.\ best-of-5 \\
+        Confidence files  & 750       & pLDDT / PAE per snapshot \\
+        Local error rows  & 129{,}350 & per-residue calibration \\
+        Convergence rows  & 450       & delta metrics per recycle \\
+        MSA metrics       & 30        & homology-depth analysis \\
+        \bottomrule
+      \end{tabular}
     \end{column}
-    \begin{column}{0.32\textwidth}
-      \begin{block}{RMSD}
-        \textbf{Backbone deviation}\\[0.3em]
-        Units: Ångströms (\AA)\\[0.2em]
-        Lower\,$=$\,more accurate\\[0.2em]
-        $<\!2$\,\AA: experimental-grade\\[0.4em]
-        \small Root mean square C$_\alpha$ distances after optimal superposition
-      \end{block}
-    \end{column}
-    \begin{column}{0.32\textwidth}
-      \begin{block}{pLDDT}
-        \textbf{Self-confidence}\\[0.3em]
-        Range: 0\,--\,100\\[0.2em]
-        Per-residue score\\[0.2em]
-        $>\!90$: very high confidence\\[0.4em]
-        \small AlphaFold2 built-in output — not trained directly on accuracy
+    \begin{column}{0.44\textwidth}
+      \vspace{0.2em}
+      \begin{block}{Why this matters}
+        Instead of evaluating only the \textbf{final ranked structure},
+        I evaluated every model at every recycle step.\\[0.5em]
+        This lets us ask:
+        \begin{itemize}
+          \setlength\itemsep{0.2em}
+          \item Does recycling improve accuracy?
+          \item When does confidence track accuracy?
+          \item Is rank\_001 always the best model?
+        \end{itemize}
       \end{block}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 9: Main Results
+% SLIDE 8 — Final accuracy
 % ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{Main Results: 30 Targets}
+\begin{frame}{Result 1: ColabFold recovers the correct fold for most targets}
   \begin{columns}[T]
-    \begin{column}{0.35\textwidth}
-      \vspace{0.3em}
+    \begin{column}{0.34\textwidth}
+      \vspace{0.4em}
       \begin{block}{Headline numbers}
-        \renewcommand{\arraystretch}{1.3}
+        \renewcommand{\arraystretch}{1.35}
         \begin{tabular}{@{}ll@{}}
-          Completed   & \alert{30\,/\,30}\\
-          TM $\geq$ 0.5 & \alert{96.7\,\%}\\
-          Median TM   & \alert{0.862}\\
-          Median RMSD & \alert{2.08\,\AA}\\
-          Mean pLDDT  & \alert{82.2}\\
+          Evaluated    & 30\,/\,30 \\
+          TM $\geq$ 0.5 & \alert{29\,/\,30} \\
+                       & \alert{96.7\,\%} \\
+          Median TM    & \alert{0.862} \\
+          Median RMSD  & \alert{2.08\,\AA} \\
+          Only failure & T1043-D1 \\
+                       & (TM\,$=$\,0.313) \\
         \end{tabular}
       \end{block}
       \vspace{0.5em}
-      \small TM $\geq 0.5$ is the standard threshold for a correct fold topology
+      \small TM\,$\geq$\,0.5 is the standard threshold for correct fold topology
     \end{column}
-    \begin{column}{0.62\textwidth}
+    \begin{column}{0.63\textwidth}
       \includegraphics[width=\linewidth]{../eval/figures/fig2_overall_accuracy.png}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 10: Accuracy by Category
+% SLIDE 9 — Difficulty and MSA depth
 % ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{Accuracy by CASP14 Difficulty Category}
+\begin{frame}{Result 2: Difficulty and MSA depth explain much of the variance}
   \begin{columns}[T]
-    \begin{column}{0.54\textwidth}
+    \begin{column}{0.49\textwidth}
       \includegraphics[width=\linewidth]{../eval/figures/fig3_accuracy_by_category.png}
-    \end{column}
-    \begin{column}{0.43\textwidth}
-      \vspace{0.3em}
-      \small
-      \begin{tabular}{@{}lrrr@{}}
+      \vspace{0.15em}
+      \centering\small
+      \begin{tabular}{@{}lrr@{}}
         \toprule
-        Category  & $n$ & Med.\ TM & Med.\ RMSD \\
+        Category  & $n$ & Median TM \\
         \midrule
-        TBM-easy  & 4  & \alert{0.954} & 1.25\,\AA \\
-        TBM-hard  & 7  & 0.869         & 1.98\,\AA \\
-        FM/TBM    & 4  & 0.892         & 1.42\,\AA \\
-        FM        & 13 & 0.825         & 2.47\,\AA \\
-        MultiDom  & 2  & 0.814         & 2.85\,\AA \\
+        TBM-easy  & 4  & \alert{0.954} \\
+        TBM-hard  & 7  & 0.869 \\
+        FM/TBM    & 4  & 0.892 \\
+        FM        & 13 & 0.825 \\
+        MultiDom  & 2  & 0.814 \\
         \bottomrule
       \end{tabular}
-      \vspace{0.55em}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \includegraphics[width=\linewidth]{../eval/figures/fig9_msa_depth_vs_accuracy.png}
+      \vspace{0.15em}
+      \small
       \begin{itemize}
-        \setlength\itemsep{0.3em}
-        \item Template-based targets most accurate
-        \item FM has the \textit{widest} spread — some near-perfect, some failures
-        \item Single outlier: T1043-D1 (TM\,$=$\,0.31)
+        \setlength\itemsep{0.35em}
+        \item \textbf{T1043-D1}: Neff\,=\,2 $\;\Rightarrow\;$ TM\,=\,0.313 \\(the only failure)
+        \item \textbf{T1025-D1}: Neff\,=\,8521 $\;\Rightarrow\;$ TM\,=\,0.989
+        \item \textbf{T1039-D1}: Neff\,=\,4 but TM\,=\,0.825\\MSA depth helps, but is not destiny
       \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 11: Confidence and Length
+% SLIDE 10 — Recycling dynamics
 % ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{pLDDT as a Confidence Proxy}
+\begin{frame}{Result 3: Recycling improves average accuracy, but not monotonically}
   \begin{columns}[T]
-    \begin{column}{0.49\textwidth}
-      \includegraphics[width=\linewidth]{../eval/figures/fig5_confidence_vs_accuracy.png}
-      \begin{center}
-        \small Spearman $\rho = 0.56$,\; $p = 0.001$\\[0.2em]
-        \alert{Higher pLDDT reliably predicts higher TM-score}
-      \end{center}
+    \begin{column}{0.60\textwidth}
+      \includegraphics[width=\linewidth]{../eval/figures/fig11_recycle_tm_score.png}
     \end{column}
-    \begin{column}{0.49\textwidth}
-      \includegraphics[width=\linewidth]{../eval/figures/fig4_length_vs_accuracy.png}
-      \begin{center}
-        \small Spearman $\rho = -0.02$,\; $p = 0.90$\\[0.2em]
-        \alert{Domain length has no effect on accuracy}
-      \end{center}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 12: Case Study — High Accuracy
-% ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{Case Study: Near-Perfect Prediction (T1025-D1)}
-  \begin{columns}[T]
-    \begin{column}{0.49\textwidth}
-      \includegraphics[width=\linewidth]{img/struct_high.png}
-      \begin{center}
-        \small
-        \textcolor{predBlue}{$\blacksquare$}\; Prediction (ColabFold)\quad
-        \textcolor{refRed}{$\blacksquare$}\; Reference (PDB)
-      \end{center}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{block}{T1025-D1 — TBM-easy, 257 residues}
-        \renewcommand{\arraystretch}{1.3}
-        \begin{tabular}{@{}ll@{}}
-          TM-score  & \alert{0.989} \\
-          RMSD      & \alert{0.70\,\AA} \\
-          pLDDT     & \alert{95.1} \\
-        \end{tabular}
+    \begin{column}{0.37\textwidth}
+      \vspace{0.3em}
+      \begin{block}{Mean TM improves}
+        \centering
+        Recycle 0 $\;\to\;$ Recycle 3\\[0.3em]
+        \alert{0.705 $\;\to\;$ 0.769}
       \end{block}
-      \vspace{0.4em}
-      \includegraphics[width=\linewidth]{../runs/outputs/gpu1/03_T1025-D1_plddt.png}
-      \vspace{0.2em}
-      \small All 5 models agree tightly;\\
-      uniformly high pLDDT throughout
+      \vspace{0.5em}
+      \small
+      \begin{itemize}
+        \setlength\itemsep{0.4em}
+        \item Most targets converge within recycle 1
+        \item \textbf{6 targets}: accuracy \textit{regresses} during recycling
+        \item \textbf{5 targets}: pLDDT rises without accuracy gain
+        \item This is \textbf{prediction refinement}, not a physical folding pathway
+      \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 13: Case Study — Low Accuracy
+% SLIDE 11 — Model ranking reliability
 % ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{Case Study: Prediction Failure (T1043-D1)}
+\begin{frame}{Result 4: The top-ranked model is usually close — but often not the true best}
   \begin{columns}[T]
-    \begin{column}{0.49\textwidth}
-      \includegraphics[width=\linewidth]{img/struct_low.png}
-      \begin{center}
-        \small
-        \textcolor{predBlue}{$\blacksquare$}\; Prediction (ColabFold)\quad
-        \textcolor{refRed}{$\blacksquare$}\; Reference (NMR)
-      \end{center}
+    \begin{column}{0.55\textwidth}
+      \includegraphics[width=\linewidth]{../eval/figures/fig6_rank1_vs_bestof5_gap.png}
     \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{alertblock}{T1043-D1 — FM, 149 residues (NMR)}
-        \renewcommand{\arraystretch}{1.3}
+    \begin{column}{0.42\textwidth}
+      \vspace{0.3em}
+      \begin{alertblock}{pLDDT-based ranking}
+        \renewcommand{\arraystretch}{1.25}
         \begin{tabular}{@{}ll@{}}
-          TM-score  & \alert{0.313} \\
-          RMSD      & \alert{5.05\,\AA} \\
-          pLDDT     & \alert{37.9} \\
+          Correct (rank-1 = best TM)  & 8\,/\,30 \\
+                                      & (27\,\%) \\
+          Mismatch                    & 22\,/\,30 \\
+                                      & (73\,\%) \\
+          Median gap                  & $\approx$\,0.02\,TM \\
+          Maximum gap                 & $\approx$\,0.095\,TM \\
         \end{tabular}
       \end{alertblock}
-      \vspace{0.4em}
-      \includegraphics[width=\linewidth]{../runs/outputs/gpu1/08_T1043-D1_plddt.png}
-      \vspace{0.2em}
-      \small Low pLDDT correctly flags failure:\\
-      limited evolutionary signal; protein\\
-      may be intrinsically disordered
+      \vspace{0.5em}
+      \small
+      ColabFold ranks monomer models by pLDDT — a useful heuristic, but imprecise.\\[0.4em]
+      \textit{The median gap is modest. But for high-stakes use, inspecting all five models matters.}
     \end{column}
   \end{columns}
 \end{frame}
 
 % ─────────────────────────────────────────────────────────────────────────────
-% SLIDE 14: Summary
+% SLIDE 12 — Local confidence calibration
 % ─────────────────────────────────────────────────────────────────────────────
-\begin{frame}{Summary and Conclusions}
+\begin{frame}{Result 5: pLDDT mostly knows where the structure is wrong}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \includegraphics[width=\linewidth]{../eval/figures/fig7_plddt_vs_ca_error.png}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \includegraphics[width=\linewidth]{../eval/figures/fig8_binned_plddt_error.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
   \begin{columns}[T]
     \begin{column}{0.50\textwidth}
-      \textbf{What we found:}
+      \small
       \begin{itemize}
-        \setlength\itemsep{0.45em}
-        \item \alert{96.7\,\%} of predictions have correct fold topology
-        \item Median TM-score\,=\,\alert{0.862}, RMSD\,=\,\alert{2.08\,\AA}
-        \item Template-based targets easiest (TBM-easy median TM $= 0.95$)
-        \item FM targets hardest — widest performance spread
-        \item pLDDT is a reliable self-confidence signal ($\rho = 0.56$)
-        \item Domain length has no predictive effect
+        \setlength\itemsep{0.25em}
+        \item pLDDT $>$ 90: predicts TM $\geq$ 0.9 in $>$90\% of cases
+        \item pLDDT $<$ 50: reliably flags failure
+        \item pLDDT 70--90: correct topology, variable global accuracy
       \end{itemize}
     \end{column}
     \begin{column}{0.47\textwidth}
-      \begin{block}{Caveats}
-        \begin{itemize}
-          \setlength\itemsep{0.25em}
-          \item Directional replication, not the original blind CASP14
-          \item No templates used (different from some full AF2 runs)
-          \item Missing/unresolved residues excluded from input and scoring
-        \end{itemize}
-      \end{block}
-      \vspace{0.4em}
-      \begin{alertblock}{Takeaway}
-        AlphaFold2 delivers near-experimental accuracy for the
-        \textbf{vast majority} of proteins.
+      \begin{alertblock}{Key caveat}
+        \small \textbf{T1029-D1}: pLDDT\,=\,94.95 but TM\,=\,0.529\\[0.2em]
+        High local confidence $\neq$ globally correct structure —
+        especially for dynamic or NMR targets
       \end{alertblock}
     \end{column}
   \end{columns}
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────────────────────
+% SLIDE 13 — Case studies
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{frame}{Three case studies: success, failure, and misleading confidence}
+  \begin{columns}[T]
+    %--- T1025-D1 ---
+    \begin{column}{0.33\textwidth}
+      \begin{block}{\centering T1025-D1 — success}
+        \centering
+        \includegraphics[width=0.86\linewidth]{img/struct_high.png}\\[0.25em]
+        \small
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{@{}ll@{}}
+          Category & TBM-easy \\
+          TM-score & \alert{0.989} \\
+          RMSD     & \alert{0.70\,\AA} \\
+          pLDDT    & \alert{95.1} \\
+          Neff     & 8{,}521 \\
+        \end{tabular}\\[0.3em]
+        Deep MSA; near-perfect prediction; uniformly high confidence
+      \end{block}
+    \end{column}
+    %--- T1043-D1 ---
+    \begin{column}{0.33\textwidth}
+      \begin{alertblock}{\centering T1043-D1 — failure}
+        \centering
+        \includegraphics[width=0.86\linewidth]{img/struct_low.png}\\[0.25em]
+        \small
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{@{}ll@{}}
+          Category & FM \\
+          TM-score & \alert{0.313} \\
+          RMSD     & \alert{5.05\,\AA} \\
+          pLDDT    & \alert{37.9} \\
+          Neff     & 2 \\
+        \end{tabular}\\[0.3em]
+        Minimal MSA; structural collapse; pLDDT correctly signals unreliability
+      \end{alertblock}
+    \end{column}
+    %--- T1029-D1 ---
+    \begin{column}{0.33\textwidth}
+      \begin{block}{\centering T1029-D1 — misleading confidence}
+        \centering
+        \includegraphics[width=0.86\linewidth]{../runs/outputs/gpu1/11_T1029-D1_plddt.png}\\[0.25em]
+        \small
+        \renewcommand{\arraystretch}{1.2}
+        \begin{tabular}{@{}ll@{}}
+          Category & FM \\
+          TM-score & \alert{0.529} \\
+          RMSD     & \alert{4.16\,\AA} \\
+          pLDDT    & \alert{94.95} \\
+        \end{tabular}\\[0.3em]
+        Extremely high confidence; NMR dynamics; global accuracy only moderate
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.25em}
+  \centering\tiny
+  Recycle animations: \texttt{eval/animations/\{T1025,T1043,T1029\}-D1/} \quad|\quad
+  Recycle endpoints are true ColabFold outputs; interpolated frames are for visualization only.
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────────────────────
+% SLIDE 14 — Takeaways
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{frame}{ColabFold is strong — but the final structure is not the whole story}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{1.\ Final accuracy}
+        \textbf{29/30} targets recover correct topology\\
+        Median TM\,=\,\alert{0.862}, RMSD\,=\,\alert{2.08\,\AA}
+      \end{block}
+      \vspace{0.3em}
+      \begin{block}{2.\ Recycling}
+        Average TM improves \alert{0.705 $\to$ 0.769}\\
+        But 6 targets regress; 5 gain false confidence
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{3.\ Confidence}
+        pLDDT is a useful \textit{local} signal\\
+        High pLDDT \alert{does not guarantee} global correctness
+      \end{block}
+      \vspace{0.3em}
+      \begin{block}{4.\ Ranking and MSA}
+        rank\_001 often near-best, but only \alert{27\,\%} strict match\\
+        Shallow MSA is the strongest failure predictor
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.45em}
+  \begin{alertblock}{}
+    \centering
+    AlphaFold2-style predictions are best treated not as single static answers, but as
+    \textbf{confidence-scored model outputs} whose trajectory, MSA support, and alternative
+    ranked models all matter.
+  \end{alertblock}
+  \vspace{0.15em}
+  \centering\tiny
+  Limitations: directional replication (not blind CASP); 30 targets; no templates; reference structures already public.
+\end{frame}
+
+% ─────────────────────────────────────────────────────────────────────────────
+% APPENDIX
+% ─────────────────────────────────────────────────────────────────────────────
+\appendix
+
+\begin{frame}[noframenumbering]{Appendix A — Full pipeline and inference details}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Inference settings}
+      \begin{itemize}
+        \setlength\itemsep{0.3em}
+        \item ColabFold 1.6.1\,/\,AlphaFold2-PTM
+        \item 5 models per target, 3 recycle iterations
+        \item No templates — reduces released-structure leakage
+        \item No Amber relaxation — does not affect backbone topology
+        \item Monomer models ranked by mean pLDDT; rank\_001 used for evaluation
+        \item MSA: ColabFold public MMseqs2 server (serial)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Hardware and timing}
+      \begin{itemize}
+        \setlength\itemsep{0.3em}
+        \item 2$\times$ RTX 6000 Ada GPUs (local)
+        \item Targets sharded across GPUs by sequence length
+        \item Total inference: $\approx$\,32 minutes for 30 targets
+        \item Mean per-target: $\approx$\,126\,s
+        \item Shortest: T1082-D1 (75 aa) — 21\,s
+        \item Longest: T1036s1-D1 (621 aa) — 341\,s
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[noframenumbering]{Appendix B — Reference preprocessing}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Steps}
+      \begin{enumerate}
+        \setlength\itemsep{0.35em}
+        \item Download raw mmCIF from RCSB PDB
+        \item Align raw chain to official CASP target sequence
+        \item Trim to domain boundary (benchmark CSV)
+        \item Remove unresolved / missing residues
+        \item Write processed PDB + FASTA
+      \end{enumerate}
+      \vspace{0.4em}
+      \small Prediction FASTAs contain \textit{only resolved residues} so evaluation is fair:
+      predicted vs.\ experimentally observed only.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Reference structure quality (selected)}
+      \small
+      \begin{tabular}{@{}lrr@{}}
+        \toprule
+        Target & Resolved & Fraction \\
+        \midrule
+        T1025-D1   & 257\,/\,257 & 1.000 \\
+        T1026-D1   & 146\,/\,146 & 1.000 \\
+        T1032-D1   & 166\,/\,170 & 0.976 \\
+        T1030-D1   & 152\,/\,154 & 0.987 \\
+        T1042-D1   & 267\,/\,276 & 0.967 \\
+        T1036s1-D1 & 583\,/\,621 & 0.939 \\
+        \bottomrule
+      \end{tabular}\\[0.4em]
+      T1036s1-D1 has 38 missing residues in an internal gap region.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[noframenumbering]{Appendix C — Metrics definitions}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \begin{block}{TM-score}
+        Fold topology similarity\\[0.2em]
+        Range: 0\,--\,1\\
+        $\geq$\,0.5: same fold\\
+        $\approx$\,1.0: near-identical\\[0.3em]
+        \small Reference-length normalized; not sensitive to local errors; standard CASP metric
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{RMSD / C$_\alpha$ error}
+        Backbone deviation\\[0.2em]
+        Units: Ångströms\\
+        Lower = more accurate\\
+        $<$\,2\,\AA: experimental grade\\[0.3em]
+        \small Root mean square C$_\alpha$ distances after optimal superposition
+      \end{block}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \begin{block}{pLDDT / PAE / Neff}
+        \textbf{pLDDT}: per-residue confidence (0--100) — AlphaFold2 built-in output\\[0.2em]
+        \textbf{PAE}: predicted aligned error; residue/domain relative placement uncertainty\\[0.2em]
+        \textbf{Neff}: diversity-weighted effective MSA sequences
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[noframenumbering]{Appendix D — Runtime and hardware}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \includegraphics[width=\linewidth]{../eval/figures/fig15_length_vs_runtime.png}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \includegraphics[width=\linewidth]{../eval/figures/fig16_msa_depth_vs_runtime.png}
+    \end{column}
+  \end{columns}
+  \vspace{0.35em}
+  \centering\small
+  Mean runtime $\approx$\,126\,s per target.
+  Total: $\approx$\,32 min across 2 GPUs running in parallel.\\
+  Runtime scales approximately with sequence length squared (attention complexity).
+\end{frame}
+
+\begin{frame}[noframenumbering]{Appendix E — Full target results table}
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{@{}llrrrrrr@{}}
+    \toprule
+    Target & Category & Length & Mean pLDDT & TM-score & RMSD & Aligned & Max PAE \\
+    \midrule
+    T1024-D1   & TBM-easy & 193 & 93.77 & 0.9457 & 1.32 & 193 & 27.69 \\
+    T1024-D2   & TBM-easy & 204 & 89.17 & 0.9619 & 1.18 & 198 & 28.50 \\
+    T1025-D1   & TBM-easy & 257 & 95.13 & 0.9891 & 0.70 & 257 & 26.27 \\
+    T1026-D1   & TBM-hard & 146 & 83.15 & 0.8982 & 1.55 & 145 & 28.20 \\
+    T1029-D1   & FM       & 125 & 94.95 & 0.5294 & 4.16 & 105 & 27.31 \\
+    T1030-D1   & TBM-hard & 154 & 93.59 & 0.6534 & 3.94 & 146 & 28.44 \\
+    T1030-D2   & TBM-hard & 119 & 75.31 & 0.8054 & 1.98 & 110 & 30.16 \\
+    T1031-D1   & FM       &  95 & 86.64 & 0.9141 & 1.49 &  95 & 26.94 \\
+    T1032-D1   & TBM-hard & 170 & 88.54 & 0.7167 & 2.84 & 151 & 30.72 \\
+    T1033-D1   & FM       & 100 & 78.29 & 0.8242 & 2.47 &  98 & 29.11 \\
+    T1035-D1   & FM/TBM   & 102 & 72.46 & 0.7708 & 2.41 &  94 & 29.16 \\
+    T1038-D1   & FM       & 114 & 88.15 & 0.9249 & 1.48 & 112 & 29.61 \\
+    T1038-D2   & FM/TBM   &  76 & 89.46 & 0.8501 & 1.91 &  75 & 26.61 \\
+    T1039-D1   & FM       & 161 & 57.76 & 0.8252 & 2.24 & 150 & 28.95 \\
+    T1040-D1   & FM       & 130 & 67.04 & 0.6033 & 3.20 & 102 & 29.83 \\
+    T1041-D1   & FM       & 242 & 78.54 & 0.8847 & 2.41 & 236 & 29.67 \\
+    T1043-D1   & FM       & 148 & 37.92 & 0.3125 & 5.05 &  82 & 30.08 \\
+    T1046s1-D1 & FM/TBM   &  72 & 93.80 & 0.9330 & 0.93 &  71 & 28.94 \\
+    T1046s2-D1 & TBM-hard & 141 & 92.45 & 0.9660 & 0.88 & 141 & 20.48 \\
+    T1049-D1   & FM       & 134 & 93.36 & 0.9340 & 1.19 & 130 & 20.83 \\
+    T1056-D1   & TBM-hard & 169 & 95.37 & 0.9741 & 0.88 & 169 & 23.34 \\
+    T1064-D1   & FM       &  92 & 79.50 & 0.8728 & 1.89 &  89 & 27.38 \\
+    T1082-D1   & FM/TBM   &  75 & 93.95 & 0.9730 & 0.53 &  73 & 22.36 \\
+    T1099-D1   & TBM-hard & 178 & 94.32 & 0.8694 & 2.18 & 178 & 28.59 \\
+    T1027-D1   & FM       &  99 & 84.32 & 0.6561 & 2.55 &  89 & 28.17 \\
+    T1036s1-D1 & TBM-easy & 621 & 83.02 & 0.7178 & 5.18 & 529 & 31.38 \\
+    T1037-D1   & FM       & 404 & 77.74 & 0.8544 & 3.01 & 377 & 31.44 \\
+    T1042-D1   & FM       & 276 & 70.23 & 0.6486 & 4.56 & 240 & 31.00 \\
+    T1030-D0   & MultiDom & 273 & 85.17 & 0.6924 & 3.99 & 241 & 31.14 \\
+    T1038-D0   & MultiDom & 190 & 89.39 & 0.9350 & 1.70 & 188 & 30.30 \\
+    \bottomrule
+  \end{tabular}
 \end{frame}
 
 \end{document}
