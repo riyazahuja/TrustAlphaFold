@@ -83,3 +83,8 @@ has_fastas() {
   local dir="$1"
   compgen -G "$dir/*.fasta" >/dev/null
 }
+
+has_colabfold_inputs() {
+  local dir="$1"
+  compgen -G "$dir/*.fasta" >/dev/null || compgen -G "$dir/*.a3m" >/dev/null
+}
