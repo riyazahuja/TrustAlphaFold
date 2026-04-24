@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020) (preloaded format=pdflatex 2026.4.13)  24 APR 2026 09:51
+This is pdfTeX, Version 3.14159265-2.6-1.40.21 (TeX Live 2020) (preloaded format=pdflatex 2026.4.13)  24 APR 2026 10:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1161,20 +1161,12 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmss' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
- (./slides.nav)
-<img/struct_high.png, id=17, 578.16pt x 433.62pt>
-File: img/struct_high.png Graphic file (type png)
-<use img/struct_high.png>
-Package pdftex.def Info: img/struct_high.png  used on input line 60.
-(pdftex.def)             Requested size: 157.85791pt x 118.38902pt.
- [1
+ (./slides.nav) [1
 
-{/usr/share/texlive/texmf-dist/fonts/map/pdftex/updmap/pdftex.map} <./img/struc
-t_high.png>]
+{/usr/share/texlive/texmf-dist/fonts/map/pdftex/updmap/pdftex.map}]
 LaTeX Font Info:    Trying to load font information for TS1+cmss on input line 
-98.
-
-(/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmss.fd
+94.
+ (/usr/share/texlive/texmf-dist/tex/latex/base/ts1cmss.fd
 File: ts1cmss.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -1186,120 +1178,187 @@ Package microtype Info: Loading generic protrusion settings for font family
 ] [3
 
 ]
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd)
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg)
-(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd)
-(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg)
-(/usr/share/texlive/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd)
-[4
+<../alphafold_schematic.png, id=41, 942.52126pt x 321.2pt>
+File: ../alphafold_schematic.png Graphic file (type png)
+<use ../alphafold_schematic.png>
+Package pdftex.def Info: ../alphafold_schematic.png  used on input line 144.
+(pdftex.def)             Requested size: 408.42584pt x 139.18665pt.
+ [4
 
-] [5
+ <../alphafold_schematic.png>]
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `cmss' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 204
+.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 204
+.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+(/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+LaTeX Font Info:    Trying to load font information for OT1+mathkerncmss on inp
+ut line 204.
+
+(/usr/share/texlive/texmf-dist/tex/latex/sansmathaccent/ot1mathkerncmss.fd
+File: ot1mathkerncmss.fd 2020/01/31 Fontinst v1.933 font definitions for OT1/ma
+thkerncmss.
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `mathkerncmss' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+[5
 
 ] [6
 
-] [7
+] (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg)
+Underfull \hbox (badness 1910) in paragraph at lines 299--299
+[]|$[]$ \T1/cmss/m/n/8 (+20) over aligned C$[]$
+ []
+
+
+Underfull \hbox (badness 1596) in paragraph at lines 299--299
+[]|\T1/cmss/bx/n/8 (+20) Neff / MSA
+ []
+
+
+Underfull \hbox (badness 1048) in paragraph at lines 299--299
+[]|\T1/cmss/m/n/8 (+20) Depth counts aligned ho-mologs. Neff $\OMS/cmsy/m/n/8 ^
+^Y
+ []
+
+
+Underfull \hbox (badness 10000) in alignment at lines 299--299
+[][][] 
+ []
+
+[7
 
 ]
-<../eval/figures/fig2_overall_accuracy.png, id=74, 722.7pt x 289.08pt>
+<../eval/figures/fig2_overall_accuracy.png, id=80, 722.7pt x 289.08pt>
 File: ../eval/figures/fig2_overall_accuracy.png Graphic file (type png)
 <use ../eval/figures/fig2_overall_accuracy.png>
 Package pdftex.def Info: ../eval/figures/fig2_overall_accuracy.png  used on inp
-ut line 344.
+ut line 326.
 (pdftex.def)             Requested size: 274.1657pt x 109.66628pt.
  [8
 
  <../eval/figures/fig2_overall_accuracy.png>]
-Overfull \hbox (0.65384pt too wide) in paragraph at lines 374--374
+Overfull \hbox (0.65384pt too wide) in paragraph at lines 356--356
 [][] 
  []
 
-<img/slide_msa_depth_vs_accuracy.png, id=82, 534.798pt x 303.534pt>
+<img/slide_msa_depth_vs_accuracy.png, id=89, 534.798pt x 303.534pt>
 File: img/slide_msa_depth_vs_accuracy.png Graphic file (type png)
 <use img/slide_msa_depth_vs_accuracy.png>
 Package pdftex.def Info: img/slide_msa_depth_vs_accuracy.png  used on input lin
-e 374.
+e 356.
 (pdftex.def)             Requested size: 236.78886pt x 134.39368pt.
 [9
 
  <./img/slide_msa_depth_vs_accuracy.png>]
-<img/slide_recycle_tm_dynamics.png, id=91, 534.798pt x 303.534pt>
+<img/slide_recycle_tm_dynamics.png, id=97, 534.798pt x 303.534pt>
 File: img/slide_recycle_tm_dynamics.png Graphic file (type png)
 <use img/slide_recycle_tm_dynamics.png>
 Package pdftex.def Info: img/slide_recycle_tm_dynamics.png  used on input line 
-400.
+382.
 (pdftex.def)             Requested size: 233.16566pt x 132.33727pt.
  [10
 
  <./img/slide_recycle_tm_dynamics.png>]
-<img/slide_rank1_vs_bestof5.png, id=98, 462.528pt x 339.669pt>
+<img/slide_rank1_vs_bestof5.png, id=105, 462.528pt x 339.669pt>
 File: img/slide_rank1_vs_bestof5.png Graphic file (type png)
 <use img/slide_rank1_vs_bestof5.png>
-Package pdftex.def Info: img/slide_rank1_vs_bestof5.png  used on input line 424
+Package pdftex.def Info: img/slide_rank1_vs_bestof5.png  used on input line 406
 .
 (pdftex.def)             Requested size: 226.81714pt x 166.56883pt.
  [11
 
  <./img/slide_rank1_vs_bestof5.png>]
-<img/slide_plddt_binned_error.png, id=105, 462.528pt x 303.534pt>
+<img/slide_plddt_binned_error.png, id=112, 462.528pt x 303.534pt>
 File: img/slide_plddt_binned_error.png Graphic file (type png)
 <use img/slide_plddt_binned_error.png>
 Package pdftex.def Info: img/slide_plddt_binned_error.png  used on input line 4
-49.
+32.
 (pdftex.def)             Requested size: 236.42253pt x 155.15228pt.
  [12
 
  <./img/slide_plddt_binned_error.png>]
+<img/struct_high.png, id=119, 578.16pt x 433.62pt>
 File: img/struct_high.png Graphic file (type png)
 <use img/struct_high.png>
-Package pdftex.def Info: img/struct_high.png  used on input line 499.
+Package pdftex.def Info: img/struct_high.png  used on input line 482.
 (pdftex.def)             Requested size: 114.32358pt x 85.7366pt.
-<img/struct_low.png, id=113, 578.16pt x 433.62pt>
+<img/struct_low.png, id=120, 578.16pt x 433.62pt>
 File: img/struct_low.png Graphic file (type png)
 <use img/struct_low.png>
-Package pdftex.def Info: img/struct_low.png  used on input line 499.
+Package pdftex.def Info: img/struct_low.png  used on input line 482.
 (pdftex.def)             Requested size: 114.32358pt x 85.7366pt.
-<img/struct_misleading.png, id=114, 578.16pt x 433.62pt>
+<img/struct_misleading.png, id=121, 578.16pt x 433.62pt>
 File: img/struct_misleading.png Graphic file (type png)
 <use img/struct_misleading.png>
-Package pdftex.def Info: img/struct_misleading.png  used on input line 499.
+Package pdftex.def Info: img/struct_misleading.png  used on input line 482.
 (pdftex.def)             Requested size: 114.32358pt x 85.7366pt.
  [13
 
- <./img/struct_low.png> <./img/struct_misleading.png>] [14
+ <./img/struct_high.png> <./img/struct_low.png> <./img/struct_misleading.png>] 
+[14
+
+] [15
+
+] [16
 
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\translate ' on input line 530.
+(hyperref)                removing `\translate ' on input line 558.
 
-[15
+<../alphafold_evoformer_arch.png, id=146, 939.51pt x 254.9525pt>
+File: ../alphafold_evoformer_arch.png Graphic file (type png)
+<use ../alphafold_evoformer_arch.png>
+Package pdftex.def Info: ../alphafold_evoformer_arch.png  used on input line 57
+1.
+(pdftex.def)             Requested size: 415.40701pt x 112.72797pt.
+[17
 
-] [16
+ <../alphafold_evoformer_arch.png>] [18
 
-] [17
-
-] [18
+] [19
 
 ]
-<../eval/figures/fig15_length_vs_runtime.png, id=151, 469.755pt x 325.215pt>
+<../eval/figures/fig15_length_vs_runtime.png, id=165, 469.755pt x 325.215pt>
 File: ../eval/figures/fig15_length_vs_runtime.png Graphic file (type png)
 <use ../eval/figures/fig15_length_vs_runtime.png>
 Package pdftex.def Info: ../eval/figures/fig15_length_vs_runtime.png  used on i
-nput line 647.
+nput line 649.
 (pdftex.def)             Requested size: 203.55331pt x 140.92151pt.
-<../eval/figures/fig16_msa_depth_vs_runtime.png, id=152, 469.755pt x 325.215pt>
+<../eval/figures/fig16_msa_depth_vs_runtime.png, id=166, 469.755pt x 325.215pt>
 
 File: ../eval/figures/fig16_msa_depth_vs_runtime.png Graphic file (type png)
 <use ../eval/figures/fig16_msa_depth_vs_runtime.png>
 Package pdftex.def Info: ../eval/figures/fig16_msa_depth_vs_runtime.png  used o
-n input line 647.
+n input line 649.
 (pdftex.def)             Requested size: 203.55331pt x 140.92151pt.
- [19
+ [20
 
  <../eval/figures/fig15_length_vs_runtime.png> <../eval/figures/fig16_msa_depth
-_vs_runtime.png>] [20
+_vs_runtime.png>] [21
 
-] [21
+]
+[22
 
 ]
 \tf@nav=\write6
@@ -1316,39 +1375,43 @@ Package rerunfilecheck Info: File `slides.out' has not changed.
 (rerunfilecheck)             Checksum: 5BCEA9CF7D2D9AECE7CAC4018E9F6C5B;81.
  ) 
 Here is how much of TeX's memory you used:
- 27128 strings out of 481008
- 525834 string characters out of 5909439
- 872328 words of memory out of 5000000
- 43546 multiletter control sequences out of 15000+600000
- 435019 words of font info for 152 fonts, out of 8000000 for 9000
+ 27276 strings out of 481008
+ 528444 string characters out of 5909439
+ 884428 words of memory out of 5000000
+ 43659 multiletter control sequences out of 15000+600000
+ 438303 words of font info for 162 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 131i,13n,132p,1841b,1114s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 131i,13n,132p,1841b,1160s stack positions out of 5000i,500n,10000p,200000b,80000s
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}{/usr
 /share/texlive/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}</usr/share
-/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texliv
-e/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf
--dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/f
-onts/type1/public/amsfonts/cm/cmss12.pfb></usr/share/texlive/texmf-dist/fonts/t
-ype1/public/amsfonts/cm/cmssi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
-public/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-su
-per/sfsi0600.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfs
-s0600.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfss0800.p
-fb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfss1000.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfss1095.pfb></usr/share
-/texlive/texmf-dist/fonts/type1/public/cm-super/sfss1200.pfb></usr/share/texliv
-e/texmf-dist/fonts/type1/public/cm-super/sfss1440.pfb></usr/share/texlive/texmf
--dist/fonts/type1/public/cm-super/sfss2074.pfb></usr/share/texlive/texmf-dist/f
-onts/type1/public/cm-super/sfss2488.pfb></usr/share/texlive/texmf-dist/fonts/ty
-pe1/public/cm-super/sfsx0800.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
-lic/cm-super/sfsx1000.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-
-super/sfsx1095.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/s
-fsx1200.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfsx1728
-.pfb>
-Output written on slides.pdf (21 pages, 1840719 bytes).
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmss8.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmssi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmssi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/am
+sfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cms
+y8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0600.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/cm-super/sfsi0600.pfb></usr/share/te
+xlive/texmf-dist/fonts/type1/public/cm-super/sfss0600.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/cm-super/sfss1000.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/cm-super/sfss1095.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/cm-super/sfss1200.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/cm-super/sfss1440.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-sup
+er/sfss2074.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfss
+2488.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfsx0800.pf
+b></usr/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfsx1000.pfb></usr
+/share/texlive/texmf-dist/fonts/type1/public/cm-super/sfsx1095.pfb></usr/share/
+texlive/texmf-dist/fonts/type1/public/cm-super/sfsx1200.pfb></usr/share/texlive
+/texmf-dist/fonts/type1/public/cm-super/sfsx1728.pfb>
+Output written on slides.pdf (22 pages, 2187193 bytes).
 PDF statistics:
- 256 PDF objects out of 1000 (max. 8388607)
- 184 compressed objects within 2 object streams
- 44 named destinations out of 1000 (max. 500000)
- 61029 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 284 PDF objects out of 1000 (max. 8388607)
+ 201 compressed objects within 3 object streams
+ 46 named destinations out of 1000 (max. 500000)
+ 68719 words of extra memory for PDF output out of 74296 (max. 10000000)
 

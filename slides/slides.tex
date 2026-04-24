@@ -26,8 +26,8 @@
 \newcommand{\source}[1]{\vspace{0.2em}{\centering\tiny #1\par}}
 \newcommand{\tightitems}{\setlength\itemsep{0.28em}}
 
-\title{Beyond Final Accuracy}
-\subtitle{A trajectory-aware evaluation of ColabFold on 30 CASP14 targets}
+\title{When to Trust AlphaFold}
+% \subtitle{Accuracy, confidence, and recycling dynamics in ColabFold}
 \author{Riyaz Ahuja}
 \institute{Great Ideas in Computational Biology II}
 \date{April 2026}
@@ -36,63 +36,59 @@
 
 % SLIDE 1
 \begin{frame}[plain]
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.58\textwidth}
-      \vspace{1.0cm}
-      {\LARGE\bfseries Beyond Final Accuracy\par}
-      \vspace{0.35cm}
-      {\large A trajectory-aware evaluation of ColabFold on 30 CASP14 targets\par}
-      \vspace{0.8cm}
-      {\normalsize Riyaz Ahuja\par}
-      {\small Great Ideas in Computational Biology II \quad | \quad April 2026\par}
-      \vspace{0.65cm}
-      \begin{alertblock}{Thesis}
-        \small ColabFold is highly accurate on this benchmark, but practical trust
-        depends on confidence, MSA support, ranked alternatives, and refinement behavior.
-      \end{alertblock}
-    \end{column}
-    \begin{column}{0.38\textwidth}
-      \centering
-      \includegraphics[width=\linewidth]{img/struct_high.png}\\[-0.2em]
-      {\tiny Prediction/reference overlay for T1025-D1}
-    \end{column}
-  \end{columns}
+  \vspace{1.35cm}
+  {\LARGE\bfseries When to Trust AlphaFold\par}
+  % \vspace{0.42cm}
+  % {\large A trajectory-aware evaluation of ColabFold on 30 CASP14 targets\par}
+  \vspace{1.25cm}
+  {\normalsize Riyaz Ahuja\par}
+  \vspace{0.15cm}
+  {\small Great Ideas in Computational Biology II\par}
+  \vspace{0.1cm}
+  {\small April 2026\par}
 \end{frame}
 
 % SLIDE 2
-\begin{frame}{The problem: sequence is easy to read, structure is hard to know}
+\begin{frame}{Motivation: structure links sequence to biological mechanism}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.50\textwidth}
+    \begin{column}{0.52\textwidth}
+      \textbf{Why structure matters}
+      \vspace{0.2em}
+      \small
       \begin{itemize}
         \tightitems
-        \item Protein function depends on 3D structure: catalysis, binding,
-          signaling, and disease mechanisms.
-        \item Experimental structures are powerful, but expensive and incomplete.
-        \item AlphaFold2 made high-accuracy structure prediction practical for many
-          proteins, especially after its CASP14 performance.
+        \item 3D structure determines active sites, interfaces, domain placement,
+          and many disease mechanisms.
+        \item Experimental structures are the gold standard, but coverage is sparse
+          relative to modern sequence databases.
+        \item Predicted structures now influence annotation, variant interpretation,
+          mechanism, and design.
       \end{itemize}
-      \vspace{0.4em}
-      \source{Context: Jumper et al., \textit{Nature} 2021; CASP14.}
+      \vspace{0.35em}
+      \centering
+      The next question is reliability:\\
+      \alert{when is the predicted structure safe to trust?}
     \end{column}
-    \begin{column}{0.45\textwidth}
+    \begin{column}{0.43\textwidth}
       \centering
       \begin{tikzpicture}[
         >=Stealth,
         box/.style={draw=mDarkTeal, fill=mDarkTeal!8, rounded corners=3pt,
-          minimum width=3.7cm, minimum height=0.82cm, align=center, font=\small},
+          minimum width=3.85cm, minimum height=0.68cm, align=center, font=\small},
+        warn/.style={draw=mLightBrown, fill=mLightBrown!10, rounded corners=3pt,
+          minimum width=3.85cm, minimum height=0.68cm, align=center, font=\small},
         arr/.style={->, thick, color=mDarkTeal}
       ]
-        \node[box] (seq) {Amino acid sequence};
-        \node[box, below=0.45cm of seq] (str) {3D folded structure};
-        \node[box, below=0.45cm of str] (fun) {Function, binding, mechanism};
-        \draw[arr] (seq) -- (str);
-        \draw[arr] (str) -- (fun);
+        \node[box] (seq) {Sequence\\public databases};
+        \node[box, below=0.30cm of seq] (pred) {Prediction\\ColabFold / AlphaFold2};
+        \node[warn, below=0.30cm of pred] (trust) {Trust diagnostics\\confidence, ranking, MSA};
+        \node[box, below=0.30cm of trust] (str) {3D structure\\fold, domains, interfaces};
+        \node[box, below=0.30cm of str] (use) {Biological use\\function, variants, design};
+        \draw[arr] (seq) -- (pred);
+        \draw[arr, color=mLightBrown] (pred) -- (trust);
+        \draw[arr, color=mLightBrown] (trust) -- (str);
+        \draw[arr] (str) -- (use);
       \end{tikzpicture}
-      \vspace{0.6em}
-      \begin{block}{Presentation framing}
-        \centering\small This is not a repo walkthrough. It is a trustworthiness
-        analysis of AlphaFold2-style predictions.
-      \end{block}
     \end{column}
   \end{columns}
 \end{frame}
@@ -133,44 +129,18 @@
 \end{frame}
 
 % SLIDE 4
-\begin{frame}{How AlphaFold2/ColabFold turns sequence into structure}
-  \begin{center}
-  \begin{tikzpicture}[
-    >=Stealth,
-    box/.style={draw=mDarkTeal, fill=mDarkTeal!8, rounded corners=4pt,
-      minimum height=0.78cm, minimum width=2.18cm, align=center, font=\scriptsize},
-    arr/.style={->, thick, color=mDarkTeal},
-    note/.style={font=\scriptsize\color{mDarkTeal!70}}
-  ]
-    \node[box] (seq) at (0,0) {Sequence\\input};
-    \node[box] (msa) at (2.75,0) {MSA\\homologs};
-    \node[box] (evo) at (5.50,0) {Evoformer\\residue + pair};
-    \node[box] (str) at (8.25,0) {Structure\\module};
-    \node[box] (out) at (11.00,0) {Outputs\\PDB, pLDDT, PAE};
-    \draw[arr] (seq) -- (msa);
-    \draw[arr] (msa) -- (evo);
-    \draw[arr] (evo) -- (str);
-    \draw[arr] (str) -- (out);
-    \draw[arr, dashed, color=mLightBrown]
-      (str.south) -- ++(0,-0.55) -- (5.50,-0.55) -- (evo.south);
-    \node[note, color=mLightBrown] at (6.90,-0.78)
-      {recycling: feed prediction back in};
-  \end{tikzpicture}
-  \end{center}
-  \vspace{0.25em}
+\begin{frame}{How AlphaFold2 turns sequence into a confidence-scored structure}
+  \vspace{-0.25em}
+  \centering
+  \includegraphics[width=\textwidth,height=0.61\textheight,keepaspectratio]{../alphafold_schematic.png}
+  \vspace{-0.25em}
   \scriptsize
-  \renewcommand{\arraystretch}{1.04}
-  \begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.20\textwidth}X X@{}}
-    \toprule
-    Component & Intuition & Analysis it motivates \\
-    \midrule
-    MSA & homologs encode constraints & Neff/MSA depth vs. TM \\
-    Recycling & repeated refinement passes & TM/RMSD over snapshots \\
-    Multiple models & five ranked alternatives & rank\_001 vs. best-of-5 \\
-    pLDDT/PAE & confidence is an output & local error and failure modes \\
-    \bottomrule
-  \end{tabularx}
-  \source{Architecture context: Jumper et al., \textit{Nature} 2021; ColabFold: Mirdita et al., \textit{Nature Methods} 2022.}
+  % \begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.16\textwidth}X@{}}
+  %   MSA support & motivates Neff/depth analysis: evolutionary information is a major input signal. \\
+  %   Recycling & motivates trajectory analysis: predicted structure and representations are fed back for refinement. \\
+  %   pLDDT/PAE & motivate trustworthiness analysis: the model outputs confidence, not just coordinates. \\
+  % \end{tabularx}
+  \source{Architecture schematic from Jumper et al., \textit{Nature} 2021. In this project, templates were disabled.}
 \end{frame}
 
 % SLIDE 5
@@ -234,86 +204,98 @@
 \end{frame}
 
 % SLIDE 6
-\begin{frame}{Pipeline: sequence to ColabFold to US-align evaluation}
-  \begin{center}
-  \begin{tikzpicture}[
-    >=Stealth,
-    node distance=0.22cm and 0.36cm,
-    box/.style={draw=mDarkTeal, fill=mDarkTeal!8, rounded corners=3pt,
-      minimum height=0.78cm, minimum width=2.05cm, align=center, font=\scriptsize},
-    arr/.style={->, thick, color=mDarkTeal}
-  ]
-    \node[box] (target) {CASP14\\metadata};
-    \node[box, right=of target] (ref) {Reference\\preprocessing};
-    \node[box, right=of ref] (fasta) {FASTA + PDB\\inputs};
-    \node[box, right=of fasta] (cf) {ColabFold 1.6.1\\5 models, 3 recycles};
-    \node[box, right=of cf] (eval) {US-align\\against reference};
-    \draw[arr] (target) -- (ref);
-    \draw[arr] (ref) -- (fasta);
-    \draw[arr] (fasta) -- (cf);
-    \draw[arr] (cf) -- (eval);
-    \node[box, below=0.42cm of cf, fill=predBlue!10, draw=predBlue] (traj)
-      {Recycle\\snapshots};
-    \node[box, below=0.42cm of eval, fill=mLightBrown!12, draw=mLightBrown] (tables)
-      {Metrics tables\\and figures};
-    \draw[arr, color=predBlue] (cf) -- (traj);
-    \draw[arr, color=mLightBrown] (eval) -- (tables);
-  \end{tikzpicture}
-  \end{center}
-  \vspace{0.55em}
+\begin{frame}{Pipeline: clean references, run ColabFold, evaluate every output}
+  \vspace{-0.35em}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.32\textwidth}
-      \begin{block}{Prediction}
-        \small AlphaFold2-PTM; no templates; no Amber relaxation.
-      \end{block}
+    \begin{column}{0.31\textwidth}
+      \centering\small\textbf{1. Reference preprocessing}\\[-0.2em]
+      \begin{tikzpicture}[
+        >=Stealth,
+        box/.style={draw=mDarkTeal, fill=mDarkTeal!8, rounded corners=3pt,
+          minimum width=3.45cm, minimum height=0.58cm, align=center, font=\scriptsize},
+        arr/.style={->, thick, color=mDarkTeal}
+      ]
+        \node[box] (meta) {CASP14 metadata\\target, chain, domain};
+        \node[box, below=0.20cm of meta] (raw) {official sequence\\+ RCSB mmCIF};
+        \node[box, below=0.20cm of raw] (trim) {align chain\\trim to domain\\drop unresolved residues};
+        \node[box, below=0.20cm of trim] (clean) {processed FASTA\\processed reference PDB};
+        \draw[arr] (meta) -- (raw);
+        \draw[arr] (raw) -- (trim);
+        \draw[arr] (trim) -- (clean);
+      \end{tikzpicture}
     \end{column}
-    \begin{column}{0.32\textwidth}
-      \begin{block}{Evaluation}
-        \small Reference-normalized TM-score, RMSD, aligned length.
-      \end{block}
+    \begin{column}{0.34\textwidth}
+      \centering\small\textbf{2. ColabFold prediction}\\[-0.2em]
+      \begin{tikzpicture}[
+        >=Stealth,
+        box/.style={draw=predBlue, fill=predBlue!8, rounded corners=3pt,
+          minimum width=3.75cm, minimum height=0.58cm, align=center, font=\scriptsize},
+        arr/.style={->, thick, color=predBlue}
+      ]
+        \node[box] (fasta) {processed FASTA};
+        \node[box, below=0.20cm of fasta] (msa) {MMseqs2 MSA\\via ColabFold};
+        \node[box, below=0.20cm of msa] (infer) {AlphaFold2-PTM inference\\5 models, 3 recycles\\no templates, no Amber};
+        \node[box, below=0.20cm of infer] (out) {150 final PDBs\\600 recycle PDBs\\750 confidence files};
+        \draw[arr] (fasta) -- (msa);
+        \draw[arr] (msa) -- (infer);
+        \draw[arr] (infer) -- (out);
+      \end{tikzpicture}
     \end{column}
-    \begin{column}{0.32\textwidth}
-      \begin{block}{Diagnostics}
-        \small pLDDT, PAE, recycle deltas, MSA depth, ranking gaps.
-      \end{block}
+    \begin{column}{0.31\textwidth}
+      \centering\small\textbf{3. Evaluation and analysis}\\[-0.2em]
+      \begin{tikzpicture}[
+        >=Stealth,
+        box/.style={draw=mLightBrown, fill=mLightBrown!11, rounded corners=3pt,
+          minimum width=3.45cm, minimum height=0.58cm, align=center, font=\scriptsize},
+        arr/.style={->, thick, color=mLightBrown}
+      ]
+        \node[box] (align) {US-align\\prediction vs. reference};
+        \node[box, below=0.20cm of align] (parse) {parse pLDDT/PAE\\MSA depth, Neff\\ranking gaps};
+        \node[box, below=0.20cm of parse] (local) {local C$_\alpha$ error\\trajectory deltas};
+        \node[box, below=0.20cm of local] (tables) {tables, figures\\case studies};
+        \draw[arr] (align) -- (parse);
+        \draw[arr] (parse) -- (local);
+        \draw[arr] (local) -- (tables);
+      \end{tikzpicture}
     \end{column}
   \end{columns}
+  % \vspace{0.25em}
+  % \begin{alertblock}{}
+  %   \centering\scriptsize
+  %   The recycle snapshots are evaluated as part of the same pipeline, so trajectory analysis is not a separate side experiment.
+  %   Reference fairness comes from comparing predictions only to processed, resolved reference residues.
+  % \end{alertblock}
 \end{frame}
 
 % SLIDE 7
-\begin{frame}{Trajectory instrumentation: saving the refinement path}
-  \begin{center}
-    {\Large \alert{30} targets $\times$ \alert{5} models $\times$ \alert{4} recycle snapshots
-    $=$ \alert{600} recycle structures}
-  \end{center}
-  \vspace{0.5em}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.56\textwidth}
-      \scriptsize
-      \renewcommand{\arraystretch}{1.10}
-      \begin{tabular}{@{}lrl@{}}
-        \toprule
-        Output & Count & What it enables \\
-        \midrule
-        Recycle PDBs & 600 & accuracy over recycling \\
-        Final PDBs & 150 & rank-1 vs. best-of-5 \\
-        Confidence files & 750 & pLDDT/PAE trajectory \\
-        Local error rows & 129,350 & residue calibration \\
-        Convergence rows & 450 & recycle deltas \\
-        MSA metrics & 30 & homology-support analysis \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-    \begin{column}{0.40\textwidth}
-      \begin{alertblock}{Why this is the pivot}
-        \small A final PDB answers ``what did it predict?'' The trajectory and
-        confidence files let us ask \alert{how it got there} and whether the model
-        knew when it was unreliable.
-      \end{alertblock}
-      \vspace{0.4em}
-      \small This is prediction refinement, not a physical folding simulation.
-    \end{column}
-  \end{columns}
+\begin{frame}{Evaluation metrics: what each number means}
+  \vspace{-0.2em}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.04}
+  \begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.13\textwidth}p{0.40\textwidth}p{0.41\textwidth}@{}}
+    \toprule
+    Metric & How it is computed & Interpretation in this project \\
+    \midrule
+    TM-score &
+    After US-align mapping/superposition:
+    $\mathrm{TM}=\max L_{\mathrm{ref}}^{-1}\sum_i [1+(d_i/d_0(L_{\mathrm{ref}}))^2]^{-1}$. &
+    Length-normalized global fold similarity, 0--1. TM $\geq 0.5$ is treated as same-topology success. \\
+    RMSD &
+    $\sqrt{N^{-1}\sum_i \|R x_i+t-y_i\|^2}$ over aligned C$_\alpha$ atoms after optimal rigid-body fit. &
+    Backbone deviation in \AA. Lower is better, but it is sensitive to outliers and aligned-region choice. \\
+    pLDDT &
+    Network-predicted local distance-difference-test per residue, scaled 0--100; not computed from the reference. &
+    Local confidence signal. I compare it to actual aligned C$_\alpha$ error residue by residue. \\
+    PAE &
+    Matrix $\mathrm{PAE}_{ij}$: expected position error of residue $j$ if residue $i$ is aligned to its true position. &
+    Relative placement uncertainty, especially useful for domain/domain or region/region relationships. \\
+    Neff / MSA depth &
+    Depth counts aligned homologs. Neff $\approx\sum_s 1/m_s$, where $m_s$ counts sequences within the 80\% identity cluster of sequence $s$. &
+    Homology-support diagnostic. Low Neff is a warning sign, but not a deterministic failure rule. \\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.35em}
+  \source{US-align supplies TM-score/RMSD; ColabFold supplies pLDDT/PAE; MSA statistics are parsed from A3M alignments.}
 \end{frame}
 
 % SLIDE 8
@@ -424,26 +406,27 @@
 \end{frame}
 
 % SLIDE 12
-\begin{frame}{Result 5: pLDDT mostly knows where the structure is wrong}
+\begin{frame}{Result 5: pLDDT is directionally informative about local error}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.60\textwidth}
       \includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{img/slide_plddt_binned_error.png}
     \end{column}
     \begin{column}{0.36\textwidth}
-      \begin{block}{Residue-level calibration}
-        \scriptsize Joined per-residue pLDDT to aligned C$_\alpha$ error across
-        \alert{129,350} local-error rows.
+      \begin{block}{What is pooled}
+        \scriptsize All targets, all five models, and recycle/final snapshots:
+        \alert{129,350} aligned residue rows. This is not rank-1 finals only.
       \end{block}
       \scriptsize
+      \textbf{Read this as a trend, not final-model error.}
+      \vspace{0.15em}
       \begin{itemize}
         \tightitems
-        \item Low pLDDT reliably marks high-error regions.
-        \item pLDDT 70--90 often means correct topology, but variable global quality.
-        \item High local confidence is not a proof of global correctness.
+        \item Higher pLDDT bins have lower pooled median aligned C$_\alpha$ error.
+        \item Large absolute values reflect early recycle states, weaker models,
+          failures, and badly aligned regions.
+        \item High confidence can still mislead globally: T1029-D1 has pLDDT 94.95
+          but TM 0.529.
       \end{itemize}
-      \begin{alertblock}{Caveat}
-        \scriptsize T1029-D1 has pLDDT 94.95 but TM 0.529.
-      \end{alertblock}
     \end{column}
   \end{columns}
 \end{frame}
@@ -499,6 +482,18 @@
 \end{frame}
 
 % SLIDE 14
+\begin{frame}[plain]{}
+  \centering
+  \vfill
+  {\Huge Show video demos\par}
+  \vspace{0.45cm}
+  {\large Recycle trajectory animations\par}
+  \vspace{0.25cm}
+  {\normalsize T1025-D1 success \quad T1043-D1 failure \quad T1029-D1 high-confidence mismatch\par}
+  \vfill
+\end{frame}
+
+% SLIDE 15
 \begin{frame}{Takeaways: strong predictions, but not single unquestionable answers}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.49\textwidth}
@@ -524,27 +519,55 @@
     \textbf{confidence-scored model outputs} whose trajectory, MSA support, and
     ranked alternatives all matter.
   \end{alertblock}
-  \source{Limitations: 30 targets; not blind CASP; no templates; public references.}
+\end{frame}
+
+% SLIDE 16
+\begin{frame}{Limitations and future work}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Limitations}
+        \small
+        \begin{itemize}
+          \tightitems
+          \item 30 CASP14-derived targets; useful benchmark, but not exhaustive.
+          \item Not blind CASP: reference structures were already public.
+          \item No templates and no Amber relaxation, so this tests one controlled
+            ColabFold setting.
+          \item Recycle trajectories are prediction refinement, not physical folding
+            pathways.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Future work}
+        \small
+        \begin{itemize}
+          \tightitems
+          \item Separate confidence calibration for final models vs recycle
+            snapshots.
+          \item Use PAE more directly for domain-placement and multi-domain errors.
+          \item Expand to more targets, newer ColabFold/AlphaFold settings, and
+            template-enabled comparisons.
+          \item Test model-disagreement features as ranking or warning signals.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
 \end{frame}
 
 \appendix
 
 % APPENDIX A
-\begin{frame}[noframenumbering]{Backup: AlphaFold2 architecture terms}
+\begin{frame}[noframenumbering]{Backup: Evoformer block detail}
+  \centering
+  \includegraphics[width=\textwidth,height=0.70\textheight,keepaspectratio]{../alphafold_evoformer_arch.png}
+  \vspace{0.2em}
   \scriptsize
-  \renewcommand{\arraystretch}{1.08}
-  \begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.22\textwidth}X X@{}}
-    \toprule
-    Term & What it means & Why it matters here \\
-    \midrule
-    MSA representation & Per-residue information across homologous sequences & MSA depth can affect accuracy \\
-    Pair representation & Learned residue-residue relationship features & Encodes global fold constraints \\
-    Evoformer & Attention-based module updating MSA and pair representations & Main learned reasoning block \\
-    Structure module & Geometry-aware module producing atomic coordinates & Source of final and recycle PDBs \\
-    Recycling & Reuse of predicted structure/features as input for another pass & Enables trajectory analysis \\
-    pLDDT / PAE & Local confidence and predicted aligned error & Enables trustworthiness analysis \\
-    \bottomrule
+  \begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.18\textwidth}X@{}}
+    MSA track & row/column attention propagates information across homologous sequences and positions. \\
+    Pair track & triangle updates/attention refine residue-residue geometry constraints before coordinates are built. \\
   \end{tabularx}
+  \source{Evoformer schematic from Jumper et al., \textit{Nature} 2021.}
 \end{frame}
 
 % APPENDIX B
@@ -579,27 +602,6 @@
 \end{frame}
 
 % APPENDIX C
-\begin{frame}[noframenumbering]{Backup: metrics definitions}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.32\textwidth}
-      \begin{block}{TM-score}
-        \small Fold similarity from 0 to 1. TM $\geq$ 0.5 is commonly interpreted as same fold/topology.
-      \end{block}
-    \end{column}
-    \begin{column}{0.32\textwidth}
-      \begin{block}{RMSD / C$_\alpha$ error}
-        \small Backbone distance after structural superposition. Lower is better; local error is residue-level.
-      \end{block}
-    \end{column}
-    \begin{column}{0.32\textwidth}
-      \begin{block}{pLDDT / PAE / Neff}
-        \small pLDDT = local confidence; PAE = relative placement uncertainty; Neff = diversity-weighted MSA support.
-      \end{block}
-    \end{column}
-  \end{columns}
-\end{frame}
-
-% APPENDIX D
 \begin{frame}[noframenumbering]{Backup: reference preprocessing}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.48\textwidth}
@@ -633,7 +635,7 @@
   \end{columns}
 \end{frame}
 
-% APPENDIX E
+% APPENDIX D
 \begin{frame}[noframenumbering]{Backup: runtime and hardware}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.49\textwidth}
@@ -646,7 +648,7 @@
   \source{2x RTX 6000 Ada GPUs; about 32 minutes total; mean target runtime about 126 seconds.}
 \end{frame}
 
-% APPENDIX F
+% APPENDIX E
 \begin{frame}[noframenumbering]{Backup: full target results (1/2)}
   \centering
   \tiny

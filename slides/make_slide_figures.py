@@ -179,9 +179,20 @@ def plot_plddt_binned_error() -> None:
     ax.bar(labels, grouped.values, color="#6f5aa7", width=0.68, zorder=3)
     for idx, value in enumerate(grouped.values):
         ax.text(idx, value + 0.6, f"{value:.1f}", ha="center", va="bottom", fontsize=12)
+    ax.set_title("Pooled over all targets, models, and recycle/final snapshots", fontsize=12, pad=8)
     ax.set_xlabel("pLDDT bin", fontsize=13)
-    ax.set_ylabel("Median C-alpha error (Angstrom)", fontsize=13)
+    ax.set_ylabel("Pooled median aligned C-alpha error (A)", fontsize=13)
     ax.set_ylim(0, max(grouped.values) * 1.22)
+    ax.text(
+        0.02,
+        0.94,
+        "Includes intermediate states and failures",
+        transform=ax.transAxes,
+        ha="left",
+        va="top",
+        fontsize=10.5,
+        color="#374151",
+    )
     style_axes(ax)
     save(fig, "slide_plddt_binned_error.png")
 
