@@ -26,8 +26,8 @@ OUTPUT_DIR = Path("eval/animations")
 DEFAULT_TARGETS = "T1025-D1,T1043-D1,T1029-D1"
 DEFAULT_PYMOL = Path("/home/riyaza/miniconda3/envs/pymol_render/bin/pymol")
 CAPTION = (
-    "Smooth interpolation between saved ColabFold recycle snapshots. "
-    "Only recycle endpoints are true model outputs; in-between frames are visual interpolation."
+    "Noisy walk between ColabFold recycle snapshots. "
+    "Endpoints are true model outputs; in-between frames show a jittered discrete walk."
 )
 
 
@@ -50,6 +50,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--targets", default=DEFAULT_TARGETS)
     parser.add_argument("--frames-between", type=int, default=int(os.environ.get("ANIM_FRAMES_BETWEEN", "12")))
+    parser.add_argument("--noise-coord", type=float, default=float(os.environ.get("ANIM_NOISE_COORD", "0.4")),
+                        help="Per-step noise (Å) on atom/CA coords in Brownian bridge walk")
+    parser.add_argument("--noise-plddt", type=float, default=float(os.environ.get("ANIM_NOISE_PLDDT", "1.5")),
+                        help="Per-step noise on per-residue pLDDT in Brownian bridge walk")
+    parser.add_argument("--noise-pae", type=float, default=float(os.environ.get("ANIM_NOISE_PAE", "0.6")),
+                        help="Per-step noise on PAE matrix in Brownian bridge walk")
+    parser.add_argument("--noise-metric", type=float, default=float(os.environ.get("ANIM_NOISE_METRIC", "0.01")),
+                        help="Per-step noise on scalar metrics in Brownian bridge walk")
+    parser.add_argument("--noise-seed", type=int, default=int(os.environ.get("ANIM_NOISE_SEED", "42")))
     parser.add_argument("--fps", type=int, default=int(os.environ.get("ANIM_FPS", "24")))
     parser.add_argument("--width", type=int, default=1920)
     parser.add_argument("--height", type=int, default=1080)
@@ -168,49 +177,118 @@ def load_keyframes(target_df: pd.DataFrame) -> list[AtomFrame]:
     return frames
 
 
-def smoothstep(value: float) -> float:
-    return value * value * (3.0 - 2.0 * value)
-
-
-def blend_array(a: np.ndarray | None, b: np.ndarray | None, alpha: float) -> np.ndarray | None:
+def _lerp_array(a: np.ndarray | None, b: np.ndarray | None, t: float) -> np.ndarray | None:
     if a is None or b is None:
         return a if b is None else b
     n0 = min(a.shape[0], b.shape[0])
     if a.ndim == 1:
-        return (1 - alpha) * a[:n0] + alpha * b[:n0]
+        return (1 - t) * a[:n0] + t * b[:n0]
     n1 = min(a.shape[1], b.shape[1])
-    return (1 - alpha) * a[:n0, :n1] + alpha * b[:n0, :n1]
+    return (1 - t) * a[:n0, :n1] + t * b[:n0, :n1]
 
 
-def interpolate_frames(keyframes: list[AtomFrame], frames_between: int) -> list[dict[str, Any]]:
-    frames = []
+def _brownian_bridge(rng: np.random.Generator, n_steps: int, step_noise: float, shape: tuple[int, ...]) -> np.ndarray:
+    """Return an (n_steps+1, *shape) array: correlated walk that is exactly 0 at indices 0 and n_steps."""
+    increments = rng.normal(0.0, step_noise, (n_steps + 1,) + shape)
+    increments[0] = 0.0
+    W = np.cumsum(increments, axis=0)
+    # Subtract linear ramp so W[0] and W[n_steps] are both 0
+    ramp = np.linspace(0.0, 1.0, n_steps + 1)
+    for _ in shape:
+        ramp = ramp[:, np.newaxis]
+    return W - ramp * W[n_steps : n_steps + 1]
+
+
+def noisy_walk_frames(
+    keyframes: list[AtomFrame],
+    frames_between: int,
+    noise_coord: float = 0.4,
+    noise_plddt: float = 1.5,
+    noise_pae: float = 0.6,
+    noise_metric: float = 0.01,
+    rng_seed: int = 42,
+) -> list[dict[str, Any]]:
+    """Biased random walk between keyframes via Brownian bridge.
+
+    Each frame is a small correlated step from the previous one (not an independent sample),
+    drifting linearly toward the next keyframe and landing exactly on the true value.
+    """
+    rng = np.random.default_rng(rng_seed)
+    frames: list[dict[str, Any]] = []
+
     for idx in range(len(keyframes) - 1):
         left = keyframes[idx]
         right = keyframes[idx + 1]
-        for step in range(frames_between):
-            raw_alpha = step / frames_between
-            alpha = smoothstep(raw_alpha)
-            metrics = {}
+        N = frames_between
+
+        coord_bridge = _brownian_bridge(rng, N, noise_coord, left.coords.shape)
+        ca_bridge = _brownian_bridge(rng, N, noise_coord, left.ca_coords.shape)
+        bf_bridge = _brownian_bridge(rng, N, noise_plddt * 0.5, left.bfactors.shape)
+
+        n_plddt = min(len(left.plddt), len(right.plddt)) if left.plddt is not None and right.plddt is not None else 0
+        plddt_bridge = _brownian_bridge(rng, N, noise_plddt, (n_plddt,)) if n_plddt else None
+
+        if left.pae is not None and right.pae is not None:
+            n0 = min(left.pae.shape[0], right.pae.shape[0])
+            n1 = min(left.pae.shape[1], right.pae.shape[1])
+            pae_bridge = _brownian_bridge(rng, N, noise_pae, (n0, n1))
+        else:
+            pae_bridge = None
+
+        # Per-metric scalar bridges
+        metric_bridges: dict[str, np.ndarray | None] = {}
+        for key in left.metrics:
+            a, b = left.metrics[key], right.metrics[key]
+            if not math.isnan(a) and not math.isnan(b):
+                metric_bridges[key] = _brownian_bridge(rng, N, noise_metric, ())
+            else:
+                metric_bridges[key] = None
+
+        for step in range(N):
+            t = step / N
+
+            coords = _lerp_array(left.coords, right.coords, t) + coord_bridge[step]
+            ca_coords = _lerp_array(left.ca_coords, right.ca_coords, t) + ca_bridge[step]
+            bfactors = np.clip(_lerp_array(left.bfactors, right.bfactors, t) + bf_bridge[step], 0.0, 100.0)
+
+            plddt: np.ndarray | None
+            if plddt_bridge is not None:
+                plddt = np.clip(_lerp_array(left.plddt, right.plddt, t) + plddt_bridge[step], 0.0, 100.0)
+            else:
+                plddt = _lerp_array(left.plddt, right.plddt, t)
+
+            pae: np.ndarray | None
+            if pae_bridge is not None:
+                base_pae = _lerp_array(left.pae, right.pae, t)
+                pae = np.clip(base_pae + pae_bridge[step], 0.0, 30.0)
+            else:
+                pae = _lerp_array(left.pae, right.pae, t)
+
+            metrics: dict[str, float] = {}
             for key in left.metrics:
-                a = left.metrics[key]
-                b = right.metrics[key]
-                metrics[key] = (1 - alpha) * a + alpha * b if not math.isnan(a) and not math.isnan(b) else math.nan
+                a, b = left.metrics[key], right.metrics[key]
+                if not math.isnan(a) and not math.isnan(b) and metric_bridges[key] is not None:
+                    metrics[key] = (1.0 - t) * a + t * b + float(metric_bridges[key][step])
+                else:
+                    metrics[key] = math.nan
+
             frames.append(
                 {
                     "left_recycle": left.recycle_index,
                     "right_recycle": right.recycle_index,
-                    "recycle_float": (1 - alpha) * left.recycle_index + alpha * right.recycle_index,
-                    "alpha": alpha,
+                    "recycle_float": (1.0 - t) * left.recycle_index + t * right.recycle_index,
+                    "alpha": t,
                     "atoms": left.atoms,
-                    "coords": (1 - alpha) * left.coords + alpha * right.coords,
-                    "bfactors": (1 - alpha) * left.bfactors + alpha * right.bfactors,
-                    "ca_coords": (1 - alpha) * left.ca_coords + alpha * right.ca_coords,
-                    "plddt": blend_array(left.plddt, right.plddt, alpha),
-                    "pae": blend_array(left.pae, right.pae, alpha),
+                    "coords": coords,
+                    "bfactors": bfactors,
+                    "ca_coords": ca_coords,
+                    "plddt": plddt,
+                    "pae": pae,
                     "metrics": metrics,
                     "is_real_snapshot": step == 0,
                 }
             )
+
     last = keyframes[-1]
     frames.append(
         {
@@ -525,7 +603,15 @@ def main() -> None:
             model_id = int(final_rows.sort_values("tm_score", ascending=False).iloc[0]["model_id"])
             target_df = target_df[target_df["model_id"].eq(model_id)]
         keyframes = load_keyframes(target_df)
-        frames = interpolate_frames(keyframes, args.frames_between)
+        frames = noisy_walk_frames(
+            keyframes,
+            args.frames_between,
+            noise_coord=args.noise_coord,
+            noise_plddt=args.noise_plddt,
+            noise_pae=args.noise_pae,
+            noise_metric=args.noise_metric,
+            rng_seed=args.noise_seed,
+        )
         ref_path = Path(str(target_df.iloc[0]["reference_pdb_path"]))
         _, _, _, ref_ca, _ = parse_atom_records(ref_path)
         pdb_dir = target_dir / "interpolated_pdbs"
