@@ -95,37 +95,36 @@
 
 % SLIDE 3
 \begin{frame}{Project question: when should we trust a prediction?}
-  \begin{center}
-    \large
-    How accurate are ColabFold predictions on CASP14-derived targets, and how do
-    \alert{accuracy, confidence, ranking, MSA support, and recycling dynamics} interact?
-  \end{center}
-  \vspace{0.6em}
+  \vspace{-0.1em}
+  \centering
+  \normalsize
+  How accurate are ColabFold predictions on CASP14-derived targets, and how do
+  \alert{accuracy, confidence, ranking, MSA support, and recycling dynamics} interact?
+  \vspace{0.35em}
+
+  \scriptsize Core idea: treat predictions as \textbf{confidence-scored model outputs}, not single unquestionable answers.
+  \vspace{0.35em}
+
+  \small\textbf{Core contributions / takeaways}
+  \vspace{0.2em}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.24\textwidth}
-      \begin{block}{\centering Final accuracy}
-        \centering\small Does the final structure recover the fold?
+    \begin{column}{0.49\textwidth}
+      \begin{block}{1. Accuracy}
+        \small 29/30 targets recover topology; median TM = \alert{0.862}.
+      \end{block}
+      \begin{block}{2. Recycling}
+        \small Average TM improves, but some targets plateau or regress.
       \end{block}
     \end{column}
-    \begin{column}{0.24\textwidth}
-      \begin{block}{\centering Trajectory}
-        \centering\small Does recycling improve or destabilize predictions?
+    \begin{column}{0.49\textwidth}
+      \begin{block}{3. Confidence}
+        \small pLDDT is useful locally; high pLDDT can still mislead globally.
       \end{block}
-    \end{column}
-    \begin{column}{0.24\textwidth}
-      \begin{block}{\centering Confidence}
-        \centering\small Does pLDDT identify local error?
-      \end{block}
-    \end{column}
-    \begin{column}{0.24\textwidth}
-      \begin{block}{\centering Ranking}
-        \centering\small Is rank\_001 actually the best model?
+      \begin{block}{4. Practical use}
+        \small Inspect MSA support and all five models when accuracy matters.
       \end{block}
     \end{column}
   \end{columns}
-  \vspace{0.7em}
-  \centering\small
-  Core contribution: evaluate the model's \alert{outputs as evidence}, not just as a single answer.
 \end{frame}
 
 % SLIDE 4
@@ -144,42 +143,30 @@
 \end{frame}
 
 % SLIDE 5
-\begin{frame}{Benchmark: 30 curated CASP14-derived targets}
+\begin{frame}{Methods: benchmark and evaluation workflow}
+  \vspace{-0.35em}
   \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.39\textwidth}
-      \begin{block}{Dataset}
-        \centering
-        {\huge 30}\\[-0.1em]
-        {\scriptsize targets with experimental references}
-      \end{block}
+    \begin{column}{0.50\textwidth}
+      \centering\small\textbf{30 curated CASP14-derived targets}\\[0.2em]
       \scriptsize
-      \begin{itemize}
-        \tightitems
-        \item All aggregate analyses use all 30 targets.
-        \item References are trimmed to resolved residues.
-        \item Includes template-based, free-modeling, long, and multi-domain cases.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.57\textwidth}
-      \scriptsize
-      \renewcommand{\arraystretch}{1.08}
-      \begin{tabular}{@{}lrrr@{}}
+      \renewcommand{\arraystretch}{1.03}
+      \begin{tabular}{@{}lrr@{}}
         \toprule
-        Category & $n$ & Length range & Role in benchmark \\
+        Category & $n$ & Length range \\
         \midrule
-        TBM-easy & 4 & 193--621 aa & high-support cases \\
-        TBM-hard & 7 & 119--178 aa & harder templates \\
-        FM/TBM & 4 & 72--102 aa & mixed regime \\
-        FM & 13 & 92--404 aa & novel-fold stress \\
-        MultiDom & 2 & 190--273 aa & domain placement \\
+        TBM-easy & 4 & 193--621 aa \\
+        TBM-hard & 7 & 119--178 aa \\
+        FM/TBM & 4 & 72--102 aa \\
+        FM & 13 & 92--404 aa \\
+        MultiDom & 2 & 190--273 aa \\
         \midrule
-        \textbf{Total} & \textbf{30} & 72--621 aa & all analyses \\
+        \textbf{Total} & \textbf{30} & 72--621 aa \\
         \bottomrule
       \end{tabular}
-      \vspace{0.45em}
+      \vspace{0.35em}
       \centering
       \begin{tikzpicture}[
-        x=0.38cm, y=0.39cm,
+        x=0.29cm, y=0.34cm,
         lab/.style={font=\scriptsize, anchor=east},
         val/.style={font=\scriptsize, anchor=west}
       ]
@@ -199,72 +186,34 @@
         \draw[fill=softPurple!70, draw=softPurple] (0.2,-0.28) rectangle +(2,0.45);
         \node[val] at (2.45,-0.05) {2};
       \end{tikzpicture}
+      \vspace{0.15em}
+      {\tiny\parbox{0.86\linewidth}{\centering All aggregate analyses use all 30 targets; references are trimmed to resolved residues.}}
     \end{column}
-  \end{columns}
-\end{frame}
-
-% SLIDE 6
-\begin{frame}{Pipeline: clean references, run ColabFold, evaluate every output}
-  \vspace{-0.35em}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.31\textwidth}
-      \centering\small\textbf{1. Reference preprocessing}\\[-0.2em]
+    \begin{column}{0.47\textwidth}
+      \centering\small\textbf{End-to-end workflow}\\[0.2em]
       \begin{tikzpicture}[
         >=Stealth,
+        node distance=0.40cm,
         box/.style={draw=mDarkTeal, fill=mDarkTeal!8, rounded corners=3pt,
-          minimum width=3.45cm, minimum height=0.58cm, align=center, font=\scriptsize},
+          minimum width=4.65cm, minimum height=0.50cm, align=center, font=\scriptsize},
+        outbox/.style={draw=predBlue, fill=predBlue!8, rounded corners=3pt,
+          minimum width=4.65cm, minimum height=0.50cm, align=center, font=\scriptsize},
+        evalbox/.style={draw=mLightBrown, fill=mLightBrown!11, rounded corners=3pt,
+          minimum width=4.65cm, minimum height=0.50cm, align=center, font=\scriptsize},
         arr/.style={->, thick, color=mDarkTeal}
       ]
-        \node[box] (meta) {CASP14 metadata\\target, chain, domain};
-        \node[box, below=0.20cm of meta] (raw) {official sequence\\+ RCSB mmCIF};
-        \node[box, below=0.20cm of raw] (trim) {align chain\\trim to domain\\drop unresolved residues};
-        \node[box, below=0.20cm of trim] (clean) {processed FASTA\\processed reference PDB};
-        \draw[arr] (meta) -- (raw);
-        \draw[arr] (raw) -- (trim);
-        \draw[arr] (trim) -- (clean);
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.34\textwidth}
-      \centering\small\textbf{2. ColabFold prediction}\\[-0.2em]
-      \begin{tikzpicture}[
-        >=Stealth,
-        box/.style={draw=predBlue, fill=predBlue!8, rounded corners=3pt,
-          minimum width=3.75cm, minimum height=0.58cm, align=center, font=\scriptsize},
-        arr/.style={->, thick, color=predBlue}
-      ]
-        \node[box] (fasta) {processed FASTA};
-        \node[box, below=0.20cm of fasta] (msa) {MMseqs2 MSA\\via ColabFold};
-        \node[box, below=0.20cm of msa] (infer) {AlphaFold2-PTM inference\\5 models, 3 recycles\\no templates, no Amber};
-        \node[box, below=0.20cm of infer] (out) {150 final PDBs\\600 recycle PDBs\\750 confidence files};
-        \draw[arr] (fasta) -- (msa);
-        \draw[arr] (msa) -- (infer);
-        \draw[arr] (infer) -- (out);
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \centering\small\textbf{3. Evaluation and analysis}\\[-0.2em]
-      \begin{tikzpicture}[
-        >=Stealth,
-        box/.style={draw=mLightBrown, fill=mLightBrown!11, rounded corners=3pt,
-          minimum width=3.45cm, minimum height=0.58cm, align=center, font=\scriptsize},
-        arr/.style={->, thick, color=mLightBrown}
-      ]
-        \node[box] (align) {US-align\\prediction vs. reference};
-        \node[box, below=0.20cm of align] (parse) {parse pLDDT/PAE\\MSA depth, Neff\\ranking gaps};
-        \node[box, below=0.20cm of parse] (local) {local C$_\alpha$ error\\trajectory deltas};
-        \node[box, below=0.20cm of local] (tables) {tables, figures\\case studies};
-        \draw[arr] (align) -- (parse);
-        \draw[arr] (parse) -- (local);
-        \draw[arr] (local) -- (tables);
+        \node[box] (raw) {CASP14 metadata + sequence + reference mmCIF};
+        \node[box, below=of raw] (prep) {preprocess: chain/domain trim + resolved residues};
+        \node[outbox, below=of prep] (cf) {ColabFold: MMseqs2 MSA, AF2-PTM\\5 models, 3 recycles, no templates};
+        \node[outbox, below=of cf] (outputs) {outputs: 150 final PDBs + 600 recycle PDBs\\+ pLDDT/PAE confidence files};
+        \node[evalbox, below=of outputs] (eval) {US-align + diagnostics:\\TM/RMSD, ranking, Neff, local C$_\alpha$ error};
+        \draw[arr] (raw) -- (prep);
+        \draw[arr] (prep) -- (cf);
+        \draw[arr, color=predBlue] (cf) -- (outputs);
+        \draw[arr, color=mLightBrown] (outputs) -- (eval);
       \end{tikzpicture}
     \end{column}
   \end{columns}
-  % \vspace{0.25em}
-  % \begin{alertblock}{}
-  %   \centering\scriptsize
-  %   The recycle snapshots are evaluated as part of the same pipeline, so trajectory analysis is not a separate side experiment.
-  %   Reference fairness comes from comparing predictions only to processed, resolved reference residues.
-  % \end{alertblock}
 \end{frame}
 
 % SLIDE 7
@@ -414,13 +363,12 @@
     \begin{column}{0.36\textwidth}
       \begin{block}{What is pooled}
         \scriptsize All targets, all five models, and recycle/final snapshots:
-        \alert{129,350} aligned residue rows. This is not rank-1 finals only.
+        \alert{129,350} aligned residue rows..
       \end{block}
       \scriptsize
-      \textbf{Read this as a trend, not final-model error.}
-      \vspace{0.15em}
       \begin{itemize}
         \tightitems
+        \item Note: this is not rank-1 final-model error.
         \item Higher pLDDT bins have lower pooled median aligned C$_\alpha$ error.
         \item Large absolute values reflect early recycle states, weaker models,
           failures, and badly aligned regions.
@@ -487,41 +435,13 @@
   \vfill
   {\Huge Show video demos\par}
   \vspace{0.45cm}
-  {\large Recycle trajectory animations\par}
-  \vspace{0.25cm}
+  % {\large Recycle trajectory animations\par}
+  % \vspace{0.25cm}
   {\normalsize T1025-D1 success \quad T1043-D1 failure \quad T1029-D1 high-confidence mismatch\par}
   \vfill
 \end{frame}
 
 % SLIDE 15
-\begin{frame}{Takeaways: strong predictions, but not single unquestionable answers}
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{0.49\textwidth}
-      \begin{block}{1. Accuracy}
-        \small 29/30 targets recover topology; median TM = \alert{0.862}.
-      \end{block}
-      \begin{block}{2. Recycling}
-        \small Average TM improves, but some targets plateau or regress.
-      \end{block}
-    \end{column}
-    \begin{column}{0.49\textwidth}
-      \begin{block}{3. Confidence}
-        \small pLDDT is useful locally; high pLDDT can still mislead globally.
-      \end{block}
-      \begin{block}{4. Practical use}
-        \small Inspect MSA support and all five models when accuracy matters.
-      \end{block}
-    \end{column}
-  \end{columns}
-  \vspace{0.5em}
-  \begin{alertblock}{Final message}
-    \centering\small AlphaFold2-style predictions are best treated as
-    \textbf{confidence-scored model outputs} whose trajectory, MSA support, and
-    ranked alternatives all matter.
-  \end{alertblock}
-\end{frame}
-
-% SLIDE 16
 \begin{frame}{Limitations and future work}
   \begin{columns}[T,onlytextwidth]
     \begin{column}{0.49\textwidth}
@@ -553,6 +473,17 @@
       \end{block}
     \end{column}
   \end{columns}
+\end{frame}
+
+\begin{frame}[plain]{}
+  \centering
+  \vfill
+  {\Huge Q \& A\par}
+  % \vspace{0.45cm}
+  % {\large Recycle trajectory animations\par}
+  % \vspace{0.25cm}
+  % {\normalsize T1025-D1 success \quad T1043-D1 failure \quad T1029-D1 high-confidence mismatch\par}
+  \vfill
 \end{frame}
 
 \appendix

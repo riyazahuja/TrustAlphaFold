@@ -1,0 +1,1135 @@
+%%%% AAAI 2023 format submission
+\documentclass[letterpaper]{article}
+\usepackage{aaai23}
+\usepackage{times}
+\usepackage{helvet}
+\usepackage{courier}
+\renewcommand{\ttdefault}{cmtt}
+\usepackage[hyphens]{url}
+\usepackage{graphicx}
+\urlstyle{rm}
+\def\UrlFont{\rm}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{array}
+
+\frenchspacing
+\setlength{\pdfpagewidth}{8.5in}
+\setlength{\pdfpageheight}{11in}
+
+\pdfinfo{
+/TemplateVersion (2023.1)
+/Title (When to Trust AlphaFold: A Trajectory-Aware Evaluation of ColabFold on CASP14 Targets)
+/Author (Riyaz Ahuja)
+}
+
+\setcounter{secnumdepth}{2}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\angstrom}{\AA}
+\newcommand{\plddt}{pLDDT}
+\newcommand{\pae}{PAE}
+\newcommand{\tm}{TM-score}
+\newcommand{\neff}{Neff}
+\newcommand{\SEthree}{\mathrm{SE}(3)}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+
+\title{When to Trust AlphaFold: A Trajectory-Aware Evaluation of ColabFold on CASP14 Targets}
+\author{
+    Riyaz Ahuja
+}
+\affiliations{
+    Carnegie Mellon University\\
+    \{riyaza\}@andrew.cmu.edu
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Protein structure prediction is now accurate enough to guide everyday
+biological interpretation, but a predicted structure is not an experimental
+fact. It is a model sample produced from a sequence, homologous sequence
+evidence, learned structural priors, refinement recycles, and confidence
+heads. This paper studies when such outputs should be trusted. I first
+formalize monomer structure prediction as inference over a constrained
+coordinate space modulo rigid motion, or equivalently as approximate
+minimization of an unknown structure-level risk. In this view, AlphaFold2 and
+ColabFold are best understood as amortized, confidence-scored conditional
+generators that attempt to produce low-risk structures without explicitly
+simulating physical folding. I then evaluate ColabFold 1.6.1 on 30 curated
+CASP14-derived targets with experimentally determined references. The final
+rank-1 predictions recover the correct topology for 29/30 targets under
+reference-normalized \tm{} $\geq 0.5$, with median \tm{} 0.862 and median
+RMSD 2.08 \angstrom. Beyond final accuracy, I analyze MSA depth, \plddt{},
+\pae{}, model ranking, residue-level local error, and recycle trajectories.
+The results show that ColabFold is usually accurate, but trustworthiness is
+not reducible to the final ranked PDB file: shallow MSA support explains the
+clearest failure, recycling improves mean accuracy but is not monotone for
+every target, rank-1 is often close but not always best by \tm{}, and high
+local confidence can still coexist with weak global agreement. The main
+contribution is a small but detailed framework for interpreting
+AlphaFold2-style predictions as confidence-scored model outputs whose
+reliability depends on agreement among mechanism, evidence, and diagnostics.
+\end{abstract}
+
+\section{Introduction}
+
+Proteins are biological machines whose functions depend on three-dimensional
+structure. A linear amino-acid sequence encodes local chemistry, secondary
+structure propensities, residue packing, active-site geometry, binding
+interfaces, and long-range allosteric couplings. The central biological
+problem is that the sequence is easy to read, while the functionally relevant
+three-dimensional structure is expensive to measure. X-ray crystallography,
+NMR spectroscopy, and cryo-EM remain the empirical standards, and the Protein
+Data Bank provides the reference archive for solved structures
+\citep{Berman2000PDB}. Yet experimental coverage is sparse compared with the
+scale of modern sequence databases, so computational structure prediction has
+become a core problem in computational biology.
+
+The biological statement of the problem is subtle. A protein sequence does
+not determine a single rigid object in isolation. It determines, together with
+solvent, pH, ligands, binding partners, oligomeric state, and cellular
+context, a distribution over conformations. Experimental structures are
+snapshots or summaries of that distribution under particular conditions.
+Nevertheless, for many folded monomeric domains there is a dominant native
+state, and predicting a representative structure is extraordinarily useful
+for interpreting function, designing experiments, identifying binding sites,
+and reasoning about mutation effects. The goal of a structure predictor is
+therefore not merely to draw a pretty ribbon diagram, but to infer a
+chemically feasible geometry that is close enough to the relevant biological
+state to support downstream reasoning.
+
+AlphaFold2 changed the practical status of this problem by producing
+near-experimental accuracy for many CASP14 targets
+\citep{Jumper2021AlphaFold,Kryshtafovych2021CASP14}. ColabFold made this
+capability easier to run locally and at scale by combining AlphaFold2-style
+models with fast MMseqs2-based multiple-sequence-alignment generation
+\citep{Mirdita2022ColabFold,Steinegger2017MMseqs2}. As a result, structure
+prediction is no longer only an algorithmic challenge. It is also a
+reliability challenge. A user must know when a predicted structure is accurate
+enough for the biological claim being made.
+
+This project evaluates that reliability question on a controlled benchmark.
+I ran ColabFold on 30 CASP14-derived targets with processed experimental
+references, disabled templates, saved all five model outputs, and evaluated
+recycle snapshots as well as final structures. The standard replication
+question is whether ColabFold recovers the correct folds. The more important
+question is when its outputs should be trusted. The analyses therefore connect
+AlphaFold2's mechanisms to observable diagnostics: MSA depth is tied to
+evolutionary evidence, recycling is tied to iterative refinement, \plddt{} and
+\pae{} are tied to confidence estimation, and model ranking is tied to the
+choice of a final prediction.
+
+The paper is organized as follows. Section 2 reviews related methods for
+protein structure prediction and explains what changed with AlphaFold2.
+Section 3 formalizes the structure prediction task and gives a mathematical
+description of AlphaFold2/ColabFold as a conditional structure generator.
+Section 4 describes the dataset, preprocessing, inference, and evaluation
+algorithms. Section 5 presents aggregate results, with interpretation
+interleaved into each analysis. Section 6 gives detailed case studies of a
+success, a failure, and a high-confidence mismatch. Section 7 concludes, and
+the appendix gives reproducibility details.
+
+\section{Related Work}
+
+\paragraph{Comparative modeling.}
+Classical protein structure prediction first succeeded most reliably when a
+homologous structure was already known. Comparative or homology modeling
+identifies a template structure, aligns the query sequence to that template,
+copies or restrains conserved backbone geometry, and models insertions,
+deletions, side chains, and loops \citep{Sali1993Comparative}. This approach
+is powerful because evolutionary relatedness often preserves fold topology.
+Its main weakness is the same dependency that makes it powerful: if no good
+template exists, or if the sequence-template alignment is wrong, the predicted
+model can inherit incorrect geometry. Template-based modeling also tends to
+struggle with novel folds, flexible regions, and conformational changes.
+
+\paragraph{Threading and fold recognition.}
+Threading methods extended template reasoning by asking whether a sequence can
+fit any fold in a structural library, even when obvious sequence homology is
+weak. A sequence is scored against known three-dimensional folds using
+environmental preferences, residue-residue compatibility, and structural
+profiles \citep{Bowie1991Threading}. Threading is useful because the number
+of protein folds is smaller than the number of sequences, so a remote fold
+match can be informative. But threading remains bounded by the fold library
+and by the scoring function's ability to distinguish a true remote homolog
+from a misleading structural analogy.
+
+\paragraph{Fragment assembly and energy search.}
+Fragment-based methods such as Rosetta model structure prediction as a search
+over conformations guided by fragment libraries and physically inspired energy
+functions \citep{Rohl2004Rosetta}. The algorithm samples local fragments,
+assembles them into global structures, and optimizes a score that approximates
+favorable packing, hydrogen bonding, torsions, solvation, and sterics. This
+framed structure prediction explicitly as an optimization problem over a
+rough energy landscape. The difficulty is computational: the conformational
+space grows rapidly with sequence length, and hand-designed energy functions
+are imperfect surrogates for biological stability.
+
+\paragraph{Hybrid and meta-server approaches.}
+Methods such as I-TASSER combine template identification, threading,
+fragment assembly, structure reassembly, and iterative refinement
+\citep{Yang2015ITASSER}. These systems made practical gains by integrating
+multiple weak signals rather than relying on a single model of folding. They
+also foreshadowed a central lesson of modern structure prediction: useful
+predictions come from combining sequence evidence, structural priors, and
+geometric refinement. However, these systems still relied heavily on explicit
+template libraries, hand-engineered scoring functions, and complex sampling
+procedures.
+
+\paragraph{Coevolution and deep learning before AlphaFold2.}
+The growth of sequence databases made coevolutionary analysis a major source
+of structural information. If two residues mutate in a correlated way across
+homologous proteins, that coupling can indicate spatial proximity. Direct
+coupling methods and sparse inverse-covariance approaches showed that
+evolutionary variation can be converted into contact constraints
+\citep{Marks2011EVcouplings,Jones2012PSICOV}. Later deep learning methods
+predicted distances, contacts, orientations, and potentials from MSAs and
+sequence features \citep{Senior2020AlphaFold,Yang2020trRosetta}. These
+methods were a major step because they learned structural constraints instead
+of relying only on manually specified potentials.
+
+\paragraph{AlphaFold2 and ColabFold.}
+AlphaFold2 differs from earlier methods not because it ignores the historical
+ingredients, but because it integrates them in a learned end-to-end system.
+The Evoformer processes both MSA information and residue-pair representations;
+the structure module maps learned representations into coordinates; recycling
+feeds outputs back into the network for refinement; and confidence heads
+predict \plddt{} and \pae{} \citep{Jumper2021AlphaFold}. ColabFold keeps the
+core AlphaFold2 modeling idea while making inference practical through fast
+MMseqs2-based MSA generation and a simplified user workflow
+\citep{Mirdita2022ColabFold,Steinegger2017MMseqs2}. Compared with classical
+methods, AlphaFold2 is less a hand-coded search algorithm and more an
+amortized inference system: training learns a mapping from sequence-derived
+features to structures, and inference applies that mapping to a new sequence.
+
+This comparison motivates the present work. If a prediction is produced by a
+confidence-scored generator rather than a transparent physical simulation,
+then trust must be evaluated through diagnostics. MSA depth, predicted local
+confidence, predicted aligned error, model agreement, ranking behavior, and
+recycle dynamics are not side details. They are the observable traces of the
+information sources and refinement mechanisms that created the structure.
+
+\section{Structure Prediction and AlphaFold2}
+
+\subsection{Biological problem statement}
+
+Let $S=(s_1,\ldots,s_L)$ be a protein sequence over the amino-acid alphabet
+$\mathcal{A}$. Biologically, $S$ specifies a polymer whose possible
+conformations depend on covalent chemistry, sterics, solvent, temperature,
+binding partners, ligands, post-translational modifications, oligomeric
+state, and cellular context. Let $E$ denote that environment and let $X$ be a
+coordinate set for the atoms of the protein. The most faithful target is not
+a single static object but a conditional distribution over conformations,
+\begin{equation}
+    p^\star(X \mid S,E).
+\end{equation}
+A thermodynamic idealization writes this distribution as
+\begin{equation}
+    p^\star(X \mid S,E)=
+    \frac{1}{Z(S,E)}\exp[-\beta G(X;S,E)],
+\end{equation}
+where $G$ is the free energy, $\beta=(k_B T)^{-1}$, and $Z$ is the partition
+function. Structure prediction would be solved if one could evaluate
+$G(X;S,E)$ accurately and search over all feasible conformations. In practice,
+both the energy function and the conformational search problem are
+intractable.
+
+Benchmarks simplify this biological target. They assume that a target domain
+has an experimentally observed reference structure $Y$ that is a useful
+representative of the relevant native state. The computational task then
+becomes: given $S$ and allowed auxiliary information, output a chemically
+plausible coordinate set $\hat X$ that is close to $Y$ up to rigid motion and
+unresolved residues. This simplification is necessary for evaluation, but it
+matters for interpretation. A prediction can disagree with one reference
+conformer because it is wrong, or because the protein is flexible,
+multi-state, bound differently, or measured under conditions that differ from
+the prediction context.
+
+\subsection{Mathematical formulation}
+
+\subsubsection{Coordinate space and feasibility.}
+For a sequence $S$, define a coordinate space
+\begin{equation}
+    \mathcal{X}(S) \subset \mathbb{R}^{N(S) \times 3},
+\end{equation}
+where $N(S)$ is the number of modeled atoms. The feasible set
+$\mathcal{X}(S)$ is constrained by chain connectivity, bond lengths, bond
+angles, chirality, excluded volume, residue chemistry, and, when side chains
+are modeled, rotameric constraints. Since absolute position and orientation
+are arbitrary, structures are compared in the quotient space
+$\mathcal{X}(S)/\SEthree$.
+
+\subsubsection{Structure prediction as optimization.}
+Let $\ell(X,Y)$ be a structural loss invariant to global rotation and
+translation. The ideal point prediction minimizes expected risk under the
+native conformational distribution:
+\begin{equation}
+    X^\star(S,E)=
+    \argmin_{X \in \mathcal{X}(S)/\SEthree}
+    \mathbb{E}_{Y \sim p^\star(\cdot \mid S,E)}
+    [\ell(X,Y)].
+    \label{eq:risk}
+\end{equation}
+Different losses correspond to different biological goals. RMSD emphasizes
+coordinate agreement over aligned atoms. $1-\mathrm{TM}$ emphasizes global
+fold topology. Local distance losses emphasize residue-neighborhood
+reliability. A structure useful for fold annotation may be insufficient for
+active-site chemistry or domain-placement claims.
+
+In a benchmark with one experimental reference $Y_i$ per sequence, the
+empirical structure prediction problem is
+\begin{equation}
+    \min_f \frac{1}{n}\sum_{i=1}^n
+    \ell\big(f(S_i,A_i,T_i),Y_i\big),
+    \label{eq:empirical}
+\end{equation}
+where $A_i$ is a multiple sequence alignment, $T_i$ is optional template
+information, and $f$ is a prediction algorithm. This project evaluates
+Eq.~\ref{eq:empirical} with several choices of $\ell$ and with additional
+confidence-calibration diagnostics. AlphaFold2 is not explicitly optimizing
+Eq.~\ref{eq:empirical} at inference time; it has learned an amortized mapping
+whose outputs are expected to have low structural loss on new sequences.
+
+\subsubsection{Metrics and confidence quantities.}
+The primary global metric is reference-normalized \tm{} from US-align
+\citep{Zhang2022USalign}. \tm{} measures structural similarity while reducing
+the length bias of RMSD \citep{Zhang2004TMscore}. After structural alignment,
+\begin{equation}
+\mathrm{TM} =
+\max_{R,t}
+\frac{1}{L_{\mathrm{ref}}}
+\sum_i
+\frac{1}{1+\left(\|R x_i+t-y_i\|/d_0(L_{\mathrm{ref}})\right)^2},
+\end{equation}
+where $x_i$ and $y_i$ are aligned residue coordinates, $R,t$ are a rigid
+superposition, and $d_0$ is a length-dependent scale. \tm{} near 1 indicates
+close structural agreement; \tm{} $\geq 0.5$ is commonly treated as
+topology-level success.
+
+RMSD is
+\begin{equation}
+\mathrm{RMSD} =
+\min_{R,t}
+\sqrt{\frac{1}{N}\sum_{i=1}^N
+\|R x_i+t-y_i\|^2}.
+\end{equation}
+It has the intuitive unit of \angstrom{}, but is sensitive to outliers, domain
+motion, and alignment coverage. The local C$_\alpha$ error used in this paper
+is
+\begin{equation}
+    e_i=\|R x_i+t-y_i\|,
+\end{equation}
+computed after global superposition for each aligned residue.
+
+The local distance difference test, lDDT, measures whether local interatomic
+distances around a residue are preserved without requiring global
+superposition \citep{Mariani2013lDDT}. A simplified residue-level form is
+\begin{equation}
+\mathrm{lDDT}_i=
+\frac{1}{|N_i|}
+\sum_{j\in N_i}
+\frac{1}{4}
+\sum_{\tau \in \{0.5,1,2,4\}}
+\mathbf{1}\{|d^X_{ij}-d^Y_{ij}|<\tau\},
+\end{equation}
+where $N_i$ is a local neighborhood and distances are in \angstrom{}.
+AlphaFold2's \plddt{} is a predicted, reference-free estimate of this local
+quantity, scaled from 0 to 100.
+
+\pae{} is a predicted pairwise aligned-error quantity. If residue $i$ is used
+to define the alignment frame, the true aligned error for residue $j$ can be
+written abstractly as
+\begin{equation}
+    \mathrm{AE}_{ij}(X,Y)=
+    \|R_i x_j+t_i-y_j\|,
+\end{equation}
+where $R_i,t_i$ align the predicted local frame at residue $i$ to the
+reference frame. $\pae_{ij}$ estimates this error without access to $Y$.
+Thus \plddt{} is mainly a local reliability signal, while \pae{} is useful for
+relative placement and domain-orientation uncertainty.
+
+For homology support, raw MSA depth is the number of aligned sequences. The
+approximate effective sequence count is
+\begin{equation}
+    \neff{}=\sum_{a=1}^{M}
+    \frac{1}{|\{b:\mathrm{id}(a,b)\geq 0.8\}|},
+\end{equation}
+which downweights redundant homologs. \neff{} is therefore a diversity-weighted
+measure of evolutionary information.
+
+\subsection{AlphaFold2 and ColabFold as an ML system}
+
+\subsubsection{Inputs and featurization.}
+For a query sequence $S$, ColabFold constructs an MSA
+\begin{equation}
+    A=q_D(S)\in(\mathcal{A}\cup\{\mathrm{gap}\})^{M\times L}
+\end{equation}
+using MMseqs2 over sequence database $D$. The first row is the query sequence
+and the remaining rows are homologs. Optional template features are denoted
+$T$; in this project $T=\varnothing$. AlphaFold2 embeds these inputs into two
+main tensors:
+\begin{equation}
+    M^0 \in \mathbb{R}^{M\times L\times d_m},
+    \qquad
+    Z^0 \in \mathbb{R}^{L\times L\times d_z}.
+\end{equation}
+$M^0$ is the MSA representation, storing information by homolog and residue
+position. $Z^0$ is the pair representation, storing information about ordered
+residue pairs. It includes sequence separation, residue identity information,
+template-derived geometry when templates are enabled, and information passed
+from the MSA through later Evoformer blocks.
+
+\subsubsection{Evoformer representations.}
+The Evoformer updates the MSA and pair tensors through $K$ blocks:
+\begin{equation}
+    (M^k,Z^k)=E_k(M^{k-1},Z^{k-1}), \qquad k=1,\ldots,K.
+\end{equation}
+Each block combines several operations. Row-wise MSA attention lets each
+sequence position attend across residues, using the pair representation as a
+geometric bias. Column-wise MSA attention lets homologous residues at the
+same position exchange information across sequences. An outer-product-mean
+operation transfers coevolutionary signal from $M^k$ into pair features
+$Z^k$. Triangle multiplicative updates and triangle attention then update
+pair features through residue triples $(i,j,k)$, encouraging geometric
+consistency. Schematically,
+\begin{equation}
+\begin{aligned}
+M^k &\leftarrow M^{k-1}
+  + \mathrm{MSAAttn}(M^{k-1};Z^{k-1}),\\
+Z^k &\leftarrow Z^{k-1}
+  + \mathrm{OPM}(M^k)
+  + \mathrm{Triangle}(Z^{k-1}).
+\end{aligned}
+\end{equation}
+This is the core learned reasoning stage: evolutionary patterns in the MSA
+are converted into residue-pair constraints that can support a global fold.
+
+\subsubsection{Structure module and recycling.}
+The structure module reads the final single and pair representations. Let
+$s_i$ be the single representation for residue $i$, derived from the query
+row of the MSA representation. The structure module uses invariant geometric
+operations to predict residue frames $F_i\in \SEthree$ and torsion angles
+$\chi_i$:
+\begin{equation}
+    (F_i,\chi_i)_{i=1}^L
+    =
+    \mathcal{S}_\theta\big((s_i)_{i=1}^L,Z^K\big).
+\end{equation}
+All-atom coordinates are then constructed by applying residue-specific
+geometry to these frames and torsions:
+\begin{equation}
+    X=g\big((F_i,\chi_i)_{i=1}^L,S\big).
+\end{equation}
+
+Recycling repeats the network with information from the previous prediction.
+At recycle $r$, the model has coordinates $X^{(r)}$ and final representations
+from the previous pass. These are embedded and added back into the next pass:
+\begin{equation}
+\begin{aligned}
+    (M^{0,(r+1)},Z^{0,(r+1)})
+    &=
+    (M^0,Z^0)\\
+    &\quad+
+    \mathrm{RecycleEmbed}\big(
+    X^{(r)},\\
+    &\hspace{0.62in} M^{K,(r)},Z^{K,(r)}\big).
+\end{aligned}
+\end{equation}
+The next recycle produces $X^{(r+1)}$. Recycling is therefore a learned
+refinement iteration, not a physical folding trajectory and not a guaranteed
+descent step on \tm{} or free energy.
+
+\subsubsection{Confidence heads: \plddt{} and \pae{}.}
+AlphaFold2 computes confidence values with prediction heads attached to its
+learned representations. The \plddt{} head maps each residue's final single
+representation to a categorical distribution over lDDT bins:
+\begin{equation}
+    \pi_i=\mathrm{softmax}(W_{\mathrm{lddt}}s_i+b_{\mathrm{lddt}}).
+\end{equation}
+If $c_b$ is the center of lDDT bin $b$, the reported confidence is the
+expected bin value scaled to 0--100:
+\begin{equation}
+    \plddt_i = 100\sum_b c_b\,\pi_{i,b}.
+\end{equation}
+This is why \plddt{} should be interpreted locally: it is computed per
+residue from a head trained to predict local distance-difference accuracy.
+
+The \pae{} head maps each final pair representation $Z^K_{ij}$ to a
+categorical distribution over aligned-error bins:
+\begin{equation}
+    \eta_{ij}=\mathrm{softmax}(W_{\mathrm{pae}}Z^K_{ij}+b_{\mathrm{pae}}).
+\end{equation}
+If $a_b$ is the center of aligned-error bin $b$, then
+\begin{equation}
+    \pae_{ij}=\sum_b a_b\,\eta_{ij,b}.
+\end{equation}
+Because \pae{} is pairwise, it can expose uncertainty in relative residue or
+domain placement even when local \plddt{} values are high.
+
+\subsubsection{Training objective.}
+AlphaFold2 is trained by supervised learning on known structures, with
+auxiliary self-supervised and geometric losses. A simplified objective is
+\begin{equation}
+\begin{aligned}
+\min_\theta\ \mathbb{E}_{(S,A,T,Y)}
+\big[
+&\lambda_F\mathcal{L}_{\mathrm{FAPE}}
++\lambda_\chi\mathcal{L}_{\chi}
++\lambda_D\mathcal{L}_{\mathrm{dist}}\\
+&+\lambda_M\mathcal{L}_{\mathrm{MSA}}
++\lambda_C\mathcal{L}_{\mathrm{conf}}
++\lambda_V\mathcal{L}_{\mathrm{viol}}
+\big].
+\end{aligned}
+\label{eq:af_loss}
+\end{equation}
+The frame-aligned point error (FAPE) compares predicted and true atom
+positions in local residue frames:
+\begin{equation}
+\mathcal{L}_{\mathrm{FAPE}}
+\approx
+\frac{1}{L^2}\sum_{i,j}
+\min\left(
+\|F_i^{-1}x_j-\hat F_i^{-1}\hat x_j\|,
+d_{\mathrm{clamp}}
+\right),
+\end{equation}
+where hats denote predicted frames and points. The distogram loss supervises
+pairwise distance distributions, the torsion loss supervises side-chain and
+backbone angles, the masked-MSA loss trains sequence-representation learning,
+the violation loss penalizes chemically implausible structures, and the
+confidence losses train the \plddt{} and \pae{}/aligned-error heads. The
+trained network then amortizes structure optimization: it learns parameters
+that make one forward pass plus recycling approximate a low-loss solution for
+new sequences.
+
+\subsubsection{ColabFold inference and ranking.}
+For inference, ColabFold evaluates several AlphaFold2-PTM model
+parameterizations. Let $\zeta_m$ denote the model choice and implementation
+randomness for generated model $m$. A compact inference map is
+\begin{equation}
+    (X_m,C_m)=G_\theta(S,q_D(S),T;\zeta_m),
+\label{eq:af_generator}
+\end{equation}
+where $C_m$ contains \plddt{}, \pae{}, and ranking metadata. The output set
+\begin{equation}
+    \{(X_m,C_m)\}_{m=1}^{5}
+\end{equation}
+is an ensemble-like sample from the model system. In this monomer benchmark,
+ColabFold ranks models primarily by mean \plddt{}:
+\begin{equation}
+    \hat m=\argmax_m \frac{1}{L}\sum_{i=1}^L \plddt_{m,i}.
+\end{equation}
+The rank-1 model is therefore the most confident generated model, not
+necessarily the model with maximal reference \tm{}. This distinction is a
+central reason for evaluating rank-1 versus best-of-five behavior.
+
+\subsubsection{Mechanisms relevant to trust.}
+The mathematical model determines the diagnostics used in this paper. MSA
+depth and \neff{} probe the evolutionary evidence entering $M^0$. \tm{} and
+RMSD measure reference-based structural loss. Recycling trajectories evaluate
+the refinement iteration. Rank-1 versus best-of-five tests whether the
+confidence ranking matches reference accuracy. \plddt{} is evaluated against
+local C$_\alpha$ error because it is a local confidence head. \pae{} is used
+as a warning signal for relative placement because it is a pairwise
+aligned-error estimate. The benchmark is therefore not just a final-output
+accuracy test; it asks whether the model's inputs, internal mechanisms, and
+confidence heads explain when predictions succeed or fail.
+
+\section{Dataset and Methodology}
+
+\subsection{Benchmark}
+
+The benchmark contains 30 CASP14-derived targets with experimentally
+determined references from RCSB PDB. The set includes 4 TBM-easy targets, 7
+TBM-hard targets, 4 mixed FM/TBM targets, 13 FM targets, and 2 multi-domain
+controls. All aggregate results use all 30 targets. The lengths range from 72
+to 621 amino acids, with most domains below 300 residues and a small number
+of long or multi-domain stress cases.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Category & $n$ & Length range & Median \tm{} \\
+\midrule
+TBM-easy & 4 & 193--621 & 0.954 \\
+TBM-hard & 7 & 119--178 & 0.869 \\
+FM/TBM & 4 & 72--102 & 0.892 \\
+FM & 13 & 92--404 & 0.825 \\
+MultiDom & 2 & 190--273 & 0.814 \\
+\midrule
+All & 30 & 72--621 & 0.862 \\
+\bottomrule
+\end{tabular}
+\caption{Benchmark composition. The median \tm{} column is included here to
+show that the target categories differ in difficulty, but all reported
+analyses use the full 30-target set.}
+\label{tab:benchmark}
+\end{table}
+
+\subsection{Reference preprocessing}
+
+Reference preprocessing is necessary because CASP domains, PDB chains, and
+resolved experimental residues do not always match exactly. Comparing a
+prediction to unresolved residues would produce artificial errors, while
+including residues outside the target domain would mix the intended task with
+extra structure. The preprocessing pipeline performs the following operations
+for each target:
+
+\begin{enumerate}
+\item Download the reference mmCIF file from RCSB PDB.
+\item Select the target chain specified by the benchmark metadata.
+\item Extract the resolved polymer sequence from the structure.
+\item Align the official target sequence to the resolved chain sequence.
+\item Map target-domain residue indices to PDB residue identifiers.
+\item Remove unresolved residues and residues outside the domain.
+\item Write a processed reference PDB and a matched FASTA file.
+\end{enumerate}
+
+This produces an evaluation pair $(S_i,Y_i)$ in which the input sequence and
+reference structure cover the same observed domain. Most targets are fully or
+nearly fully resolved. The largest missing-residue case is T1036s1-D1, where
+583 residues are resolved out of 621 expected residues.
+
+\subsection{Inference and trajectory extraction}
+
+Inference used ColabFold 1.6.1 with AlphaFold2-PTM, five models per target,
+three recycle iterations, no templates, and no Amber relaxation. Templates
+were disabled to avoid using released structures as direct modeling
+information. Amber relaxation was skipped because the study focuses on fold
+topology, backbone geometry, confidence, and recycling rather than detailed
+steric minimization.
+
+For each target, ColabFold first generated an MSA using MMseqs2, then ran the
+five model parameterizations. The pipeline saved final unrelaxed PDBs,
+confidence files, ranking metadata, PAE arrays, and recycle PDB snapshots.
+With 30 targets, 5 models, and 4 recycle endpoints (0 through 3), the
+trajectory component contains 600 recycle structures. Including final
+structures, the evaluation contains 750 structure-confidence records.
+
+\begin{algorithm}[t]
+\caption{Reference preparation and ColabFold inference}
+\label{alg:inference}
+\small
+\begin{algorithmic}[1]
+\REQUIRE Target table $\mathcal{B}$, sequence database $D$, PDB references
+\ENSURE Processed references, MSAs, final models, recycle snapshots
+\FOR{target $i$ in $\mathcal{B}$}
+  \STATE Read target sequence $S_i$, domain boundaries, PDB id, and chain id.
+  \STATE Download and parse the reference mmCIF structure.
+  \STATE Extract resolved residues for the requested chain.
+  \STATE Align $S_i$ to the resolved chain sequence and map domain positions.
+  \STATE Drop residues outside the domain or missing atomic coordinates.
+  \STATE Write processed FASTA $\tilde S_i$ and processed reference $Y_i$.
+  \STATE Construct MSA $A_i=q_D(\tilde S_i)$ using ColabFold/MMseqs2.
+  \STATE Compute raw MSA depth and approximate \neff{} from $A_i$.
+  \FOR{model $m=1,\ldots,5$}
+    \STATE Run AlphaFold2-PTM with templates disabled and recycle limit $R=3$.
+    \STATE Save $X_{i,m,r}$ for recycle endpoints $r=0,1,2,3$.
+    \STATE Save final $X_{i,m,R}$, \plddt{}, \pae{}, and ranking metadata.
+  \ENDFOR
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Evaluation algorithms}
+
+The evaluation pipeline separates global structural accuracy, confidence
+calibration, model ranking, and recycle dynamics. For every evaluated
+structure, US-align is run against the processed reference. The parser records
+reference-normalized \tm{}, RMSD, and aligned length. Confidence parsers read
+per-residue \plddt{} values and PAE arrays from ColabFold outputs. The local
+calibration step extracts matched C$_\alpha$ coordinates, applies a Kabsch
+superposition, computes residue-level C$_\alpha$ errors, and joins those
+errors to \plddt{} values.
+
+\begin{algorithm}[t]
+\caption{Accuracy, confidence, ranking, and trajectory evaluation}
+\label{alg:evaluation}
+\small
+\begin{algorithmic}[1]
+\REQUIRE Processed references $Y_i$, predictions $X_{i,m,r}$, confidences $C_{i,m,r}$
+\ENSURE Aggregate accuracy, confidence, ranking, and local-error tables
+\FOR{target $i$, model $m$, snapshot $r$}
+  \STATE Align $X_{i,m,r}$ to $Y_i$ with US-align.
+  \STATE Parse reference-normalized \tm{}, RMSD, and aligned length.
+  \STATE Read mean \plddt{}, residue \plddt{} values, mean \pae{}, and PAE matrix.
+  \STATE Store a row in the trajectory table.
+\ENDFOR
+\FOR{target $i$ and final model $m$}
+  \STATE Compare ColabFold rank to reference-based \tm{} rank.
+  \STATE Compute rank-1 gap: $\max_m \mathrm{TM}_{i,m}-\mathrm{TM}_{i,\hat m}$.
+\ENDFOR
+\FOR{aligned prediction-reference pair}
+  \STATE Extract ordered C$_\alpha$ coordinates from prediction and reference.
+  \STATE Estimate optimal rigid transform $(R,t)$ by Kabsch superposition.
+  \STATE Compute local error $e_j=\|R x_j+t-y_j\|$ for aligned residue $j$.
+  \STATE Join $e_j$ to residue-level \plddt{}$_j$ and target/model metadata.
+\ENDFOR
+\STATE Aggregate by target, category, recycle step, confidence bin, and failure flag.
+\end{algorithmic}
+\end{algorithm}
+
+The local-error table contains 129,350 residue-level rows. It intentionally
+pools targets, all five models, recycle snapshots, and final snapshots. The
+absolute local-error medians from this pooled table are therefore not final
+rank-1 error estimates; they are diagnostic values for testing whether higher
+\plddt{} corresponds to lower aligned residue error under broad sampling.
+
+\section{Results}
+
+\subsection{Final prediction accuracy}
+
+The final rank-1 predictions recover the correct topology for most targets.
+Overall, 29/30 targets achieve reference-normalized \tm{} $\geq 0.5$, giving
+a 96.7\% topology-level success rate. The median \tm{} is 0.862, the mean
+\tm{} is 0.815, and the median RMSD is 2.08 \angstrom. The best case is
+T1025-D1, a TBM-easy target with \tm{} 0.989, RMSD 0.70 \angstrom, and mean
+\plddt{} 95.1. The only target below the topology threshold is T1043-D1, an
+FM target with \tm{} 0.313, RMSD 5.05 \angstrom, mean \plddt{} 37.9, and only
+82 of 148 residues aligned by US-align.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../eval/figures/fig2_overall_accuracy.png}
+\caption{Final rank-1 benchmark accuracy. ColabFold recovers
+topology-level accuracy for 29/30 targets, with one clear low-\tm{} failure.}
+\label{fig:overall_accuracy}
+\end{figure}
+
+The category trend is consistent with the biological difficulty gradient. The
+TBM-easy targets have median \tm{} 0.954, TBM-hard targets have median \tm{}
+0.869, FM/TBM targets have median \tm{} 0.892, FM targets have median \tm{}
+0.825, and the two multi-domain controls have median \tm{} 0.814. This should
+not be overinterpreted as a perfectly monotone ranking because the sample
+sizes are small and the benchmark intentionally contains stress cases.
+Nevertheless, the main pattern is coherent: template-based and mixed-regime
+targets are usually high quality, while FM targets are more variable and
+contain the major failure. Full per-target values are reported in
+Appendix~\ref{sec:full_target_results}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../eval/figures/fig3_accuracy_by_category.png}
+\caption{Accuracy by CASP category. FM targets show the widest spread and
+contain the only topology-level failure.}
+\label{fig:accuracy_by_category}
+\end{figure}
+
+\subsection{MSA depth and difficulty}
+
+Because AlphaFold2 uses evolutionary information, MSA support should explain
+some of the accuracy variance. The benchmark supports this expectation. The
+clearest failure, T1043-D1, has the shallowest MSA: 6 sequences and
+approximate \neff{} 2.0. It also has low mean \plddt{}, high uncertainty, low
+\tm{}, and poor aligned coverage. This failure traces directly to the
+mechanism: with almost no homologous diversity, the MSA representation cannot
+provide reliable coevolutionary constraints, leaving the pair representation
+underconstrained for a hard FM target.
+
+The strongest success, T1025-D1, shows the opposite regime. It has 13,053 MSA
+sequences and approximate \neff{} 8,521. Deep homologous support gives the
+model a rich statistical signal about compatible residue-residue
+relationships. This does not mean AlphaFold2 simply copies a template--this
+run used no templates--but it does mean that the Evoformer receives strong
+evolutionary evidence for the pair geometry that the structure module later
+realizes in 3D.
+
+MSA depth is not deterministic. T1039-D1 has only 7 MSA sequences and
+approximate \neff{} 4.0, yet reaches \tm{} 0.825. This is important because
+the model also uses single-sequence features and learned structural priors.
+Low \neff{} should therefore be interpreted as a warning sign, not as proof
+of failure.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../eval/figures/fig9_msa_depth_vs_accuracy.png}
+\caption{Approximate \neff{} versus rank-1 \tm{}. T1043-D1 combines minimal
+MSA support with benchmark failure, while T1039-D1 shows that low MSA depth is
+not always fatal.}
+\label{fig:msa_depth}
+\end{figure}
+
+\subsection{Confidence and local calibration}
+
+Mean \plddt{} is broadly useful but cannot be interpreted as global truth.
+Low mean \plddt{} correctly identifies the T1043-D1 failure. High mean
+\plddt{} usually accompanies accurate structures. However, T1029-D1 has mean
+\plddt{} 94.95 but \tm{} only 0.529. This is not a contradiction in the
+definition of \plddt{}. The confidence head estimates local reliability; it
+does not guarantee agreement with a particular global experimental conformer.
+A model can be locally confident in secondary-structure elements while the
+relative arrangement, conformational state, or reference match remains weak.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../eval/figures/fig5_confidence_vs_accuracy.png}
+\caption{Mean \plddt{} versus global accuracy. Confidence is broadly
+informative, but T1029-D1 shows that high local confidence does not guarantee
+strong global reference agreement.}
+\label{fig:confidence_accuracy}
+\end{figure}
+
+The residue-level analysis evaluates \plddt{} on its natural scale. Across
+the pooled local-error table, higher \plddt{} bins have lower median aligned
+C$_\alpha$ error. The absolute values in Figure~\ref{fig:local_cal} are large
+because the table pools early recycle states, all five models, weak targets,
+failure cases, final predictions, and poorly aligned residues. Therefore, the
+bar heights should not be read as median final rank-1 local errors. The
+important signal is directional: higher predicted local confidence corresponds
+to lower local structural error under broad sampling.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../slides/img/slide_plddt_binned_error.png}
+\caption{Pooled local calibration. The bars show median aligned C$_\alpha$
+error by \plddt{} bin after pooling targets, all five models, recycle
+snapshots, and final snapshots. Large absolute values reflect this broad
+pooling; the key result is the decrease in error with increasing \plddt{}.}
+\label{fig:local_cal}
+\end{figure}
+
+\subsection{Model ranking reliability}
+
+ColabFold returns five models and ranks monomer predictions by confidence. In
+this benchmark, rank-1 is the best-by-\tm{} model for 9/30 targets and is not
+best-by-\tm{} for 21/30 targets. The strict mismatch rate is high, but the
+effect size is usually small: the median rank-1 to best-of-five \tm{} gap is
+0.003, the mean gap is 0.014, and the maximum gap is 0.099 for T1036s1-D1.
+
+Mechanistically, this result is expected. The ranking score is a confidence
+proxy, not direct access to the unknown reference-based loss in
+Eq.~\ref{eq:empirical}. If two models have similar local confidence, the
+confidence ranking may not select the model with the best global reference
+alignment. Thus, rank-1 is a reasonable default for many uses, but it should
+not be treated as a proof that alternative generated models are irrelevant.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../eval/figures/fig6_rank1_vs_bestof5_gap.png}
+\caption{Gap between the top-ranked model and the best-of-five model by
+reference \tm{}. Rank-1 is usually close, but not always the true best.}
+\label{fig:ranking_gap}
+\end{figure}
+
+\subsection{Recycling dynamics}
+
+Recycling provides the most direct observable trace of AlphaFold2's refinement
+mechanism. Across all targets and models, mean \tm{} improves from 0.7047 at
+recycle 0 to 0.7687 at recycle 3, with intermediate means of 0.7392 and
+0.7565. On average, recycling therefore moves the generated structures toward
+the reference.
+
+The average improvement does not mean recycling is a monotone optimizer of
+true structural accuracy. Five targets show negative delta-\tm{} across
+recycling, and four show increasing confidence without accuracy gain. This
+follows from the formulation in Section 3: recycling iterates a learned
+mapping, not a guaranteed descent step on reference \tm{} or physical free
+energy. The snapshots are useful because they expose stabilization,
+plateauing, or regression, but they should not be interpreted as a physical
+folding pathway.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../eval/figures/fig11_recycle_tm_score.png}
+\caption{\tm{} across recycle iterations. Mean accuracy improves, but
+individual trajectories are heterogeneous and not guaranteed to improve
+monotonically.}
+\label{fig:recycle_tm}
+\end{figure}
+
+\subsection{Failure modes and runtime}
+
+The failure flags combine structural accuracy, confidence, ranking, and
+trajectory signals. They are not mutually exclusive because a target can be
+uncertain in several ways at once. The benchmark contains one low-\tm{} global
+failure, six targets with mean \plddt{} below 70, three with high \pae{},
+twenty-one where rank-1 is not the best-by-\tm{} model, five with recycle
+regression, and four where confidence increases without accuracy gain.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\begin{tabular}{p{0.26\linewidth}rp{0.42\linewidth}}
+\toprule
+Flag & Count & Interpretation \\
+\midrule
+Low \tm{} flag & 1 & clear global fold failure \\
+Mean \plddt{} $<70$ & 6 & model self-reports uncertainty \\
+High \pae{} & 3 & relative placement uncertainty \\
+Rank-1 not best & 21 & another model has higher \tm{} \\
+Recycle regression & 5 & final recycle lowers \tm{} \\
+Conf. up, acc. down & 4 & \plddt{} rises without accuracy gain \\
+\bottomrule
+\end{tabular}
+\caption{Representative failure-mode flags. Counts are not mutually
+exclusive.}
+\label{tab:failure_modes}
+\end{table}
+
+Runtime was modest for this scale. The full trajectory inference run
+completed in roughly 32 minutes on two RTX 6000 Ada GPUs. Runtime depends
+strongly on length, with the 621-residue T1036s1-D1 target taking 341 seconds.
+Trajectory instrumentation is therefore practical for a small benchmark, but
+would need prioritization for thousands of targets.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{../eval/figures/fig15_length_vs_runtime.png}
+\caption{Runtime increases with target length. The 621-residue T1036s1-D1
+case forms the clearest long-target stress test.}
+\label{fig:runtime}
+\end{figure}
+
+\section{Case Studies}
+
+The aggregate results are best understood through three targets: a
+high-support success, a low-support failure, and a high-confidence mismatch.
+These cases connect empirical outcomes to the mechanisms in
+Eq.~\ref{eq:af_generator}: MSA evidence shapes the learned representations,
+recycling refines but does not guarantee improvement, and confidence heads
+estimate model uncertainty but do not directly optimize reference \tm{}.
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{lrrrrrrp{0.28\linewidth}}
+\toprule
+Target & \neff{} & R0 \tm{} & R3 \tm{} & Final \tm{} & RMSD & \plddt{} & Mechanistic interpretation \\
+\midrule
+T1025-D1 & 8521.4 & 0.984 & 0.986 & 0.989 & 0.70 & 95.1 &
+Deep MSA support strongly constrains the pair representation; recycling makes
+small refinements because the initial fold is already near the reference. \\
+T1043-D1 & 2.0 & 0.284 & 0.286 & 0.313 & 5.05 & 37.9 &
+Minimal homologous diversity leaves the FM target underconstrained; low
+\plddt{} and poor alignment indicate the model knows it is unreliable. \\
+T1029-D1 & 166.9 & 0.534 & 0.531 & 0.529 & 4.16 & 95.0 &
+Local geometry is predicted confidently, but global reference agreement is
+only moderate; \plddt{} does not certify the correct conformer or global
+arrangement. \\
+\bottomrule
+\end{tabular}
+\caption{Case-study metrics. R0 and R3 \tm{} values are all-model means over
+recycle endpoints; final \tm{}, RMSD, and \plddt{} are final rank-1 results.
+RMSD is in \angstrom.}
+\label{tab:cases}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}{0.32\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{../slides/img/struct_high.png}\\
+  \small T1025-D1: high-support success
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{../slides/img/struct_low.png}\\
+  \small T1043-D1: low-support failure
+\end{minipage}
+\hfill
+\begin{minipage}{0.32\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{../slides/img/struct_misleading.png}\\
+  \small T1029-D1: high-confidence mismatch
+\end{minipage}
+\caption{Structure renderings for representative cases. Blue is the ColabFold
+prediction and red is the processed experimental reference. The examples show
+near-perfect agreement, clear failure, and high-confidence global mismatch.}
+\label{fig:cases}
+\end{figure*}
+
+\paragraph{T1025-D1: high-support success.}
+T1025-D1 is the cleanest example of AlphaFold2 working in the regime for
+which its mechanism is most favorable. It is a 257-residue TBM-easy target
+with 13,053 MSA sequences and approximate \neff{} 8,521. The final rank-1
+prediction reaches \tm{} 0.989 and RMSD 0.70 \angstrom, with mean \plddt{}
+95.1. In the rank-1 trajectory, \tm{} is already 0.986 at recycle 0 and
+remains 0.987 through the later recycle endpoints, while \plddt{} rises from
+93.2 to 95.4 and mean \pae{} decreases from about 3.8 to 3.2 \angstrom.
+
+The success follows from first principles of the model. A deep and diverse
+MSA gives the Evoformer strong evidence for residue couplings. Those
+couplings constrain the pair representation, reducing ambiguity in which
+residues should be close in 3D. The structure module then produces a geometry
+already near the reference, so recycling mainly sharpens confidence and small
+coordinate details. All diagnostics agree: deep MSA, low PAE, high \plddt{},
+stable recycling, full-domain alignment, and near-perfect overlay.
+
+\paragraph{T1043-D1: low-support failure.}
+T1043-D1 is the opposite regime. It is an FM target with only 6 MSA sequences
+and approximate \neff{} 2.0. The final rank-1 benchmark result has \tm{}
+0.313, RMSD 5.05 \angstrom, mean \plddt{} 37.9, and only 82/148 residues
+aligned. Across all five models, mean recycle \tm{} barely changes from
+0.284 at recycle 0 to 0.286 at recycle 3. In the rank-1 trajectory, the
+prediction reaches only moderate local improvements and remains globally
+wrong; mean PAE stays high, around 18--19 \angstrom.
+
+This failure is mechanistically interpretable. Free-modeling targets require
+the system to infer long-range structure without a close structural template.
+With almost no homologous diversity, the MSA provides little covariation
+signal, so the pair representation is underconstrained. Recycling cannot
+recover missing information; it only reprocesses the model's current
+representations and coordinates. The low \plddt{} is therefore an honest
+warning rather than a misleading confidence signal. Even without a reference,
+a user would see shallow MSA support, low local confidence, high aligned-error
+uncertainty, and inconsistent structure as reasons not to trust the output.
+
+\paragraph{T1029-D1: high-confidence mismatch.}
+T1029-D1 is the most important cautionary case. It is an FM target with
+approximate \neff{} 166.9, so it is not a no-MSA failure like T1043-D1. The
+final rank-1 prediction has mean \plddt{} about 95.0 and mean PAE about
+3.2 \angstrom, but reference-normalized \tm{} is only 0.529 and RMSD is
+4.16 \angstrom. The recycle trajectory does not resolve the issue: all-model
+mean \tm{} is 0.534 at recycle 0 and 0.531 at recycle 3, while confidence
+increases modestly.
+
+The first-principles explanation is that \plddt{} is local. It asks whether
+the model expects local residue neighborhoods to be reliable, not whether the
+entire prediction matches one experimental reference conformer. A prediction
+can be locally well formed and still globally mispositioned, domain-shifted,
+or representative of a different conformational state. This case therefore
+marks the boundary of a common misuse: high \plddt{} should support local
+claims about well-structured regions, but it should not by itself justify
+strong claims about global topology, conformer identity, or functional
+mechanism.
+
+\clearpage
+
+\section{Conclusion}
+
+This project evaluates ColabFold on 30 CASP14-derived targets and reframes a
+standard final-accuracy benchmark as a trustworthiness analysis. The final
+rank-1 predictions are strong: 29/30 targets reach topology-level success,
+with median \tm{} 0.862. But the central conclusion is about interpretation.
+AlphaFold2-style predictions are not single unquestionable structures. They
+are outputs of an amortized, confidence-scored generator that uses sequence,
+MSA evidence, learned structural priors, multiple model parameterizations, and
+recycling.
+
+The diagnostics are informative precisely because they correspond to those
+mechanisms. Deep MSA support can explain strong pair constraints and accurate
+folds. Very shallow MSA support can expose underconstrained failures.
+Recycling improves mean accuracy but is not a guaranteed optimizer of true
+\tm{}. Rank-1 selection is usually close but not always best by reference
+accuracy. \plddt{} is useful locally but does not guarantee global agreement.
+Therefore, the reliable use of AlphaFold2 and ColabFold requires reading the
+prediction as a structured model output: coordinates plus confidence, MSA
+support, model alternatives, and refinement behavior.
+
+
+\newpage
+\bibliography{aaai23}
+
+\newpage
+\onecolumn
+
+\appendix
+\section{Reproducibility Details}
+
+The repository is organized as an end-to-end scripted workflow rather than a
+manual notebook analysis. Benchmark metadata are stored in CSV files.
+Reference preprocessing scripts download mmCIF files, align chains to target
+sequences, trim domains, and emit processed FASTA/PDB files. Inference
+scripts shard the 30 targets across available GPUs, run ColabFold, and save
+prediction outputs. Evaluation scripts run US-align, parse confidence files,
+compute local errors, aggregate CSV tables, and generate figures. The main
+result table is \texttt{eval/results\_master.csv}; supporting tables include
+MSA metrics, model-ranking results, convergence metrics, local residue
+errors, runtime records, preprocessing summaries, and trajectory results.
+
+The pipeline was executed locally on two RTX 6000 Ada GPUs. The main
+inference setting was ColabFold 1.6.1 with AlphaFold2-PTM, five models per
+target, three recycles, no templates, and no Amber relaxation. The important
+evaluation convention is that references are processed before comparison:
+unresolved residues are removed from the reference and from the input FASTA
+so that accuracy is evaluated over residues that are both predicted and
+observed. For structural comparison, US-align is called with the prediction
+and processed reference, and the reference-normalized \tm{} is extracted from
+the second reported \tm{} value.
+
+The trajectory analysis is stored separately from the final-output benchmark
+so that final accuracy and recycle dynamics can be regenerated independently.
+The full trajectory table contains 750 rows: 600 recycle snapshots plus 150
+final structures. This table is the basis for the recycle \tm{}, RMSD,
+\plddt{}, and \pae{} analyses. The local-error table contains 129,350
+residue-level rows and is derived from aligned C$_\alpha$ coordinates and
+per-residue \plddt{} values. Because these tables are plain CSVs, all summary
+statistics in the paper can be reproduced without rerunning ColabFold.
+
+There are several reproducibility caveats. ColabFold's public MMseqs2 service
+and sequence databases can change over time, which may alter MSAs and
+predictions. GPU nondeterminism and model-ranking details can also introduce
+small differences. The most stable artifacts are therefore the saved PDBs,
+confidence files, and generated evaluation tables. For a stricter archival
+study, one would freeze the exact MSA databases, containerize the ColabFold
+environment, and store the software hashes for ColabFold, MMseqs2, US-align,
+Python, NumPy, pandas, and Biopython.
+
+\clearpage
+
+\section{Full Per-Target Results}
+\label{sec:full_target_results}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\begin{tabular}{llrrrrr}
+\toprule
+Target & Category & Length & \tm{} & RMSD & Mean \plddt{} & \neff{} \\
+\midrule
+T1024-D1 & TBM-easy & 193 & 0.946 & 1.32 & 93.8 & 632.6 \\
+T1024-D2 & TBM-easy & 204 & 0.962 & 1.18 & 89.2 & 155.7 \\
+T1025-D1 & TBM-easy & 257 & 0.989 & 0.70 & 95.1 & 8521.4 \\
+T1026-D1 & TBM-hard & 146 & 0.898 & 1.55 & 83.2 & 8.1 \\
+T1029-D1 & FM & 125 & 0.529 & 4.16 & 95.0 & 166.9 \\
+T1030-D1 & TBM-hard & 154 & 0.653 & 3.94 & 93.6 & 84.5 \\
+T1030-D2 & TBM-hard & 119 & 0.805 & 1.98 & 75.3 & 3.0 \\
+T1031-D1 & FM & 95 & 0.914 & 1.49 & 86.6 & 380.8 \\
+T1032-D1 & TBM-hard & 170 & 0.717 & 2.84 & 88.5 & 36.4 \\
+T1033-D1 & FM & 100 & 0.824 & 2.47 & 78.3 & 8.0 \\
+T1035-D1 & FM/TBM & 102 & 0.771 & 2.41 & 72.5 & 68.6 \\
+T1038-D1 & FM & 114 & 0.925 & 1.48 & 88.2 & 13.7 \\
+T1038-D2 & FM/TBM & 76 & 0.850 & 1.91 & 89.5 & 62.1 \\
+T1039-D1 & FM & 161 & 0.825 & 2.24 & 57.8 & 4.0 \\
+T1040-D1 & FM & 130 & 0.603 & 3.20 & 67.0 & 38.1 \\
+T1041-D1 & FM & 242 & 0.885 & 2.41 & 78.5 & 295.2 \\
+T1043-D1 & FM & 148 & 0.313 & 5.05 & 37.9 & 2.0 \\
+T1046s1-D1 & FM/TBM & 72 & 0.933 & 0.93 & 93.8 & 36.6 \\
+T1046s2-D1 & TBM-hard & 141 & 0.966 & 0.88 & 92.4 & 42.3 \\
+T1049-D1 & FM & 134 & 0.934 & 1.19 & 93.4 & 120.2 \\
+T1056-D1 & TBM-hard & 169 & 0.974 & 0.88 & 95.4 & 2646.5 \\
+T1064-D1 & FM & 92 & 0.873 & 1.89 & 79.5 & 4.9 \\
+T1082-D1 & FM/TBM & 75 & 0.973 & 0.53 & 94.0 & 6.0 \\
+T1099-D1 & TBM-hard & 178 & 0.869 & 2.18 & 94.3 & 14.7 \\
+T1027-D1 & FM & 99 & 0.656 & 2.55 & 84.3 & 40.1 \\
+T1036s1-D1 & TBM-easy & 621 & 0.718 & 5.18 & 83.0 & 150.0 \\
+T1037-D1 & FM & 404 & 0.854 & 3.01 & 77.7 & 168.9 \\
+T1042-D1 & FM & 276 & 0.649 & 4.56 & 70.2 & 50.7 \\
+T1030-D0 & MultiDom & 273 & 0.692 & 3.99 & 85.2 & 40.5 \\
+T1038-D0 & MultiDom & 190 & 0.935 & 1.70 & 89.4 & 15.3 \\
+\bottomrule
+\end{tabular}
+\caption{Per-target final rank-1 results. Length is the benchmark domain
+length. RMSD is in \angstrom. \neff{} is the approximate diversity-weighted
+MSA depth.}
+\label{tab:full_results}
+\end{table*}
+
+
+\end{document}

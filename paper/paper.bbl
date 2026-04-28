@@ -1,0 +1,124 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Berman et~al.(2000)Berman, Westbrook, Feng, Gilliland, Bhat, Weissig,
+  Shindyalov, and Bourne}]{Berman2000PDB}
+Berman, H.~M.; Westbrook, J.; Feng, Z.; Gilliland, G.; Bhat, T.~N.; Weissig,
+  H.; Shindyalov, I.~N.; and Bourne, P.~E. 2000.
+\newblock The {Protein Data Bank}.
+\newblock \emph{Nucleic Acids Research}, 28(1): 235--242.
+
+\bibitem[{Bowie, Luthy, and Eisenberg(1991)}]{Bowie1991Threading}
+Bowie, J.~U.; Luthy, R.; and Eisenberg, D. 1991.
+\newblock A method to identify protein sequences that fold into a known
+  three-dimensional structure.
+\newblock \emph{Science}, 253(5016): 164--170.
+
+\bibitem[{Jones et~al.(2012)Jones, Buchan, Cozzetto, and
+  Pontil}]{Jones2012PSICOV}
+Jones, D.~T.; Buchan, D. W.~A.; Cozzetto, D.; and Pontil, M. 2012.
+\newblock {PSICOV}: precise structural contact prediction using sparse inverse
+  covariance estimation on large multiple sequence alignments.
+\newblock \emph{Bioinformatics}, 28(2): 184--190.
+
+\bibitem[{Jumper et~al.(2021)Jumper, Evans, Pritzel, Green, Figurnov,
+  Ronneberger, Tunyasuvunakool, Bates, {\v{Z}}{\'\i}dek, Potapenko, Bridgland,
+  Meyer, Kohl, Ballard, Cowie, Romera-Paredes, Nikolov, Jain, Adler, Back,
+  Petersen, Reiman, Clancy, Zielinski, Steinegger, Pacholska, Berghammer,
+  Bodenstein, Silver, Vinyals, Senior, Kavukcuoglu, Kohli, and
+  Hassabis}]{Jumper2021AlphaFold}
+Jumper, J.; Evans, R.; Pritzel, A.; Green, T.; Figurnov, M.; Ronneberger, O.;
+  Tunyasuvunakool, K.; Bates, R.; {\v{Z}}{\'\i}dek, A.; Potapenko, A.;
+  Bridgland, A.; Meyer, C.; Kohl, S. A.~A.; Ballard, A.~J.; Cowie, A.;
+  Romera-Paredes, B.; Nikolov, S.; Jain, R.; Adler, J.; Back, T.; Petersen, S.;
+  Reiman, D.; Clancy, E.; Zielinski, M.; Steinegger, M.; Pacholska, M.;
+  Berghammer, T.; Bodenstein, S.; Silver, D.; Vinyals, O.; Senior, A.~W.;
+  Kavukcuoglu, K.; Kohli, P.; and Hassabis, D. 2021.
+\newblock Highly accurate protein structure prediction with {AlphaFold}.
+\newblock \emph{Nature}, 596(7873): 583--589.
+
+\bibitem[{Kryshtafovych et~al.(2021)Kryshtafovych, Schwede, Topf, Fidelis, and
+  Moult}]{Kryshtafovych2021CASP14}
+Kryshtafovych, A.; Schwede, T.; Topf, M.; Fidelis, K.; and Moult, J. 2021.
+\newblock Critical assessment of methods of protein structure prediction
+  ({CASP})---Round {XIV}.
+\newblock \emph{Proteins: Structure, Function, and Bioinformatics}, 89(12):
+  1607--1617.
+
+\bibitem[{Mariani et~al.(2013)Mariani, Biasini, Barbato, and
+  Schwede}]{Mariani2013lDDT}
+Mariani, V.; Biasini, M.; Barbato, A.; and Schwede, T. 2013.
+\newblock {lDDT}: a local superposition-free score for comparing protein
+  structures and models using distance difference tests.
+\newblock \emph{Bioinformatics}, 29(21): 2722--2728.
+
+\bibitem[{Marks et~al.(2011)Marks, Colwell, Sheridan, Hopf, Pagnani, Zecchina,
+  and Sander}]{Marks2011EVcouplings}
+Marks, D.~S.; Colwell, L.~J.; Sheridan, R.; Hopf, T.~A.; Pagnani, A.; Zecchina,
+  R.; and Sander, C. 2011.
+\newblock Protein 3D structure computed from evolutionary sequence variation.
+\newblock \emph{PLoS ONE}, 6(12): e28766.
+
+\bibitem[{Mirdita et~al.(2022)Mirdita, Sch{\"u}tze, Moriwaki, Heo, Ovchinnikov,
+  and Steinegger}]{Mirdita2022ColabFold}
+Mirdita, M.; Sch{\"u}tze, K.; Moriwaki, Y.; Heo, L.; Ovchinnikov, S.; and
+  Steinegger, M. 2022.
+\newblock {ColabFold}: making protein folding accessible to all.
+\newblock \emph{Nature Methods}, 19(6): 679--682.
+
+\bibitem[{Rohl et~al.(2004)Rohl, Strauss, Misura, and Baker}]{Rohl2004Rosetta}
+Rohl, C.~A.; Strauss, C. E.~M.; Misura, K. M.~S.; and Baker, D. 2004.
+\newblock Protein structure prediction using {Rosetta}.
+\newblock \emph{Methods in Enzymology}, 383: 66--93.
+
+\bibitem[{Sali and Blundell(1993)}]{Sali1993Comparative}
+Sali, A.; and Blundell, T.~L. 1993.
+\newblock Comparative protein modelling by satisfaction of spatial restraints.
+\newblock \emph{Journal of Molecular Biology}, 234(3): 779--815.
+
+\bibitem[{Senior et~al.(2020)Senior, Evans, Jumper, Kirkpatrick, Sifre, Green,
+  Qin, Zidek, Nelson, Bridgland, Penedones, Petersen, Simonyan, Crossan, Kohli,
+  Jones, Silver, Kavukcuoglu, and Hassabis}]{Senior2020AlphaFold}
+Senior, A.~W.; Evans, R.; Jumper, J.; Kirkpatrick, J.; Sifre, L.; Green, T.;
+  Qin, C.; Zidek, A.; Nelson, A. W.~R.; Bridgland, A.; Penedones, H.; Petersen,
+  S.; Simonyan, K.; Crossan, S.; Kohli, P.; Jones, D.~T.; Silver, D.;
+  Kavukcuoglu, K.; and Hassabis, D. 2020.
+\newblock Improved protein structure prediction using potentials from deep
+  learning.
+\newblock \emph{Nature}, 577(7792): 706--710.
+
+\bibitem[{Steinegger and S{\"o}ding(2017)}]{Steinegger2017MMseqs2}
+Steinegger, M.; and S{\"o}ding, J. 2017.
+\newblock {MMseqs2} enables sensitive protein sequence searching for the
+  analysis of massive data sets.
+\newblock \emph{Nature Biotechnology}, 35(11): 1026--1028.
+
+\bibitem[{Yang et~al.(2020)Yang, Anishchenko, Park, Peng, Ovchinnikov, and
+  Baker}]{Yang2020trRosetta}
+Yang, J.; Anishchenko, I.; Park, H.; Peng, Z.; Ovchinnikov, S.; and Baker, D.
+  2020.
+\newblock Improved protein structure prediction using predicted interresidue
+  orientations.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 117(3):
+  1496--1503.
+
+\bibitem[{Yang et~al.(2015)Yang, Yan, Roy, Xu, Poisson, and
+  Zhang}]{Yang2015ITASSER}
+Yang, J.; Yan, R.; Roy, A.; Xu, D.; Poisson, J.; and Zhang, Y. 2015.
+\newblock The {I-TASSER} Suite: protein structure and function prediction.
+\newblock \emph{Nature Methods}, 12(1): 7--8.
+
+\bibitem[{Zhang et~al.(2022)Zhang, Shine, Pyle, and Zhang}]{Zhang2022USalign}
+Zhang, C.; Shine, M.; Pyle, A.~M.; and Zhang, Y. 2022.
+\newblock {US-align}: universal structure alignments of proteins, nucleic
+  acids, and macromolecular complexes.
+\newblock \emph{Nature Methods}, 19(9): 1109--1115.
+
+\bibitem[{Zhang and Skolnick(2004)}]{Zhang2004TMscore}
+Zhang, Y.; and Skolnick, J. 2004.
+\newblock Scoring function for automated assessment of protein structure
+  template quality.
+\newblock \emph{Proteins: Structure, Function, and Bioinformatics}, 57(4):
+  702--710.
+
+\end{thebibliography}
