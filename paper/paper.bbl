@@ -1,5 +1,21 @@
-\begin{thebibliography}{16}
+\begin{thebibliography}{19}
 \providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Baek et~al.(2021)Baek, DiMaio, Anishchenko, Dauparas, Ovchinnikov,
+  Lee, Wang, Cong, Kinch, Schaeffer, Mill{\'a}n, Park, Adams, Glassman,
+  DeGiovanni, Pereira, Rodrigues, van Dijk, Ebrecht, Opperman, Sagmeister,
+  Buhlheller, Pavkov-Keller, Rathinaswamy, Dalwadi, Yip, Burke, Garcia,
+  Grishin, Adams, Read, and Baker}]{Baek2021RoseTTAFold}
+Baek, M.; DiMaio, F.; Anishchenko, I.; Dauparas, J.; Ovchinnikov, S.; Lee,
+  G.~R.; Wang, J.; Cong, Q.; Kinch, L.~N.; Schaeffer, R.~D.; Mill{\'a}n, C.;
+  Park, H.; Adams, C.; Glassman, C.~R.; DeGiovanni, A.; Pereira, J.~H.;
+  Rodrigues, A.~V.; van Dijk, A.~A.; Ebrecht, A.~C.; Opperman, D.~J.;
+  Sagmeister, T.; Buhlheller, C.; Pavkov-Keller, T.; Rathinaswamy, M.~K.;
+  Dalwadi, U.; Yip, C.~K.; Burke, J.~E.; Garcia, K.~C.; Grishin, N.~V.; Adams,
+  P.~D.; Read, R.~J.; and Baker, D. 2021.
+\newblock Accurate prediction of protein structures and interactions using a
+  three-track neural network.
+\newblock \emph{Science}, 373(6557): 871--876.
 
 \bibitem[{Berman et~al.(2000)Berman, Westbrook, Feng, Gilliland, Bhat, Weissig,
   Shindyalov, and Bourne}]{Berman2000PDB}
@@ -44,6 +60,16 @@ Kryshtafovych, A.; Schwede, T.; Topf, M.; Fidelis, K.; and Moult, J. 2021.
   ({CASP})---Round {XIV}.
 \newblock \emph{Proteins: Structure, Function, and Bioinformatics}, 89(12):
   1607--1617.
+
+\bibitem[{Lin et~al.(2023)Lin, Akin, Rao, Hie, Zhu, Lu, Smetanin, Verkuil,
+  Kabeli, Shmueli, dos Santos~Costa, Fazel-Zarandi, Sercu, Candido, and
+  Rives}]{Lin2023ESMFold}
+Lin, Z.; Akin, H.; Rao, R.; Hie, B.; Zhu, Z.; Lu, W.; Smetanin, N.; Verkuil,
+  R.; Kabeli, O.; Shmueli, Y.; dos Santos~Costa, A.; Fazel-Zarandi, M.; Sercu,
+  T.; Candido, S.; and Rives, A. 2023.
+\newblock Evolutionary-scale prediction of atomic-level protein structure with
+  a language model.
+\newblock \emph{Science}, 379(6637): 1123--1130.
 
 \bibitem[{Mariani et~al.(2013)Mariani, Biasini, Barbato, and
   Schwede}]{Mariani2013lDDT}
@@ -92,6 +118,19 @@ Steinegger, M.; and S{\"o}ding, J. 2017.
 \newblock {MMseqs2} enables sensitive protein sequence searching for the
   analysis of massive data sets.
 \newblock \emph{Nature Biotechnology}, 35(11): 1026--1028.
+
+\bibitem[{Varadi et~al.(2022)Varadi, Anyango, Deshpande, Nair, Natassia,
+  Yordanova, Yuan, Stroe, Wood, Laydon, Zidek, Green, Tunyasuvunakool,
+  Petersen, Jumper, Clancy, Green, Vora, Lutfi, Figurnov, Cowie, Hobbs, Kohli,
+  Kleywegt, Birney, Hassabis, and Velankar}]{Varadi2022AlphaFoldDB}
+Varadi, M.; Anyango, S.; Deshpande, M.; Nair, S.; Natassia, C.; Yordanova, G.;
+  Yuan, D.; Stroe, O.; Wood, G.; Laydon, A.; Zidek, A.; Green, T.;
+  Tunyasuvunakool, K.; Petersen, S.; Jumper, J.; Clancy, E.; Green, R.; Vora,
+  A.; Lutfi, M.; Figurnov, M.; Cowie, A.; Hobbs, N.; Kohli, P.; Kleywegt, G.;
+  Birney, E.; Hassabis, D.; and Velankar, S. 2022.
+\newblock {AlphaFold Protein Structure Database}: massively expanding the
+  structural coverage of protein-sequence space with high-accuracy models.
+\newblock \emph{Nucleic Acids Research}, 50(D1): D439--D444.
 
 \bibitem[{Yang et~al.(2020)Yang, Anishchenko, Park, Peng, Ovchinnikov, and
   Baker}]{Yang2020trRosetta}
