@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: paper.aux
 The style file: aaai23.bst
 Database file #1: aaai23.bib
-You've used 19 entries,
+You've used 22 entries,
             2840 wiz_defined-function locations,
-            727 strings with 10965 characters,
-and the built_in function-call counts, 19915 in all, are:
-= -- 1315
-> -- 1699
+            743 strings with 12029 characters,
+and the built_in function-call counts, 23271 in all, are:
+= -- 1516
+> -- 2037
 < -- 0
-+ -- 634
-- -- 610
-* -- 1796
-:= -- 3279
-add.period$ -- 76
-call.type$ -- 19
-change.case$ -- 266
-chr.to.int$ -- 20
-cite$ -- 19
-duplicate$ -- 1100
-empty$ -- 994
-format.name$ -- 666
-if$ -- 3610
++ -- 760
+- -- 733
+* -- 2099
+:= -- 3859
+add.period$ -- 88
+call.type$ -- 22
+change.case$ -- 317
+chr.to.int$ -- 23
+cite$ -- 22
+duplicate$ -- 1276
+empty$ -- 1131
+format.name$ -- 798
+if$ -- 4205
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 323
-newline$ -- 99
-num.names$ -- 76
-pop$ -- 599
+missing$ -- 379
+newline$ -- 114
+num.names$ -- 88
+pop$ -- 712
 preamble$ -- 1
-purify$ -- 266
+purify$ -- 317
 quote$ -- 0
-skip$ -- 445
+skip$ -- 523
 stack$ -- 0
-substring$ -- 707
-swap$ -- 760
+substring$ -- 765
+swap$ -- 872
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 171
+type$ -- 198
 warning$ -- 0
-while$ -- 113
+while$ -- 127
 width$ -- 0
-write$ -- 250
+write$ -- 287

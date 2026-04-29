@@ -1,5 +1,25 @@
-\begin{thebibliography}{19}
+\begin{thebibliography}{22}
 \providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Abramson et~al.(2024)Abramson, Adler, Dunger, Evans, Green, Pritzel,
+  Ronneberger, Willmore, Ballard, Bambrick, Bodenstein, Evans, Hung, O'Neill,
+  Reiman, Tunyasuvunakool, Wu, Zemgulyte, Arvaniti, Beattie
+  et~al.}]{Abramson2024AlphaFold3}
+Abramson, J.; Adler, J.; Dunger, J.; Evans, R.; Green, T.; Pritzel, A.;
+  Ronneberger, O.; Willmore, L.; Ballard, A.~J.; Bambrick, J.; Bodenstein,
+  S.~W.; Evans, D.~A.; Hung, C.-C.; O'Neill, M.; Reiman, D.; Tunyasuvunakool,
+  K.; Wu, Z.; Zemgulyte, A.; Arvaniti, E.; Beattie, C.; et~al. 2024.
+\newblock Accurate structure prediction of biomolecular interactions with
+  {AlphaFold} 3.
+\newblock \emph{Nature}, 630: 493--500.
+
+\bibitem[{Baek et~al.(2023)Baek, Anishchenko, Humphreys, Cong, Baker, and
+  DiMaio}]{Baek2023RoseTTAFold2}
+Baek, M.; Anishchenko, I.; Humphreys, I.~R.; Cong, Q.; Baker, D.; and DiMaio,
+  F. 2023.
+\newblock Efficient and accurate prediction of protein structure using
+  {RoseTTAFold2}.
+\newblock \emph{bioRxiv}.
 
 \bibitem[{Baek et~al.(2021)Baek, DiMaio, Anishchenko, Dauparas, Ovchinnikov,
   Lee, Wang, Cong, Kinch, Schaeffer, Mill{\'a}n, Park, Adams, Glassman,
@@ -131,6 +151,13 @@ Varadi, M.; Anyango, S.; Deshpande, M.; Nair, S.; Natassia, C.; Yordanova, G.;
 \newblock {AlphaFold Protein Structure Database}: massively expanding the
   structural coverage of protein-sequence space with high-accuracy models.
 \newblock \emph{Nucleic Acids Research}, 50(D1): D439--D444.
+
+\bibitem[{Wu et~al.(2022)Wu, Ding, Wang, Shen, Zhang, Luo, Su, Wu, Xie, Berger,
+  Ma, and Peng}]{Wu2022OmegaFold}
+Wu, R.; Ding, F.; Wang, R.; Shen, R.; Zhang, X.; Luo, S.; Su, C.; Wu, Z.; Xie,
+  Q.; Berger, B.; Ma, J.; and Peng, J. 2022.
+\newblock High-resolution de novo structure prediction from primary sequence.
+\newblock \emph{bioRxiv}.
 
 \bibitem[{Yang et~al.(2020)Yang, Anishchenko, Park, Peng, Ovchinnikov, and
   Baker}]{Yang2020trRosetta}
